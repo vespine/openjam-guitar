@@ -1,6 +1,7 @@
 // Reads the modules and lessons, which are plain JSON files in modules/.
 
-import { parseFrets } from '../theory/caged.js';
+import { fretRange, minorVoicings, parseFrets } from '../theory/caged.js';
+import { chordFamily } from '../theory/keys.js';
 import { pitchClass } from '../theory/notes.js';
 import { neckModel } from '../tools/fretboard.js';
 import { chordTab } from '../tools/tab.js';
@@ -36,6 +37,22 @@ async function readModules() {
 
 export function lessonNeck({ key, neck }) {
   return neckModel({ pc: pitchClass(key), mode: neck.show, pick: neck.shape ?? neck.box ?? 'all' });
+}
+
+/**
+ * How to play chords 1 to 6 of the lesson's key: [{ name, frets, fingers }].
+ * A lesson without chords uses those of the session before it in its unit. Chords no lesson
+ * teaches (2 and 3) use the fullest shape that stays in the same frets as the others, or the nearest.
+ */
+export function keyVoicings(lesson, unitLessons) {
+  const { chords } = unitLessons.slice(0, unitLessons.findIndex(({ id }) => id === lesson.id) + 1).findLast((each) => each.chords);
+  const [zoneFirst, zoneLast] = fretRange(chords.flatMap(({ frets }) => parseFrets(frets)));
+  const outside = ({ frets }) => {
+    const [first, last] = fretRange(parseFrets(frets));
+    return Math.max(0, zoneFirst - first) + Math.max(0, last - zoneLast);
+  };
+  return chordFamily(lesson.key).map((name) => chords.find((chord) => chord.name === name)
+    ?? minorVoicings(name).sort((a, b) => outside(a) - outside(b))[0]);
 }
 
 /** The lesson's chords as tab or, without any, the tab of the box or shape on its neck. */

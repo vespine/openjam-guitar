@@ -11,6 +11,8 @@ const OPEN_CHORDS = {
   C: [x, 3, 2, 0, 1, 0], A: [x, 0, 2, 2, 2, 0], G: [3, 2, 0, 0, 0, 3], E: [0, 2, 2, 1, 0, 0], D: [x, x, 0, 2, 3, 2],
   Am: [x, 0, 2, 2, 1, 0], Em: [0, 2, 2, 0, 0, 0], Dm: [x, x, 0, 2, 3, 1],
 };
+// Which finger goes where, as in lesson files. An open shape needs no barre, so it's fingered differently.
+const MINOR_FINGERS = { E: ['023000', '134111'], A: ['x02310', 'x13421'], D: ['xx0231', 'xx1342'] };
 const mod12 = (n) => ((n % 12) + 12) % 12;
 
 export function openChord(name) {
@@ -26,10 +28,24 @@ export function chordShape(shape, name) {
   return open.map((fret) => (fret === x ? x : fret + up));
 }
 
+/** The ways to play a minor chord with a shape, fullest first: [{ name, frets, fingers }], written as in lesson files. */
+export function minorVoicings(name) {
+  return Object.entries(MINOR_FINGERS).map(([shape, [open, moved]]) => {
+    const frets = chordShape(shape, name);
+    const isOpen = frets.includes(0);
+    return { name, frets: frets.join(frets.some((fret) => fret > 9) ? ' ' : ''), fingers: isOpen ? open : moved };
+  });
+}
+
+/** The [first, last] fret a set of frets covers. */
+export function fretRange(frets) {
+  const played = frets.filter((fret) => fret !== x);
+  return [Math.min(...played), Math.max(...played)];
+}
+
 /** Every [first, last] fret range where a major CAGED shape fits on the neck. */
 export function shapeWindows(shape, root) {
-  const frets = chordShape(shape, root).filter((fret) => fret !== x);
-  return repeatUpNeck(Math.min(...frets), Math.max(...frets));
+  return repeatUpNeck(...fretRange(chordShape(shape, root)));
 }
 
 /** The same range again every 12 frets, for as long as it fits. */

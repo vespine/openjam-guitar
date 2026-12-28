@@ -24,7 +24,7 @@ export function neckParts(id, onChange = () => {}) {
   function draw() {
     const { pc, mode, pick, intervals } = practice;
     const model = neckModel(practice);
-    const board = fretboard(model, { intervals });
+    const board = fretboard(model, { label: intervals ? 'interval' : 'note' });
     neck.replaceChildren(
       el('div', { className: 'neck-head' },
         el('h3', {}, model.caption),

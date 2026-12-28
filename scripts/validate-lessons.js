@@ -49,7 +49,7 @@ function checkFields(value, rules, at = '') {
   return found;
 }
 
-function canFinger(frets, fingers) {
+export function canFinger(frets, fingers) {
   const placed = [];
   for (let i = 0; i < 6; i++) {
     const open = frets[i] === 'x' || frets[i] === 0;

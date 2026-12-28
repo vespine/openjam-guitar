@@ -2,7 +2,7 @@ import { awake } from '../awake.js';
 import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { lessonParts } from '../lesson-parts.js';
-import { loadModules } from '../lessons.js';
+import { keyVoicings, loadModules } from '../lessons.js';
 import { openLogForm } from '../log-form.js';
 import { neckParts } from '../neck-parts.js';
 import { chosenSession, nextSession } from '../path.js';
@@ -41,7 +41,7 @@ export async function render(section) {
 
 function practicePage({ section, settings, sessions, modules }) {
   const places = modules.flatMap((module) => module.units.flatMap((unit) => unit.lessons.map((lesson, i) => (
-    { lesson, text: `${module.title} · session ${i + 1} of ${unit.lessons.length}` }))));
+    { lesson, unit, text: `${module.title} · session ${i + 1} of ${unit.lessons.length}` }))));
   const lessons = places.map((place) => place.lesson);
   const chosen = lessons.find((lesson) => lesson.id === chosenId);
   const session = chosen ? chosenSession(chosen, sessions) : nextSession(lessons, sessions);
@@ -77,7 +77,8 @@ function practicePage({ section, settings, sessions, modules }) {
       if (now.status === 'done' && before.status !== 'done') log();
     },
   });
-  const guided = lessonParts(session);
+  const { unit } = places.find((place) => place.lesson === lesson);
+  const guided = lessonParts({ ...session, voicings: keyVoicings(lesson, unit.lessons) });
   const explore = neckParts('today', pulse.refresh);
 
   const log = () => openLogForm({

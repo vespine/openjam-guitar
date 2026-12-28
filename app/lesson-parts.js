@@ -3,12 +3,11 @@
 import { choices } from './choices.js';
 import { el } from './dom.js';
 import { lessonNeck, lessonTab } from './lessons.js';
-import { centreOn, fretboard } from '../tools/fretboard.js';
+import { centreOn, fretboard, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
-export function lessonParts({ lesson, bpm }) {
-  const model = lessonNeck(lesson);
-  const neck = el('div', { className: 'neck-area' });
+/** `voicings` are the key's chords 1 to 6, for the buttons above the neck. */
+export function lessonParts({ lesson, bpm, voicings }) {
   const guide = el('div', { className: 'panel guide' });
   const tab = el('div', { className: 'panel tab-area lesson-tab' }, tabBlock(lessonTab(lesson)), ...fingerings(lesson));
 
@@ -33,20 +32,37 @@ export function lessonParts({ lesson, bpm }) {
     if (focus) guide.querySelector('input:checked').focus({ preventScroll: true });
   }
 
-  let intervals = false;
+  let label = 'note';
+  let chord = null; // the chord picked above the neck, or null for the lesson's own neck
+  const head = el('div', { className: 'neck-head' });
+  const chordButtons = voicings.map((voicing, i) => el('button', {
+    type: 'button',
+    onclick: () => {
+      chord = chord === voicing ? null : voicing;
+      label = chord ? 'finger' : 'note';
+      drawNeck();
+    },
+  }, el('span', { className: 'chord-number' }, String(i + 1)), voicing.name));
+  const title = el('h3');
+  const labels = el('div');
+  // The chords come last, so they stay put when the labels gain a "Fingers" button.
+  head.append(title, labels, el('div', { className: 'row chord-buttons', role: 'group', ariaLabel: 'Show a chord' }, ...chordButtons));
+  const boardArea = el('div');
+  const neck = el('div', { className: 'neck-area' }, head, boardArea);
+
   function drawNeck(focus = false) {
-    const board = fretboard(model, { intervals });
-    neck.replaceChildren(
-      el('div', { className: 'neck-head' },
-        el('h3', {}, model.caption),
-        choices({
-          legend: 'Label dots with', name: 'lesson-labels', value: intervals,
-          options: [[false, 'Notes'], [true, 'Intervals']],
-          onPick: (value) => { intervals = value; drawNeck(true); },
-        })),
-      board);
+    const model = chord ? voicingModel(chord) : lessonNeck(lesson);
+    const board = fretboard(model, { label });
+    title.textContent = model.caption;
+    chordButtons.forEach((button, i) => { button.ariaPressed = String(voicings[i] === chord); });
+    labels.replaceChildren(choices({
+      legend: 'Label dots with', name: 'lesson-labels', value: label,
+      options: [...(chord ? [['finger', 'Fingers']] : []), ['note', 'Notes'], ['interval', 'Intervals']],
+      onPick: (value) => { label = value; drawNeck(true); },
+    }));
+    boardArea.replaceChildren(board);
     centreOn(board, model.windows);
-    if (focus) neck.querySelector('input:checked').focus({ preventScroll: true });
+    if (focus) labels.querySelector('input:checked').focus({ preventScroll: true });
   }
 
   show('intro');

@@ -2,9 +2,9 @@
 
 import { el } from '../app/dom.js';
 import { BOXES, boxNotes, boxShape, boxWindows } from '../theory/boxes.js';
-import { SHAPES, chordShape, shapeWindows } from '../theory/caged.js';
-import { keyName } from '../theory/keys.js';
-import { INTERVALS, LAST_FRET, STRINGS, noteAbove, pitchAt } from '../theory/notes.js';
+import { SHAPES, chordShape, fretRange, parseFrets, shapeWindows } from '../theory/caged.js';
+import { keyName, parseChord } from '../theory/keys.js';
+import { INTERVALS, LAST_FRET, STRINGS, noteAbove, pitchAt, pitchClass } from '../theory/notes.js';
 import { chordTab, scaleTab } from './tab.js';
 
 export const MODES = {
@@ -57,8 +57,29 @@ export function neckModel({ pc, mode, pick }) {
   return { cells, marks, windows, caption, tab };
 }
 
-/** Draws a model from neckModel. Low E is at the bottom, as in tab. */
-export function fretboard({ cells, marks, windows, caption }, { intervals = false } = {}) {
+/** The neck for one way of playing a chord, given as in a lesson: { name, frets, fingers }. */
+export function voicingModel({ name, frets, fingers }) {
+  const { root, minor } = parseChord(name);
+  const { chord } = MODES[minor ? 'minor' : 'chord'];
+  const played = parseFrets(frets);
+  const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
+    const step = (pitchAt(string, fret) - pitchClass(root) + 12) % 12;
+    if (!chord.includes(step)) return null;
+    const isPlayed = played[string] === fret;
+    return {
+      note: noteAbove(root, step),
+      interval: INTERVALS[step].label,
+      kind: step === 0 ? 'root' : 'chord',
+      faded: !isPlayed,
+      ...(isPlayed && { finger: fingers[string] }),
+    };
+  }));
+  const [first, last] = fretRange(played);
+  return { cells, marks: {}, windows: [[first, last]], caption: `${name} chord · frets ${first} to ${last}`, tab: null };
+}
+
+/** Draws a model. `label` is what the dots say: 'note', 'interval' or 'finger'. Low E is at the bottom, as in tab. */
+export function fretboard({ cells, marks, windows, caption }, { label = 'note' } = {}) {
   const inside = (fret) => windows.some(([first, last]) => fret >= first && fret <= last);
   const board = el('div', { className: 'board', role: 'img', ariaLabel: caption });
   for (let string = STRINGS.length - 1; string >= 0; string--) {
@@ -66,7 +87,7 @@ export function fretboard({ cells, marks, windows, caption }, { intervals = fals
     cells[string].forEach((cell, fret) => {
       const square = el('div', { className: `fret${fret === 0 ? ' nut' : ''}${inside(fret) ? ' inside' : ''}` });
       if (cell) {
-        square.append(el('span', { className: `dot ${cell.kind}${cell.faded ? ' faded' : ''}` }, intervals ? cell.interval : cell.note));
+        square.append(el('span', { className: `dot ${cell.kind}${cell.faded ? ' faded' : ''}` }, cell[label] ?? cell.note));
       }
       board.append(square);
     });

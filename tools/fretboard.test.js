@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { neckModel } from './fretboard.js';
+import { neckModel, voicingModel } from './fretboard.js';
 import { pitchClass } from '../theory/notes.js';
 
 const neck = (key, mode, pick = 'all') => neckModel({ pc: pitchClass(key), mode, pick });
@@ -48,4 +48,15 @@ test('one shape or box also comes with its tab', () => {
   assert.match(neck('E', 'chord', 'A').tab, /^e\|-7--\|$/m);
   assert.match(neck('A', 'minor', 1).tab, /^E\|-5--8-/m);
   assert.equal(neck('A', 'minor').tab, null);
+});
+
+test('one chord lights up its fingering and fades its other notes', () => {
+  const { cells, windows, caption } = voicingModel({ name: 'C♯m', frets: 'x46654', fingers: 'x13421' });
+  assert.deepEqual(cells[A][4], { note: 'C♯', interval: 'R', kind: 'root', faded: false, finger: '1' });
+  assert.deepEqual(cells[4][5], { note: 'E', interval: '♭3', kind: 'chord', faded: false, finger: '2' });
+  assert.deepEqual(cells[LOW_E][4], { note: 'G♯', interval: '5', kind: 'chord', faded: true }, 'the low E string is not played');
+  assert.equal(cells[A][5], null);
+  assert.equal(cells.flat().filter((cell) => cell && !cell.faded).length, 5);
+  assert.deepEqual(windows, [[4, 6]]);
+  assert.equal(caption, 'C♯m chord · frets 4 to 6');
 });
