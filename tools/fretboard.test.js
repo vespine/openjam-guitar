@@ -33,6 +33,14 @@ test('a note just past the edge of a box is not part of it', () => {
   assert.equal(neck('A', 'minor', 1).cells[G][9].faded, true);
 });
 
+test('picking a CAGED shape lights only the notes the shape plays, everywhere it fits', () => {
+  const lit = (key, shape) => neck(key, 'chord', shape).cells
+    .map((string) => string.flatMap((cell, fret) => (cell && !cell.faded ? [fret] : [])).join('+') || 'x').join(' ');
+  assert.equal(lit('E', 'D'), 'x x 2 4 5 4');
+  assert.equal(lit('E', 'A'), 'x 7 9 9 9 7');
+  assert.equal(lit('E', 'E'), '0+12 2+14 2+14 1+13 0+12 0+12');
+});
+
 test('captions for a CAGED shape, and for one that fits twice', () => {
   assert.equal(neck('E', 'chord', 'A').caption, 'E major chord · A shape, frets 7 to 9');
   assert.equal(neck('E', 'chord', 'E').caption, 'E major chord · E shape, frets 0 to 2 and 12 to 14');
@@ -41,7 +49,7 @@ test('captions for a CAGED shape, and for one that fits twice', () => {
 
 test('marks show where each shape or box starts', () => {
   assert.deepEqual(neck('C', 'chord').marks, { 0: 'C', 3: 'A', 5: 'G', 8: 'E', 10: 'D', 12: 'C' });
-  assert.deepEqual(neck('A', 'minor').marks, { 0: 'Box 4', 2: 'Box 5', 5: 'Box 1', 7: 'Box 2', 9: 'Box 3', 12: 'Box 4' });
+  assert.deepEqual(neck('A', 'minor').marks, { 0: 4, 2: 5, 5: 1, 7: 2, 9: 3, 12: 4 });
 });
 
 test('one shape or box also comes with its tab', () => {

@@ -35,8 +35,11 @@ async function readModules() {
   }));
 }
 
-export function lessonNeck({ key, neck }) {
-  return neckModel({ pc: pitchClass(key), mode: neck.show, pick: neck.shape ?? neck.box ?? 'all' });
+/** The CAGED shape or box the lesson's neck picks out, or 'all'. */
+export const lessonPick = ({ neck }) => neck.shape ?? neck.box ?? 'all';
+
+export function lessonNeck(lesson, pick = lessonPick(lesson)) {
+  return neckModel({ pc: pitchClass(lesson.key), mode: lesson.neck.show, pick });
 }
 
 /**

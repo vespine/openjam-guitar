@@ -27,11 +27,14 @@ export function neckModel({ pc, mode, pick }) {
 
   const marks = {};
   for (const p of picksFor(mode)) {
-    for (const [first] of windowsOf(p)) marks[first] = mode === 'chord' ? p : pickLabel(p);
+    for (const [first] of windowsOf(p)) marks[first] = p;
   }
 
   const windows = pick === 'all' ? [] : windowsOf(pick);
-  const inside = (fret) => windows.some(([first, last]) => fret >= first && fret <= last);
+  const shape = mode === 'chord' && pick !== 'all' ? chordShape(pick, root) : null;
+  // A shape lights only the notes it plays; a box lights every note between its frets.
+  const isLit = (string, fret) => windows.some(([first, last]) => (
+    shape ? shape[string] + first - windows[0][0] === fret : fret >= first && fret <= last));
   const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
     const step = (pitchAt(string, fret) - pc + 12) % 12;
     if (![...chord, ...extra].includes(step)) return null;
@@ -39,7 +42,7 @@ export function neckModel({ pc, mode, pick }) {
       note: noteAbove(root, step),
       interval: INTERVALS[step].label,
       kind: step === 0 ? 'root' : chord.includes(step) ? 'chord' : 'extra',
-      faded: pick !== 'all' && !inside(fret),
+      faded: pick !== 'all' && !isLit(string, fret),
     };
   }));
 
@@ -78,10 +81,11 @@ export function voicingModel({ name, frets, fingers }) {
   return { cells, marks: {}, windows: [[first, last]], caption: `${name} chord · frets ${first} to ${last}`, tab: null };
 }
 
-/** Draws a model. `label` is what the dots say: 'note', 'interval' or 'finger'. Low E is at the bottom, as in tab. */
-export function fretboard({ cells, marks, windows, caption }, { label = 'note' } = {}) {
+/** Draws a model. `label` is what the dots say: 'note', 'interval' or 'finger'.
+    With `onMark`, the shape and box names under the neck are buttons, and `pick` is the one that's on. Low E is at the bottom, as in tab. */
+export function fretboard({ cells, marks, windows, caption }, { label = 'note', pick, onMark } = {}) {
   const inside = (fret) => windows.some(([first, last]) => fret >= first && fret <= last);
-  const board = el('div', { className: 'board', role: 'img', ariaLabel: caption });
+  const board = el('div', { className: 'board', role: onMark ? 'group' : 'img', ariaLabel: caption });
   for (let string = STRINGS.length - 1; string >= 0; string--) {
     board.append(el('div', { className: 'string-name' }, STRINGS[string]));
     cells[string].forEach((cell, fret) => {
@@ -93,8 +97,20 @@ export function fretboard({ cells, marks, windows, caption }, { label = 'note' }
     });
   }
   board.append(el('div'), ...FRETS.map((fret) => el('div', { className: `fret-number${INLAYS.includes(fret) ? ' inlay' : ''}` }, String(fret))));
-  board.append(el('div'), ...FRETS.map((fret) => el('div', { className: 'mark' }, marks[fret] ?? '')));
+  board.append(el('div'), ...FRETS.map((fret) => mark(marks[fret], pick, onMark && (() => onMark(marks[fret], fret)))));
   return el('div', { className: 'neck' }, board);
+}
+
+function mark(name, pick, onclick) {
+  if (name === undefined) return el('div', { className: 'mark' });
+  const text = typeof name === 'number' ? pickLabel(name) : name;
+  if (!onclick) return el('div', { className: 'mark' }, text);
+  return el('button', { type: 'button', className: 'mark', ariaLabel: pickLabel(name), ariaPressed: String(name === pick), onclick }, text);
+}
+
+/** Puts the keyboard focus back on a shape or box name after a redraw. */
+export function focusMark(neck, fret) {
+  neck.querySelectorAll('.mark')[fret].focus({ preventScroll: true });
 }
 
 /** On a narrow screen, scrolls sideways so the picked shape is in the middle. */

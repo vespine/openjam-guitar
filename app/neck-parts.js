@@ -4,7 +4,7 @@ import { choices } from './choices.js';
 import { el } from './dom.js';
 import { changePractice, practice } from './practice.js';
 import { keyName } from '../theory/keys.js';
-import { MODES, centreOn, fretboard, neckModel, pickLabel, picksFor } from '../tools/fretboard.js';
+import { MODES, centreOn, focusMark, fretboard, neckModel, pickLabel, picksFor } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
 /** `id` keeps the buttons of two views apart. `onChange` runs after the key, shape or labels change. */
@@ -13,10 +13,11 @@ export function neckParts(id, onChange = () => {}) {
   const controls = el('div', { className: 'panel controls' });
   const tab = el('div', { className: 'panel tab-area' });
 
-  function change(changes, name) {
+  function change(changes, name, fret) {
     changePractice(changes);
     draw();
-    document.querySelector(`input[name="${id}-${name}"]:checked`).focus({ preventScroll: true });
+    if (name === 'mark') focusMark(neck, fret);
+    else document.querySelector(`input[name="${id}-${name}"]:checked`).focus({ preventScroll: true });
     onChange();
   }
 
@@ -24,7 +25,11 @@ export function neckParts(id, onChange = () => {}) {
   function draw() {
     const { pc, mode, pick, intervals } = practice;
     const model = neckModel(practice);
-    const board = fretboard(model, { label: intervals ? 'interval' : 'note' });
+    const board = fretboard(model, {
+      label: intervals ? 'interval' : 'note',
+      pick,
+      onMark: (name, fret) => change({ pick: name === pick ? 'all' : name }, 'mark', fret),
+    });
     neck.replaceChildren(
       el('div', { className: 'neck-head' },
         el('h3', {}, model.caption),

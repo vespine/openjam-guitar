@@ -2,7 +2,7 @@ import { awake } from '../awake.js';
 import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { lessonParts } from '../lesson-parts.js';
-import { keyVoicings, loadModules } from '../lessons.js';
+import { keyVoicings, lessonPick, loadModules } from '../lessons.js';
 import { openLogForm } from '../log-form.js';
 import { neckParts } from '../neck-parts.js';
 import { chosenSession, nextSession } from '../path.js';
@@ -109,7 +109,7 @@ function practicePage({ section, settings, sessions, modules }) {
   section.replaceChildren(layout);
 
   // The Neck tab starts from this lesson too.
-  changePractice({ pc: key, mode: lesson.neck.show, pick: lesson.neck.shape ?? lesson.neck.box ?? 'all' });
+  changePractice({ pc: key, mode: lesson.neck.show, pick: lessonPick(lesson) });
 
   let laidOut;
   function draw() {

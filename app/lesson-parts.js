@@ -2,8 +2,8 @@
 
 import { choices } from './choices.js';
 import { el } from './dom.js';
-import { lessonNeck, lessonTab } from './lessons.js';
-import { centreOn, fretboard, voicingModel } from '../tools/fretboard.js';
+import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
+import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
 /** `voicings` are the key's chords 1 to 6, for the buttons above the neck. */
@@ -33,12 +33,14 @@ export function lessonParts({ lesson, bpm, voicings }) {
   }
 
   let label = 'note';
+  let pick = lessonPick(lesson);
   let chord = null; // the chord picked above the neck, or null for the lesson's own neck
   const head = el('div', { className: 'neck-head' });
   const chordButtons = voicings.map((voicing, i) => el('button', {
     type: 'button',
     onclick: () => {
       chord = chord === voicing ? null : voicing;
+      pick = lessonPick(lesson);
       label = chord ? 'finger' : 'note';
       drawNeck();
     },
@@ -51,8 +53,16 @@ export function lessonParts({ lesson, bpm, voicings }) {
   const neck = el('div', { className: 'neck-area' }, head, boardArea);
 
   function drawNeck(focus = false) {
-    const model = chord ? voicingModel(chord) : lessonNeck(lesson);
-    const board = fretboard(model, { label });
+    const model = chord ? voicingModel(chord) : lessonNeck(lesson, pick);
+    const board = fretboard(model, {
+      label,
+      pick,
+      onMark: (name, fret) => {
+        pick = name === pick ? 'all' : name;
+        drawNeck();
+        focusMark(boardArea, fret);
+      },
+    });
     title.textContent = model.caption;
     chordButtons.forEach((button, i) => { button.ariaPressed = String(voicings[i] === chord); });
     labels.replaceChildren(choices({
