@@ -10,7 +10,9 @@ const state = { pc: 4, mode: 'chord', pick: 'all', intervals: false };
 export function render(section) {
   const controls = el('div', { className: 'controls' });
   const picture = el('div');
-  section.replaceChildren(el('h2', {}, 'Neck'), controls, picture);
+  const tab = el('div');
+  // The neck comes first, so it stays in view on a phone while you change the settings.
+  section.replaceChildren(el('h2', {}, 'Neck'), picture, controls, tab);
 
   const drawControls = () => controls.replaceChildren(
     choices({
@@ -43,7 +45,7 @@ export function render(section) {
     const model = neckModel(state);
     const neck = fretboard(model, state);
     picture.replaceChildren(el('h3', { className: 'caption' }, model.caption), neck, key());
-    if (model.tab) picture.append(el('h3', { className: 'caption' }, 'Tab'), tabBlock(model.tab));
+    tab.replaceChildren(...(model.tab ? [el('h3', { className: 'caption' }, 'Tab'), tabBlock(model.tab)] : []));
     centreOn(neck, model.windows);
   };
 

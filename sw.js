@@ -2,7 +2,7 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '0a831902a77a';
+const VERSION = '1a0e53da20c1';
 const FILES = [
   'app/app.css',
   'app/backup.js',

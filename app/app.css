@@ -52,6 +52,7 @@ button, .choice span {
   font-weight: 500;
   cursor: pointer;
 }
+@media (max-width: 600px) { button, .choice span { padding: 0 13px; } }
 :focus-visible, .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 fieldset { border: 0; margin: 0; padding: 0; }
@@ -97,8 +98,9 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
   font: 16px/1.35 ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
 }
 
-.controls { display: grid; gap: 16px; }
+.controls { display: grid; gap: 16px; margin-top: 24px; }
 .caption { margin: 24px 0 12px; }
+h2 + div > .caption:first-child { margin-top: 0; }
 
 .neck { position: relative; overflow-x: auto; }
 .board { display: grid; grid-template-columns: 24px repeat(16, minmax(44px, 1fr)); min-width: 728px; }
