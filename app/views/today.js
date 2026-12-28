@@ -8,8 +8,10 @@ import { openLogForm } from '../log-form.js';
 import { neckParts } from '../neck-parts.js';
 import { chosenSession, nextSession } from '../path.js';
 import { changePractice, loadPractice, practice } from '../practice.js';
-import { getSessions } from '../storage.js';
+import { getSessions, save } from '../storage.js';
 import { pitchClass } from '../../theory/notes.js';
+import { SOUNDS } from '../../tools/arranger.js';
+import { rockProgression } from '../../tools/band.js';
 import { metronomePanel } from '../../tools/metronome.js';
 import { timerPanel } from '../../tools/timer.js';
 
@@ -54,16 +56,21 @@ function practicePage({ section, settings, sessions, modules }) {
   let drillBpm = null; // the tempo you finished the drill at
   let resumePulse = false;
 
+  const { unit } = places.find((place) => place.lesson === lesson);
+  const guided = lessonParts({ ...session, voicings: keyVoicings(lesson, unit.lessons), onBacking: (when) => pulse.refresh(when) });
   const pulse = metronomePanel({
     bpm: session.bpm,
     note: () => (free ? practice.pc : key),
     onRunning: (on) => awake.set('pulse', on),
-    canPlayBand: () => free,
+    backing: () => (free ? { sound: 'band', chords: rockProgression(practice.pc) } : guided.backing()),
+    level: SOUNDS[settings.bandLevel],
+    onLevel: (level) => save({ settings: { bandLevel: SOUNDS.indexOf(level) } }).catch(console.error),
+    onChord: (playing) => guided.mark(playing),
     onSettings: () => openBandSettings(pulse),
   });
   pulse.metronome.tune(settings);
   const timer = timerPanel({
-    onChange: (now, before) => {
+    onChange: (now, before, byHand) => {
       awake.set('timer', now.status === 'running');
       if (now.status === 'running' && before.status !== 'running') {
         // The pulse comes in with the session. After a pause, only if it was on before.
@@ -77,7 +84,7 @@ function practicePage({ section, settings, sessions, modules }) {
         drillBpm = null;
         guided.show('intro');
       } else if (now.part !== before.part || before.status === 'ready') {
-        guided.show(['drill', 'step-0', 'apply'][now.part]);
+        guided.show(['drill', 'step-0', 'apply'][now.part], byHand ? 'bar' : 'loop');
       }
       if (now.status === 'done' && before.status !== 'done') log();
     },
@@ -85,9 +92,7 @@ function practicePage({ section, settings, sessions, modules }) {
       if (part === 1) guided.follow(elapsed);
     },
   });
-  const { unit } = places.find((place) => place.lesson === lesson);
-  const guided = lessonParts({ ...session, voicings: keyVoicings(lesson, unit.lessons) });
-  const explore = neckParts('today', { onChange: pulse.refresh, aside: pulse.chords });
+  const explore = neckParts('today', { onChange: () => pulse.refresh(), aside: pulse.chords });
 
   const log = () => openLogForm({
     session,
@@ -130,7 +135,7 @@ function practicePage({ section, settings, sessions, modules }) {
       laidOut = free;
     }
     (free ? explore : guided).draw();
-    pulse.refresh();
+    pulse.refresh('bar');
   }
 
   return {

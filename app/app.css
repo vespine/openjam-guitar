@@ -131,13 +131,11 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .beats { display: flex; align-items: center; gap: 16px; }
 .beat { width: 32px; height: 32px; border: 3px solid var(--text-muted); border-radius: 50%; }
 .beat:first-child { width: 40px; height: 40px; border-radius: 11px; }
-/* The cog sits in the corner, clear of the beats. */
-.metronome { position: relative; }
-.cog { position: absolute; top: 6px; right: 6px; min-width: 44px; min-height: 44px; padding: 0; border-color: transparent; }
+.cog { min-width: 44px; padding: 0; border-color: transparent; }
 .cog::before { content: ""; width: 24px; height: 24px; background: currentColor; mask: url("../icons/settings.svg") center / contain no-repeat; }
 
 /* Wide enough for its longest name, so the buttons beside it never move. */
-.metronome .toggle { min-width: 152px; }
+.metronome .toggle { min-width: 142px; padding: 0 6px; }
 .metronome legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .metronome fieldset .row { gap: 6px; }
 .metronome fieldset .choice span { min-width: 44px; padding: 0 9px; }
@@ -164,6 +162,9 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .chord-buttons .taught { border-color: var(--chord-note); color: var(--chord-note); }
 .chord-buttons .home[aria-pressed="true"] { background: var(--root-note); border-color: var(--root-note); color: var(--on-root-note); }
 .chord-buttons .taught[aria-pressed="true"] { background: var(--chord-note); border-color: var(--chord-note); color: var(--on-chord-note); }
+/* What the band is playing, and what comes next: a solid ring, then a dotted one. */
+.chord-buttons .playing { outline: 3px solid var(--text); outline-offset: 1px; }
+.chord-buttons .upcoming { outline: 3px dotted var(--text); outline-offset: 1px; }
 .chord-number { opacity: 0.7; }
 .neck { position: relative; overflow-x: auto; }
 .board { display: grid; grid-template-columns: 24px repeat(16, minmax(44px, 1fr)); min-width: 728px; }
@@ -365,6 +366,5 @@ textarea {
 @media (min-width: 900px) and (orientation: portrait) {
   .practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
   .practice-head .row { grid-area: 1 / 2 / 3; margin-top: 0; }
-  .metronome:has(fieldset:not([hidden] *)) { padding-block: 10px; }
-  .cog { position: static; }
+  .metronome { padding-block: 10px; }
 }

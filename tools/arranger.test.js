@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Arranger, quieter } from './arranger.js';
+
+const rock = { sound: 'band', chords: ['E', 'A', 'B', 'E'], countIn: true };
+const pop = { sound: 'band', chords: ['E', 'B', 'C♯m', 'A'], countIn: true };
+const pulse = { sound: 'pulse' };
+
+// What each bar plays, from one beat to another: 'drums' or the chord.
+const bars = (arranger, from, to) => {
+  const heard = [];
+  for (let beat = from; beat < to; beat++) {
+    const { sound, chord } = arranger.at(beat);
+    if (beat % 4 === 0) heard.push(chord ?? sound);
+  }
+  return heard.join(' ');
+};
+const started = (backing) => {
+  const arranger = new Arranger();
+  arranger.start(backing);
+  return arranger;
+};
+
+test('a lesson starts with a bar of drums, then loops the chords', () => {
+  assert.equal(bars(started(rock), 0, 28), 'drums E A B E E A');
+});
+
+test('without a count-in, the chords start at once', () => {
+  assert.equal(bars(started({ ...rock, countIn: false }), 0, 12), 'E A B');
+});
+
+test('it says which chord is next, also during the bar of drums', () => {
+  const arranger = started(rock);
+  assert.deepEqual(arranger.at(1), { sound: 'drums', chord: null, upcoming: 'E' });
+  assert.deepEqual(arranger.at(9), { sound: 'band', chord: 'A', upcoming: 'B' });
+});
+
+test('new chords wait for the loop to finish, then a bar of drums', () => {
+  const arranger = started(rock);
+  bars(arranger, 0, 9);
+  arranger.change(pop, 'loop');
+  assert.equal(bars(arranger, 9, 40), 'B E drums E B C♯m A');
+});
+
+test('after a tap, new chords only wait for the bar', () => {
+  const arranger = started(rock);
+  bars(arranger, 0, 9);
+  arranger.change(pop, 'bar');
+  assert.equal(bars(arranger, 9, 24), 'drums E B');
+});
+
+test('the same chords carry straight on', () => {
+  const arranger = started(rock);
+  bars(arranger, 0, 9);
+  arranger.change({ ...rock, countIn: false }, 'loop');
+  assert.equal(bars(arranger, 9, 28), 'B E E A');
+});
+
+test('drums and pulse have no loop to finish, and need no count-in', () => {
+  const arranger = started(pulse);
+  bars(arranger, 0, 6);
+  arranger.change({ sound: 'drums' }, 'loop');
+  assert.equal(arranger.at(7).sound, 'pulse');
+  assert.equal(bars(arranger, 8, 12), 'drums');
+  arranger.change(rock, 'loop');
+  assert.equal(bars(arranger, 12, 24), 'drums E A');
+});
+
+test('a new key in free practice is heard on the next beat, at the same place in the loop', () => {
+  const arranger = started({ sound: 'band', chords: ['E', 'A', 'B', 'E'] });
+  bars(arranger, 0, 6);
+  arranger.change({ sound: 'band', chords: ['A', 'D', 'E', 'A'] }, 'now');
+  assert.equal(arranger.at(6).chord, 'D');
+});
+
+test('only the last change counts', () => {
+  const arranger = started(rock);
+  bars(arranger, 0, 9);
+  arranger.change(pop, 'bar');
+  arranger.change(rock, 'bar');
+  assert.equal(bars(arranger, 9, 20), 'B E');
+});
+
+test('your setting is the most you hear', () => {
+  assert.equal(quieter('band', 'drums'), 'drums');
+  assert.equal(quieter('pulse', 'band'), 'pulse');
+  assert.equal(quieter('bass', 'bass'), 'bass');
+});

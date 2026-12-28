@@ -5,7 +5,11 @@
   "intro": "C major pentatonic Box 5 sits right on your chord zone, so the notes are already under your fingers. They work over all four chords.",
   "drill": {
     "text": "Last session's zone chords: C, F, G, C. One strum per beat, four beats each.",
-    "startBpm": 60
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["C", "F", "G", "C"]
+    }
   },
   "steps": [
     {
@@ -14,7 +18,10 @@
     },
     {
       "text": "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
-      "seconds": 90
+      "seconds": 90,
+      "band": {
+        "sound": "drums"
+      }
     },
     {
       "text": "Find the C notes, the squares on the neck: A string fret 3 and G string fret 5. Those are your landing spots.",
@@ -22,10 +29,20 @@
     },
     {
       "text": "Strum C for 4 beats, then play a fill of 3 or 4 notes that ends on a C. Do the same after F and after G.",
-      "seconds": 120
+      "seconds": 120,
+      "band": {
+        "sound": "band",
+        "chords": ["C", "C", "F", "F", "G", "G"]
+      }
     }
   ],
-  "apply": "Go back and forth: 4 beats of chords, 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+  "apply": {
+    "text": "Go round C, F and G: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "band": {
+      "sound": "band",
+      "chords": ["C", "C", "F", "F", "G", "G"]
+    }
+  },
   "done": "Five fills in a row land on a C, in time with the pulse at 60 BPM.",
   "neck": {
     "show": "major",

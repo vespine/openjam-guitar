@@ -87,7 +87,8 @@ function chime() {
   [64, 71].forEach((midi, i) => pulse(audio, audio.currentTime + 0.05 + i * 0.25, frequency(midi)));
 }
 
-/** The timer with its controls. `onChange` gets the new and the last state when the status or part changes.
+/** The timer with its controls. `onChange` gets the new and the last state when the status or part changes, and whether
+    "Next part" was tapped.
     `onTick` gets the state several times a second while it runs. */
 export function timerPanel({ onChange, onTick }) {
   const timer = new SessionTimer();
@@ -105,14 +106,14 @@ export function timerPanel({ onChange, onTick }) {
     draw();
   });
   go.classList.add('primary');
-  const next = button('Next part', () => { timer.next(); draw(); });
+  const next = button('Next part', () => { timer.next(); draw(true); });
   const reset = button('Reset', resetTimer);
   function resetTimer() {
     timer.reset();
     draw();
   }
 
-  function draw() {
+  function draw(byHand = false) {
     const state = timer.state();
     const moved = state.part > shown.part || (state.status === 'done' && shown.status !== 'done');
     if (moved) chime();
@@ -130,8 +131,8 @@ export function timerPanel({ onChange, onTick }) {
     reset.disabled = state.status === 'ready';
 
     clearTimeout(ticking);
-    if (state.status === 'running') ticking = setTimeout(draw, 200);
-    if (state.status !== before.status || state.part !== before.part) onChange(state, before);
+    if (state.status === 'running') ticking = setTimeout(() => draw(), 200);
+    if (state.status !== before.status || state.part !== before.part) onChange(state, before, byHand);
     if (state.status === 'running') onTick(state);
   }
   draw();

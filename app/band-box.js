@@ -13,8 +13,8 @@ export async function openBandSettings(player) {
   const presets = bandPresets(all);
   let preset = all.bandPreset ?? 0; // the one last loaded or saved
   let saving = false; // waiting to hear which preset to save to
-  // The pulse has none of these settings, so there would be nothing to hear.
-  if (player.sound() === 'pulse') player.playBand();
+  // A lesson step may only have the pulse or drums, so play everything while this is open.
+  player.tryOut(true);
 
   const problem = el('p', { role: 'alert' });
   const hear = () => player.metronome.tune({ ...settings });
@@ -106,7 +106,7 @@ export async function openBandSettings(player) {
         el('div', { className: 'row presets', role: 'group', ariaLabel: 'Presets' }, ...presetButtons, saveButton, presetNote)),
       groups, problem,
       el('div', { className: 'row' }, play, reset, el('button', { type: 'submit' }, 'Close'), health)));
-  dialog.addEventListener('close', () => { clearInterval(checking); dialog.remove(); });
+  dialog.addEventListener('close', () => { clearInterval(checking); player.tryOut(false); dialog.remove(); });
   document.body.append(dialog);
   dialog.showModal();
 }

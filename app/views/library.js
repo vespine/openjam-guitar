@@ -60,7 +60,7 @@ function lessonParts(lesson, model, board) {
       el('div', {},
         part('Drill', 3, el('p', {}, lesson.drill.text), el('p', { className: 'muted' }, `Start at ${lesson.drill.startBpm} BPM.`)),
         part('Focus', 5, el('ol', { className: 'steps' }, ...lesson.steps.map(({ text, seconds }) => el('li', {}, text, el('span', { className: 'muted' }, ` (about ${minutes(seconds)})`))))),
-        part('Apply', 2, el('p', {}, lesson.apply))),
+        part('Apply', 2, el('p', {}, lesson.apply.text))),
       el('div', {},
         el('section', { className: 'panel tab-area' }, el('h3', {}, 'Tab'), tabBlock(lessonTab(lesson)), ...fingerings(lesson)),
         el('section', { className: 'panel' }, el('h3', {}, 'Done when'), el('p', {}, lesson.done)))),

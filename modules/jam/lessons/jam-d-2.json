@@ -5,7 +5,11 @@
   "intro": "The same four chords, all between frets 2 and 7. No jumping around the neck, and a higher sound than open chords.",
   "drill": {
     "text": "Last session's open chords: D, A, Bm, G. One strum per beat, four beats each.",
-    "startBpm": 60
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["D", "A", "Bm", "G"]
+    }
   },
   "steps": [
     {
@@ -18,14 +22,28 @@
     },
     {
       "text": "Play I–IV–V–I in the zone: D, G, A, D. Four beats each at 60 BPM. Your index finger stays between frets 2 and 5.",
-      "seconds": 90
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["D", "G", "A", "D"]
+      }
     },
     {
       "text": "Now I–V–vi–IV: D, A, Bm, G. Four beats each at 60 BPM.",
-      "seconds": 90
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["D", "A", "Bm", "G"]
+      }
     }
   ],
-  "apply": "Imagine a friend strumming the open chords. Play your zone shapes short and light on beats 2 and 4, so both parts fit together.",
+  "apply": {
+    "text": "Play D, G, A, D with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the open chords, so both parts fit together.",
+    "band": {
+      "sound": "band",
+      "chords": ["D", "G", "A", "D"]
+    }
+  },
   "done": "I–IV–V–I loops 4 times at 60 BPM, all in the zone, without a gap.",
   "chords": [
     {

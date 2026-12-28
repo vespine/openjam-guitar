@@ -21,9 +21,6 @@ export function rockProgression(pc) {
   return [0, 3, 4, 0].map((i) => family[i]);
 }
 
-/** The chord playing on a beat, counted from the start: one bar each, round and round. */
-export const chordAt = (chords, beat) => chords[Math.floor(beat / BEATS) % chords.length];
-
 const atOrAbove = (lowest, pc) => lowest + ((pc - lowest) % 12 + 12) % 12;
 
 /**

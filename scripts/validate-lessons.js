@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isVoicing, parseFrets } from '../theory/caged.js';
 import { chordFamily } from '../theory/keys.js';
+import { hasChords } from '../tools/arranger.js';
 
 const FOCUS_SECONDS = 300;
 const readJson = (...path) => JSON.parse(readFileSync(join(...path), 'utf8'));
@@ -71,6 +72,13 @@ export function checkLesson(lesson) {
     if (!isVoicing(parseFrets(frets), name)) found.push(`${name} ${frets} does not play ${name}`);
     for (const each of new Set([fingers, altFingers])) {
       if (!canFinger(parseFrets(frets), each)) found.push(`${name} ${frets} can't be played with fingers ${each}`);
+    }
+  }
+  for (const { band } of [lesson.drill, ...lesson.steps, lesson.apply]) {
+    if (!band) continue;
+    if (hasChords(band.sound) !== Boolean(band.chords)) found.push(`band with ${band.sound} should ${band.chords ? 'not ' : ''}have chords`);
+    for (const name of band.chords ?? []) {
+      if (!family.includes(name)) found.push(`the band plays ${name}, which is not in the key of ${lesson.key}`);
     }
   }
   const seconds = lesson.steps.reduce((sum, step) => sum + step.seconds, 0);

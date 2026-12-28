@@ -5,7 +5,11 @@
   "intro": "Songs in D mostly use these chords: D, Em, F♯m, G, A, Bm. Four of them do most of the work: D is one (I), G is four (IV), A is five (V) and Bm is six (vi).",
   "drill": {
     "text": "D, G, A, D: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
-    "startBpm": 60
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["D", "G", "A", "D"]
+    }
   },
   "steps": [
     {
@@ -14,18 +18,34 @@
     },
     {
       "text": "Strum each chord four times, saying its number out loud: one, four, five, six.",
-      "seconds": 60
+      "seconds": 60,
+      "band": {
+        "sound": "drums"
+      }
     },
     {
       "text": "Rock progression, I–IV–V–I: D, G, A, D. Four beats each at 60 BPM, changing on beat 1.",
-      "seconds": 90
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["D", "G", "A", "D"]
+      }
     },
     {
       "text": "Pop progression, I–V–vi–IV: D, A, Bm, G. Four beats each at 60 BPM. You'll know it from hundreds of songs.",
-      "seconds": 90
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["D", "A", "Bm", "G"]
+      }
     }
   ],
-  "apply": "Put the four chords in your own order and strum a groove.",
+  "apply": {
+    "text": "Put the four chords in your own order and strum a groove.",
+    "band": {
+      "sound": "drums"
+    }
+  },
   "done": "Both progressions loop 4 times at 60 BPM without a gap.",
   "chords": [
     {
