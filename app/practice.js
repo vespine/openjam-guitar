@@ -1,4 +1,4 @@
-// What you're practising: shared by Today and Neck, so both show the same key and shape.
+// What you're practising: the key and shape on the Jam tab. Today sets them to match its lesson.
 
 import { getSettings, save } from './storage.js';
 

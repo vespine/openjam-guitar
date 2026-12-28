@@ -31,8 +31,13 @@ test('without a count-in, the chords start at once', () => {
 
 test('it says which chord is next, also during the bar of drums', () => {
   const arranger = started(rock);
-  assert.deepEqual(arranger.at(1), { sound: 'drums', chord: null, upcoming: 'E' });
-  assert.deepEqual(arranger.at(9), { sound: 'band', chord: 'A', upcoming: 'B' });
+  assert.deepEqual(arranger.at(1), { sound: 'drums', chord: null, upcoming: 'E', bar: null });
+  assert.deepEqual(arranger.at(9), { sound: 'band', chord: 'A', upcoming: 'B', bar: 1 });
+});
+
+test('it says which bar of the loop it is, as a chord can come round twice', () => {
+  const arranger = started({ ...rock, countIn: false });
+  assert.deepEqual([0, 4, 12, 15, 16].map((beat) => arranger.at(beat).bar), [0, 1, 3, 3, 0]);
 });
 
 test('new chords wait for the loop to finish, then a bar of drums', () => {

@@ -2,11 +2,11 @@ import { el } from './dom.js';
 import { VIEWS, viewFromHash } from './router.js';
 import { startUpdates } from './updates.js';
 import * as today from './views/today.js';
-import * as neck from './views/neck.js';
+import * as jam from './views/jam.js';
 import * as log from './views/log.js';
 import * as library from './views/library.js';
 
-const views = { today, neck, log, library };
+const views = { today, jam, log, library };
 
 async function route() {
   const current = viewFromHash(location.hash);

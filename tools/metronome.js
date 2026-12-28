@@ -2,6 +2,7 @@
 
 import { choices } from '../app/choices.js';
 import { el } from '../app/dom.js';
+import { takeTurn } from '../app/turns.js';
 import { keyName } from '../theory/keys.js';
 import { frequency } from '../theory/notes.js';
 import { Arranger, hasChords, quieter, SOUNDS } from './arranger.js';
@@ -135,27 +136,19 @@ export class Metronome {
 const LABELS = { pulse: 'Pulse', drums: 'Drums', bass: 'Bass', band: 'Band' };
 
 /**
- * The metronome with its controls, and `chords`: the band's chord now and next, to show by the neck.
+ * The metronome with its controls. `id` keeps the buttons of two of them apart.
  * `note` and `backing` are functions, so the sound follows the key and the lesson: call `refresh` when they change.
- * `level` is the most to hear, one of SOUNDS. `onLevel` gets a new one. `onChord` gets { chord, upcoming } on each beat, and
- * null when there are none to follow. `onSettings` runs when the cog is tapped.
+ * `level` is the most to hear, one of SOUNDS. `onLevel` gets a new one. `onChord` gets what Arranger.at says on each beat,
+ * or null when there are no chords to follow. `quiet` stops it when something else starts to play, unless `stop` is enough. `onSettings` runs when the cog is tapped.
  */
-export function metronomePanel({ bpm, note, backing, level, onLevel, onChord, onRunning, onSettings }) {
+export function metronomePanel({ id, bpm, note, backing, level, onLevel, onChord, onRunning, onSettings, quiet }) {
   const lights = Array.from({ length: BEATS }, () => el('span', { className: 'beat' }));
   const light = (beat) => lights.forEach((dot, i) => dot.classList.toggle('on', i === beat));
   let trying = false; // the settings box is open, so play everything whatever the lesson asks for
   const wanted = () => (trying ? { sound: 'band', chords: rockProgression(note()) } : backing());
   const most = () => (trying ? 'band' : level);
   const sound = () => quieter(wanted().sound, most());
-  const chordNow = el('strong');
-  const chordNext = el('span', { className: 'muted' });
-  const chords = el('div', { className: 'chords' }, chordNow, chordNext);
-  function showChord(part) {
-    const { chord, upcoming } = part && hasChords(most()) ? part : {};
-    chordNow.textContent = chord ?? '';
-    chordNext.textContent = upcoming ? `then ${upcoming}` : '';
-    onChord(upcoming ? { chord, upcoming } : null);
-  }
+  const showChord = (part) => onChord(part?.upcoming && hasChords(most()) ? part : null);
   const metronome = new Metronome({
     bpm, note, backing: wanted, level: most,
     onBeat: (beat, part) => { light(beat % BEATS); showChord(part); },
@@ -173,6 +166,7 @@ export function metronomePanel({ bpm, note, backing, level, onLevel, onChord, on
   const toggle = button('', () => (metronome.running ? stop() : start()));
   toggle.classList.add('primary', 'toggle');
   function start() {
+    takeTurn(quiet ?? stop);
     if (!metronome.running) metronome.start();
     changed();
   }
@@ -197,8 +191,7 @@ export function metronomePanel({ bpm, note, backing, level, onLevel, onChord, on
     }
     const name = hasChords(sound()) ? 'band' : sound();
     toggle.textContent = toggle.ariaLabel = `${metronome.running ? 'Stop' : 'Start'} ${keyName(note(), 'major')} ${name}`;
-    // Before it starts, show which chords come first.
-    if (!metronome.running) showChord(!now.countIn && now.chords ? { chord: now.chords[0], upcoming: now.chords[1] } : null);
+    if (!metronome.running) showChord(null);
   }
   /** Plays the whole band while its settings are being changed. */
   function tryOut(on) {
@@ -206,7 +199,7 @@ export function metronomePanel({ bpm, note, backing, level, onLevel, onChord, on
     refresh(on ? 'now' : 'bar');
   }
   const sounds = choices({
-    legend: 'The most to hear', name: 'sound', value: level, options: SOUNDS.map((value) => [value, LABELS[value]]),
+    legend: 'The most to hear', name: `${id}-sound`, value: level, options: SOUNDS.map((value) => [value, LABELS[value]]),
     onPick: (value) => {
       level = value;
       metronome.hush();
@@ -231,5 +224,5 @@ export function metronomePanel({ bpm, note, backing, level, onLevel, onChord, on
       }, 'Tap the tempo'),
       toggle,
       cog));
-  return { panel, chords, metronome, start, stop, refresh, tryOut };
+  return { panel, metronome, start, stop, refresh, tryOut };
 }

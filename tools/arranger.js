@@ -29,7 +29,7 @@ export class Arranger {
     this.#next = { backing, when };
   }
 
-  /** What to play on a beat: { sound, chord, upcoming }. The chord is null in a bar of drums or without chords. */
+  /** What to play on a beat: { sound, chord, upcoming, bar }. `bar` counts through the chords. It and the chord are null in a bar of drums or without chords. */
   at(beat) {
     if (this.#next && this.#isTime(beat)) {
       const { backing, when } = this.#next;
@@ -38,10 +38,10 @@ export class Arranger {
       this.#now = backing;
     }
     const { sound, chords } = this.#now;
-    if (!chords) return { sound, chord: null, upcoming: null };
-    if (beat < this.#from) return { sound: quieter(sound, 'drums'), chord: null, upcoming: chords[0] };
-    const bar = Math.floor((beat - this.#from) / BEATS);
-    return { sound, chord: chords[bar % chords.length], upcoming: chords[(bar + 1) % chords.length] };
+    if (!chords) return { sound, chord: null, upcoming: null, bar: null };
+    if (beat < this.#from) return { sound: quieter(sound, 'drums'), chord: null, upcoming: chords[0], bar: null };
+    const bar = Math.floor((beat - this.#from) / BEATS) % chords.length;
+    return { sound, chord: chords[bar], upcoming: chords[(bar + 1) % chords.length], bar };
   }
 
   #isTime(beat) {

@@ -10,7 +10,8 @@ const VERSION = 1;
 const SETTINGS = {
   weeklyTarget: [1, 7],
   pulseNote: [0, 11],
-  bandLevel: [0, SOUNDS.length - 1], // the most to hear
+  bandLevel: [0, SOUNDS.length - 1], // the most to hear in lessons
+  jamLevel: [0, SOUNDS.length - 1],
   bandPreset: [0, PRESETS - 1],
   ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
 };

@@ -148,11 +148,6 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .neck-head legend, .controls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .controls { grid-area: controls; display: grid; align-content: center; gap: 10px; }
 
-/* The chord the band is on, big enough to read while playing. */
-.chords { display: flex; align-items: baseline; gap: 10px; }
-.chords strong { font: 700 40px/1 var(--display); color: var(--primary); min-width: 1.2em; text-align: right; }
-.chords span { min-width: 3.8em; }
-
 /* A long press here would select text and open the browser's search. */
 .neck-area, .choice { user-select: none; -webkit-user-select: none; }
 .chord-buttons button, .chord-buttons button[aria-pressed] { gap: 7px; padding: 0 12px; font-weight: 500; }
@@ -286,18 +281,36 @@ textarea {
   resize: vertical;
 }
 
+/* The band's chords, one bar each, big enough to read while playing. The one it's on is filled in. */
+.jam-head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 0 1 720px; margin: 0; padding: 0; list-style: none; }
+.bars li {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 6px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font: 700 40px/1 var(--display);
+}
+.bars .chord-number { font: 500 18px/1 Barlow, sans-serif; }
+.bars .playing { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
 /* Phone, and anything too small for the tablet layouts: one column. */
-.practice, .neck-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.practice, .jam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .practice { grid-template-areas: "head" "timer" "controls" "pulse" "neck" "tab"; }
 .practice-head { grid-area: head; }
-.neck-view { grid-template-areas: "neck" "controls" "tab"; }
+.jam { grid-template-areas: "head" "controls" "pulse" "neck" "tab"; }
 
 /* Tablet in portrait */
 @media (min-width: 900px) {
   :root { --control: 52px; --string-gap: 58px; --dot: 46px; --dot-text: 19px; --clock: 120px; }
   main { padding-inline: 20px; }
   .practice { grid-template: "head head" auto "timer timer" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
-  .neck-view { grid-template: "neck neck" auto "controls tab" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .jam { grid-template: "head head" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .jam h2 { font-size: 36px; }
+  .bars li { font-size: 56px; }
   .timer-top { display: flex; justify-content: space-between; align-items: center; }
   .part-name { font-size: 32px; }
   .metronome { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
@@ -324,7 +337,8 @@ textarea {
     --dot: 44px;
     --clock: 84px;
   }
-  #view-neck { --string-gap: clamp(44px, calc((100dvh - 408px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
+  /* The same for Jam, which has no timer. */
+  #view-jam { --string-gap: clamp(44px, calc((100dvh - 522px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
 
   body { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
   .dock {
@@ -343,9 +357,9 @@ textarea {
   #update { flex-direction: column; margin: 0; text-align: center; line-height: 1.2; }
   main { grid-area: 1 / 2; padding: calc(12px + env(safe-area-inset-top)) 20px 12px 12px; }
 
-  .practice, .neck-view { gap: 12px 16px; }
+  .practice, .jam { gap: 12px 16px; }
   .practice { grid-template: "head timer timer" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
-  .neck-view { grid-template: "neck neck" auto "controls tab" auto / 570px minmax(0, 1fr); }
+  .jam { grid-template: "head head head" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
   .practice-head { align-self: center; }
   .practice-head h2 { font-size: 36px; }
   .practice-head .row { flex-wrap: nowrap; }

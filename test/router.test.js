@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { viewFromHash } from '../app/router.js';
 
 test('each view has its own hash', () => {
-  for (const view of ['today', 'neck', 'log', 'library']) {
+  for (const view of ['today', 'jam', 'log', 'library']) {
     assert.equal(viewFromHash('#' + view), view);
   }
 });

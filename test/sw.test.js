@@ -21,7 +21,7 @@ async function answer(path, method = 'GET') {
 }
 
 test('the app opens offline from any of its addresses', async () => {
-  for (const path of ['./', '#today', 'index.html#log', '?source=x#neck']) {
+  for (const path of ['./', '#today', 'index.html#log', '?source=x#jam']) {
     assert.equal(await answer(path), `${SCOPE}index.html`, path);
   }
 });

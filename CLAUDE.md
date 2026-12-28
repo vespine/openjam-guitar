@@ -65,7 +65,7 @@ link or its `claude.use('db')` sync code.
 
 ## v0.1 build order
 
-1. App shell: views (Today, Neck, Log, Library), manifest, service worker,
+1. App shell: views (Today, Jam, Log, Library), manifest, service worker,
    IndexedDB store with JSON export and import.
 2. Theory core ported from the prototype, with tests.
 3. Tools: metronome, timer, fretboard view, tab block.

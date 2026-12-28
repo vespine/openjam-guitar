@@ -113,6 +113,12 @@ export function timerPanel({ onChange, onTick }) {
     draw();
   }
 
+  function pause() {
+    if (timer.state().status !== 'running') return;
+    timer.pause();
+    draw();
+  }
+
   function draw(byHand = false) {
     const state = timer.state();
     const moved = state.part > shown.part || (state.status === 'done' && shown.status !== 'done');
@@ -142,5 +148,5 @@ export function timerPanel({ onChange, onTick }) {
     el('div', { className: 'parts' }, ...timer.parts.map((part, i) => el('div', { style: `flex-grow: ${part.seconds}` },
       el('div', { className: 'bar' }, bars[i]),
       el('div', { className: 'muted' }, `${part.name} ${part.seconds / 60} min`)))));
-  return { panel, timer, reset: resetTimer };
+  return { panel, timer, pause, reset: resetTimer };
 }
