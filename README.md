@@ -39,4 +39,7 @@ Then open http://localhost:8000.
 
 ## Licence
 
-Code is MIT licensed. Lesson content in `modules/` is CC BY-SA 4.0.
+Copyright (c) 2026 vespine.
+
+Code is licensed under the GNU GPL v3 ([LICENSE](LICENSE)). Lesson content in `modules/` is
+CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)).

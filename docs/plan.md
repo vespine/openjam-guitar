@@ -58,7 +58,7 @@ the order E, A, G, D, C, then F, B flat and minor keys.
 | Code | Plain ES modules, no build step |
 | Lessons | JSON per module, checked by a schema |
 | Storage | IndexedDB, JSON export and import |
-| Licences | MIT (code), CC BY-SA 4.0 (lessons) |
+| Licences | GPL v3 (code), CC BY-SA 4.0 (lessons) |
 | Notation | Own tab renderer now; alphaTab (MPL-2.0) later |
 | Listening | pitchy (MIT) from v0.4; audiojs pitch-detection (MIT) for chords and key |
 

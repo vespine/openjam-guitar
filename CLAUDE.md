@@ -64,4 +64,4 @@ link or its `claude.use('db')` sync code.
 
 ## Licences
 
-Code: MIT (`LICENSE`). Lesson content in `modules/`: CC BY-SA 4.0 (`LICENSE-CONTENT`).
+Code: GPL v3 (`LICENSE`). Lesson content in `modules/`: CC BY-SA 4.0 (`LICENSE-CONTENT`).
