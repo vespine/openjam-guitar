@@ -82,7 +82,7 @@ export function voicingModel({ name, frets, fingers }) {
 }
 
 /** Draws a model. `label` is what the dots say: 'note', 'interval' or 'finger'.
-    With `onMark`, the shape and box names under the neck are buttons, and `pick` is the one that's on. Low E is at the bottom, as in tab. */
+    With `onMark`, the frets where a shape or box starts are buttons, and `pick` is the one that's on. Low E is at the bottom, as in tab. */
 export function fretboard({ cells, marks, windows, caption }, { label = 'note', pick, onMark } = {}) {
   const inside = (fret) => windows.some(([first, last]) => fret >= first && fret <= last);
   const board = el('div', { className: 'board', role: onMark ? 'group' : 'img', ariaLabel: caption });
@@ -96,21 +96,28 @@ export function fretboard({ cells, marks, windows, caption }, { label = 'note', 
       board.append(square);
     });
   }
-  board.append(el('div'), ...FRETS.map((fret) => el('div', { className: `fret-number${INLAYS.includes(fret) ? ' inlay' : ''}` }, String(fret))));
-  board.append(el('div'), ...FRETS.map((fret) => mark(marks[fret], pick, onMark && (() => onMark(marks[fret], fret)))));
+  board.append(el('div'), ...FRETS.map((fret) => fretNumber(fret, marks[fret], pick, onMark)));
   return el('div', { className: 'neck' }, board);
 }
 
-function mark(name, pick, onclick) {
-  if (name === undefined) return el('div', { className: 'mark' });
-  const text = typeof name === 'number' ? pickLabel(name) : name;
-  if (!onclick) return el('div', { className: 'mark' }, text);
-  return el('button', { type: 'button', className: 'mark', ariaLabel: pickLabel(name), ariaPressed: String(name === pick), onclick }, text);
+/** The number under a fret. Where a shape or box starts it also says which, as a button if there's an `onMark`. */
+function fretNumber(fret, mark, pick, onMark) {
+  const className = `fret-number${INLAYS.includes(fret) ? ' inlay' : ''}`;
+  if (mark === undefined) return el('div', { className }, String(fret));
+  const text = [el('span', { className: 'number' }, String(fret)), typeof mark === 'number' ? pickLabel(mark) : mark];
+  if (!onMark) return el('div', { className: `${className} mark` }, ...text);
+  return el('button', {
+    type: 'button',
+    className: `${className} mark`,
+    ariaLabel: `${pickLabel(mark)}, fret ${fret}`,
+    ariaPressed: String(mark === pick),
+    onclick: () => onMark(mark, fret),
+  }, ...text);
 }
 
 /** Puts the keyboard focus back on a shape or box name after a redraw. */
 export function focusMark(neck, fret) {
-  neck.querySelectorAll('.mark')[fret].focus({ preventScroll: true });
+  neck.querySelectorAll('.fret-number')[fret].focus({ preventScroll: true });
 }
 
 /** On a narrow screen, scrolls sideways so the picked shape is in the middle. */

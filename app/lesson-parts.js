@@ -6,6 +6,8 @@ import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
 import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
+let label = 'note'; // what the dots say, kept from one chord and lesson to the next
+
 /** `voicings` are the key's chords 1 to 6, for the buttons above the neck. */
 export function lessonParts({ lesson, bpm, voicings }) {
   const guide = el('div', { className: 'panel guide' });
@@ -32,7 +34,6 @@ export function lessonParts({ lesson, bpm, voicings }) {
     if (focus) guide.querySelector('input:checked').focus({ preventScroll: true });
   }
 
-  let label = 'note';
   let pick = lessonPick(lesson);
   let chord = null; // the chord picked above the neck, or null for the lesson's own neck
   const head = el('div', { className: 'neck-head' });
@@ -41,7 +42,6 @@ export function lessonParts({ lesson, bpm, voicings }) {
     onclick: () => {
       chord = chord === voicing ? null : voicing;
       pick = lessonPick(lesson);
-      label = chord ? 'finger' : 'note';
       drawNeck();
     },
   }, el('span', { className: 'chord-number' }, String(i + 1)), voicing.name));
@@ -54,8 +54,10 @@ export function lessonParts({ lesson, bpm, voicings }) {
 
   function drawNeck(focus = false) {
     const model = chord ? voicingModel(chord) : lessonNeck(lesson, pick);
+    // Only a chord has fingers. Without one, show notes, but remember the choice for the next chord.
+    const shown = !chord && label === 'finger' ? 'note' : label;
     const board = fretboard(model, {
-      label,
+      label: shown,
       pick,
       onMark: (name, fret) => {
         pick = name === pick ? 'all' : name;
@@ -66,7 +68,7 @@ export function lessonParts({ lesson, bpm, voicings }) {
     title.textContent = model.caption;
     chordButtons.forEach((button, i) => { button.ariaPressed = String(voicings[i] === chord); });
     labels.replaceChildren(choices({
-      legend: 'Label dots with', name: 'lesson-labels', value: label,
+      legend: 'Label dots with', name: 'lesson-labels', value: shown,
       options: [...(chord ? [['finger', 'Fingers']] : []), ['note', 'Notes'], ['interval', 'Intervals']],
       onPick: (value) => { label = value; drawNeck(true); },
     }));

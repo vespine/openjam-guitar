@@ -157,12 +157,12 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 }
 .fret.nut { border-right: 6px solid var(--text); }
 .fret.inside { box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--text) 12%, transparent); }
-.fret-number, .mark { text-align: center; }
-.fret-number { padding-top: 4px; color: var(--text-muted); }
+.fret-number { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; min-height: 44px; margin-top: 4px; color: var(--text-muted); }
 .fret-number.inlay { color: var(--text); font-weight: 600; }
-.mark { min-height: 24px; font: 700 17px/24px var(--display); white-space: nowrap; }
-.neck-view .mark, .practice .mark { min-height: 44px; }
-button.mark { min-width: 0; width: 100%; padding: 0; }
+/* Where a shape or box starts: "7 A", or "7 Box 2" on two lines if it's too narrow for one. */
+.fret-number.mark { gap: 0 6px; min-width: 0; padding: 0; color: var(--text); font-weight: 600; font-size: 17px; line-height: 1.1; }
+.mark .number { opacity: 0.7; font-weight: 500; }
+button.mark[aria-pressed="true"] { color: var(--on-primary); }
 
 /* Shape as well as colour: roots are square, chord notes round, extra notes dashed. */
 .dot {
@@ -268,7 +268,7 @@ textarea {
   .lesson-tab .tab { flex: none; }
   .lesson-tab .fingerings { font-size: 17px; line-height: 1.4; }
   .lesson-tab .fingerings .muted { margin-top: 4px; font-size: 16px; line-height: 1.25; }
-  button.mark { width: calc(100% - 6px); margin: 0 3px; }
+  button.mark { margin: 4px 3px 0; }
   .lesson-list ol { grid-template-columns: repeat(4, 1fr); }
   .lesson-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .string-name, .fret-number { font-size: 20px; }
@@ -279,11 +279,11 @@ textarea {
   :root {
     --control: 50px;
     /* Whatever height is left after everything else on Today. */
-    --string-gap: clamp(44px, calc((100dvh - 598px) / 6), 76px);
+    --string-gap: clamp(44px, calc((100dvh - 570px) / 6), 76px);
     --dot: 44px;
     --clock: 84px;
   }
-  #view-neck { --string-gap: clamp(44px, calc((100dvh - 436px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
+  #view-neck { --string-gap: clamp(44px, calc((100dvh - 408px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
 
   body { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
   .dock {
