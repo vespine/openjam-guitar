@@ -6,7 +6,8 @@ import { takeTurn } from '../app/turns.js';
 import { keyName } from '../theory/keys.js';
 import { frequency } from '../theory/notes.js';
 import { Arranger, hasChords, quieter, SOUNDS } from './arranger.js';
-import { Band, bandNotes, rockProgression } from './band.js';
+import { Band, bandNotes } from './band.js';
+import { progressionIn } from './progressions.js';
 import { openAudio, pulse, soundDelay } from './sound.js';
 
 const BEATS = 4;
@@ -137,15 +138,15 @@ const LABELS = { pulse: 'Pulse', drums: 'Drums', bass: 'Bass', band: 'Band' };
 
 /**
  * The metronome with its controls. `id` keeps the buttons of two of them apart.
- * `note` and `backing` are functions, so the sound follows the key and the lesson: call `refresh` when they change.
+ * `note`, `key` (its name) and `backing` are functions, so the sound follows the key and the lesson: call `refresh` when they change.
  * `level` is the most to hear, one of SOUNDS. `onLevel` gets a new one. `onChord` gets what Arranger.at says on each beat,
  * or null when there are no chords to follow. `quiet` stops it when something else starts to play, unless `stop` is enough. `onSettings` runs when the cog is tapped.
  */
-export function metronomePanel({ id, bpm, note, backing, level, onLevel, onChord, onRunning, onSettings, quiet }) {
+export function metronomePanel({ id, bpm, note, key = () => keyName(note(), 'major'), backing, level, onLevel, onChord, onRunning, onSettings, quiet }) {
   const lights = Array.from({ length: BEATS }, () => el('span', { className: 'beat' }));
   const light = (beat) => lights.forEach((dot, i) => dot.classList.toggle('on', i === beat));
   let trying = false; // the settings box is open, so play everything whatever the lesson asks for
-  const wanted = () => (trying ? { sound: 'band', chords: rockProgression(note()) } : backing());
+  const wanted = () => (trying ? { sound: 'band', chords: backing().chords ?? progressionIn(0, note()).chords } : backing());
   const most = () => (trying ? 'band' : level);
   const sound = () => quieter(wanted().sound, most());
   const showChord = (part) => onChord(part?.upcoming && hasChords(most()) ? part : null);
@@ -190,7 +191,7 @@ export function metronomePanel({ id, bpm, note, backing, level, onLevel, onChord
       if (metronome.running) metronome.move(when);
     }
     const name = hasChords(sound()) ? 'band' : sound();
-    toggle.textContent = toggle.ariaLabel = `${metronome.running ? 'Stop' : 'Start'} ${keyName(note(), 'major')} ${name}`;
+    toggle.textContent = toggle.ariaLabel = `${metronome.running ? 'Stop' : 'Start'} ${key()} ${name}`;
     if (!metronome.running) showChord(null);
   }
   /** Plays the whole band while its settings are being changed. */

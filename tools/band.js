@@ -1,6 +1,6 @@
 // A small band to play along with: drums, bass and chords. Openly synth sounds, made here, not imitations of real instruments.
 
-import { chordFamily, chordNotes, keyName, parseChord } from '../theory/keys.js';
+import { chordNotes, parseChord } from '../theory/keys.js';
 import { frequency, pitchClass } from '../theory/notes.js';
 import { BAND_DEFAULTS, bandTone } from './band-settings.js';
 
@@ -14,12 +14,6 @@ const ROUND_OFF = new Float32Array(1025).map((_, i) => {
   const over = Math.abs(x) - 0.8;
   return over <= 0 ? x : Math.sign(x) * (0.8 + 0.15 * Math.tanh(over / 0.15));
 });
-
-/** I, IV, V, I in a major key. */
-export function rockProgression(pc) {
-  const family = chordFamily(keyName(pc, 'major'));
-  return [0, 3, 4, 0].map((i) => family[i]);
-}
 
 const atOrAbove = (lowest, pc) => lowest + ((pc - lowest) % 12 + 12) % 12;
 

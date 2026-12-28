@@ -8,6 +8,7 @@ const KEY_NAMES = {
 };
 const SCALE_STEPS = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] };
 const FAMILY = ['', 'm', 'm', '', '', 'm'];
+const MINOR_FAMILY = ['m', '°', '', 'm', 'm', '', ''];
 
 /** The usual name for the key on a pitch class: D♭ major, but C♯ minor. */
 export function keyName(pc, mode) {
@@ -21,6 +22,11 @@ export function scale(root, mode) {
 /** I, ii, iii, IV, V and vi of a major key. */
 export function chordFamily(root) {
   return FAMILY.map((quality, i) => scale(root, 'major')[i] + quality);
+}
+
+/** i, ii°, III, iv, v, VI and VII of a natural minor key. */
+export function minorFamily(root) {
+  return MINOR_FAMILY.map((quality, i) => scale(root, 'minor')[i] + quality);
 }
 
 /** Splits a major or minor chord name: 'C♯m' is { root: 'C♯', minor: true }. */

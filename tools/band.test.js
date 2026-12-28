@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bandNotes, rockProgression } from './band.js';
+import { bandNotes } from './band.js';
 import { chordFamily, chordNotes, keyName } from '../theory/keys.js';
 import { pitchClass } from '../theory/notes.js';
 
@@ -37,8 +37,4 @@ test('in every key, bass and chords only play notes of the chord, in a range a t
       assert.equal(played.size, 3, `${chord} has all three notes`);
     }
   }
-});
-
-test('the progression is I, IV, V, I', () => {
-  assert.deepEqual(rockProgression(pitchClass('E')), ['E', 'A', 'B', 'E']);
 });

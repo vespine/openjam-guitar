@@ -2,14 +2,14 @@
 
 import { awake } from '../awake.js';
 import { openBandSettings } from '../band-box.js';
+import { choices } from '../choices.js';
 import { el } from '../dom.js';
 import { neckParts } from '../neck-parts.js';
-import { loadPractice, practice } from '../practice.js';
+import { changePractice, loadPractice, practice } from '../practice.js';
 import { save } from '../storage.js';
-import { chordFamily, keyName } from '../../theory/keys.js';
 import { SOUNDS } from '../../tools/arranger.js';
-import { rockProgression } from '../../tools/band.js';
 import { metronomePanel } from '../../tools/metronome.js';
+import { PROGRESSIONS, progressionIn } from '../../tools/progressions.js';
 
 const START_BPM = 60;
 
@@ -25,6 +25,9 @@ export async function render(section) {
 }
 
 function jamPage(section, settings) {
+  let index = settings.jamProgression;
+  const progression = () => progressionIn(index, practice.pc);
+
   const title = el('h2');
   const bars = el('ol', { className: 'bars', ariaLabel: 'The band plays' });
   const parts = neckParts({ onChange: draw });
@@ -32,10 +35,12 @@ function jamPage(section, settings) {
     id: 'jam',
     bpm: START_BPM,
     note: () => practice.pc,
-    backing: () => ({ sound: 'band', chords: rockProgression(practice.pc) }),
+    key: () => progression().key,
+    backing: () => ({ sound: 'band', chords: progression().chords }),
     level: SOUNDS[settings.jamLevel],
     onLevel: (level) => save({ settings: { jamLevel: SOUNDS.indexOf(level) } }).catch(console.error),
-    onChord: (playing) => mark(playing?.bar),
+    // Until the band moves on to a new progression, its chords may not be the ones on show.
+    onChord: (playing) => mark(playing?.chord === progression().chords[playing?.bar] ? playing?.bar : -1),
     onRunning: (on) => awake.set('jam', on),
     onSettings: () => openBandSettings(band),
   });
@@ -43,25 +48,36 @@ function jamPage(section, settings) {
     [...bars.children].forEach((each, i) => each.classList.toggle('playing', i === bar));
   }
 
-  let shownKey;
-  /** Catches up with the key, here and in the band. */
-  function drawKey() {
-    if (shownKey === practice.pc) return;
-    shownKey = practice.pc;
-    const key = keyName(practice.pc, 'major');
-    const playing = [...bars.children].findIndex((each) => each.classList.contains('playing'));
-    title.textContent = `Jam in ${key}`;
-    bars.replaceChildren(...rockProgression(practice.pc).map((chord) => el('li', {},
-      el('span', { className: 'chord-number' }, String(chordFamily(key).indexOf(chord) + 1)), chord)));
-    mark(playing);
-    band.refresh();
-  }
-  function draw() {
-    drawKey();
+  const picker = choices({
+    legend: 'Progression', name: 'jam-progression', value: index,
+    options: PROGRESSIONS.map(({ name }, i) => [i, name]),
+    onPick: (picked) => {
+      index = picked;
+      save({ settings: { jamProgression: index } }).catch(console.error);
+      // Major notes clash with a minor band, so show the ones that fit.
+      if (PROGRESSIONS[index].minor && practice.mode !== 'minor') changePractice({ mode: 'minor', pick: 'all' });
+      draw('bar');
+    },
+  });
+
+  let shown;
+  /** Catches up with the key and progression, here and in the band. `when` is how soon the band changes: see Arranger.change. */
+  function draw(when = 'now') {
+    const { key, chords, numbers } = progression();
+    if (shown !== `${key} ${chords}`) {
+      shown = `${key} ${chords}`;
+      const playing = [...bars.children].findIndex((each) => each.classList.contains('playing'));
+      title.textContent = `Jam in ${key.replace('m', ' minor')}`;
+      bars.classList.toggle('long', chords.length > 4);
+      bars.replaceChildren(...chords.map((chord, i) => el('li', {}, el('span', { className: 'chord-number' }, String(numbers[i])), chord)));
+      // In a new key the band keeps its place. A new progression starts from the top.
+      if (when === 'now') mark(playing);
+      band.refresh(when);
+    }
     parts.draw();
   }
 
   section.replaceChildren(el('div', { className: 'jam' },
-    el('div', { className: 'jam-head' }, title, bars), parts.neck, parts.controls, parts.tab, band.panel));
+    el('div', { className: 'jam-head' }, title, picker, bars), parts.neck, parts.controls, parts.tab, band.panel));
   return { band, draw };
 }

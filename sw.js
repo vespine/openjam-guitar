@@ -2,11 +2,11 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = 'e74d7d8bc4b2';
+const VERSION = '0f67d36ea312';
 const FILES = {
-  'app/app.css': 'sha256-Jdn5RcORSMuvOaMJZ21CIYGePdc+aHL6gR5X+wHxFvQ=',
+  'app/app.css': 'sha256-s8Rbv4omYnKmixSxCmkNA0NHqyCUBzb/Cv2eDpzDlbU=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
-  'app/backup.js': 'sha256-G22zz5KTwXPqZX6g+yE5Y79h0ixyFNqtIol78eM95T4=',
+  'app/backup.js': 'sha256-CgCiH01MAd6oncUv/YC6VbHtgks+L+ES/m+u85WToi0=',
   'app/band-box.js': 'sha256-pbNDKdZCOTBHp6qHKHOQyEdJ/B6+JoA+y5AAuLf26k8=',
   'app/choices.js': 'sha256-CRHdYQ618ID5FBhZfg5ph/9jbM8pS/4P2uDKkxjJH6U=',
   'app/dates.js': 'sha256-IwP+UL7afedFoXNyhMzgFeUhyZb9cd73uGGKstEGlpM=',
@@ -20,11 +20,11 @@ const FILES = {
   'app/practice.js': 'sha256-6rCYfha48gdjAWTegLk8P+A+JVmkK4KT+kT2uXTtWj0=',
   'app/router.js': 'sha256-fHw0/sWEnfPqywyqTuD3eX099yIDf03CHsGz9xHQgtU=',
   'app/steps.js': 'sha256-aWl5v5wruWqPS197ZnqZOFEAB8droimQvtj6twFs+yc=',
-  'app/storage.js': 'sha256-sNJv8zmoPpoZPT7h2OENyAjzoiPjozZdDELxWRGAGqk=',
+  'app/storage.js': 'sha256-D73LW1WUPMBJNRGgFI1lQz0NK3rJpDIUvpzf+Gu9Rv8=',
   'app/themes.css': 'sha256-5R3eE9Kdk83nK6waYflpeU12QF/Kcc6csSkEyX32KzU=',
   'app/turns.js': 'sha256-5GPO9CZF4yWJxHS18liZMahWaQUAgKj9fxUIZo6t/wI=',
   'app/updates.js': 'sha256-ZyxTHGBvzN1Dp0UDTj8j7+igKU+eITyaSbqUQ5CXPbs=',
-  'app/views/jam.js': 'sha256-Fk84Lrs74OhoFCGfCMHG0feRy2zNzSSXqKibZw8Vor8=',
+  'app/views/jam.js': 'sha256-3qWM3TlxkNmn6LPRGq/2Eiyy0Hkb4TyWDKnLKKyn1lo=',
   'app/views/library.js': 'sha256-xRIt1rv98PXSn6HDpa6XExJYlXWNTFU0qOaTIG/61Hk=',
   'app/views/log.js': 'sha256-3omPjhOIMO6EZVUZnQL8/kV7SPwgXSrYDiGLUk5cy6M=',
   'app/views/today.js': 'sha256-FkVB8rCvdt+3z2YMVqKQN6Xxn5rWeij191VFp0xRAyA=',
@@ -64,13 +64,14 @@ const FILES = {
   'modules/jam/module.json': 'sha256-dOpaoatt0Q+lunWH17J+wfYE0aZgdEZIz9A1tht425Y=',
   'theory/boxes.js': 'sha256-JlHRhKdGiq5LIcgeCCZXDa3AbXocfvjwnqx/uxHDc9A=',
   'theory/caged.js': 'sha256-NU0Lb5NlyjGsaRei8VOD79FDnSOWgNiN1q4sCQI423g=',
-  'theory/keys.js': 'sha256-imYFCx2PgylUb0/EAdNKikL+SzE1PlJMUFbL6SzTYaA=',
+  'theory/keys.js': 'sha256-jKqQg8Ddm8HDUT+Ih0n3k5eXd4iaja8X1e5lNbhPQuc=',
   'theory/notes.js': 'sha256-z+cL+4+9UKv01Eao85pVYSxqOfGdSQs/Lqeo8qkT3Yk=',
   'tools/arranger.js': 'sha256-X+o+uh/VSyQUmKVqOw7YOZA9xOgeePJxRVRIjxaGXd0=',
   'tools/band-settings.js': 'sha256-X0yjPlAA29Nxf0L4H7uI9FiCfxfI06GGn/d07qhedg4=',
-  'tools/band.js': 'sha256-bYV53VJSq31wDcZJoGXStdu1ss4YUy8iE1ZT1HVy7FQ=',
+  'tools/band.js': 'sha256-8YokX6kOiI7UGHYoK62cQ0DppZnzFPUcSui+4X0N+9o=',
   'tools/fretboard.js': 'sha256-jkDMOhpRgmqsZt3MTzUxdqBTfBHMCevYxTi9uTgrjxQ=',
-  'tools/metronome.js': 'sha256-Jqj1itYRBuEEZNlyge95NgyR33ARuNEaUoakh0aT5xE=',
+  'tools/metronome.js': 'sha256-4v8F0l7rG3hJzTZL4vry5hpyZbxULC/ODw4IrRB1hbU=',
+  'tools/progressions.js': 'sha256-lN5SQ8h5hM2XtPnGRqImceXfnemusgUtnS4LNJDXD9o=',
   'tools/sound.js': 'sha256-E/nUTnaAfJ2cqnb+VIBCi1gMSD6g1D5wsrefNd1aeoo=',
   'tools/tab.js': 'sha256-7UopxcUKf1q+bgMwt0xrYpblR+KHxqLIgwLYtKFx7q0=',
   'tools/timer.js': 'sha256-sT8Yr/G814dIZkcF3lisZVRK6W/CD23ecneTariuD0Q=',

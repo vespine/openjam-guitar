@@ -283,17 +283,20 @@ textarea {
 
 /* The band's chords, one bar each, big enough to read while playing. The one it's on is filled in. */
 .jam-head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
-.bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 0 1 720px; margin: 0; padding: 0; list-style: none; }
+.jam-head legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bars { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 10px; flex: 1 0 100%; height: 104px; margin: 0; padding: 0; list-style: none; }
 .bars li {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 6px;
   border: 2px solid var(--line);
   border-radius: 12px;
-  font: 700 40px/1 var(--display);
+  font: 700 30px/1 var(--display);
 }
+/* Twelve bars, in the same space as four. */
+.bars.long { gap: 5px 10px; }
+.bars.long li { border-radius: 8px; font-size: 24px; }
 .bars .chord-number { font: 500 18px/1 Barlow, sans-serif; }
 .bars .playing { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
@@ -310,7 +313,7 @@ textarea {
   .practice { grid-template: "head head" auto "timer timer" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
   .jam { grid-template: "head head" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
   .jam h2 { font-size: 36px; }
-  .bars li { font-size: 56px; }
+  .bars:not(.long) li { font-size: 60px; }
   .timer-top { display: flex; justify-content: space-between; align-items: center; }
   .part-name { font-size: 32px; }
   .metronome { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
@@ -337,8 +340,9 @@ textarea {
     --dot: 44px;
     --clock: 84px;
   }
+  .bars { flex: 0 1 700px; }
   /* The same for Jam, which has no timer. */
-  #view-jam { --string-gap: clamp(44px, calc((100dvh - 522px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
+  #view-jam { --string-gap: clamp(44px, calc((100dvh - 546px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
 
   body { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
   .dock {

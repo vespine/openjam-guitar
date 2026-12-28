@@ -1,6 +1,7 @@
 // The export file: building it, and checking one before anything is imported.
 
 import { SOUNDS } from '../tools/arranger.js';
+import { PROGRESSIONS } from '../tools/progressions.js';
 import { arePresets, BAND_HIGHEST, PRESETS } from '../tools/band-settings.js';
 
 const APP = 'openjam-guitar';
@@ -12,6 +13,7 @@ const SETTINGS = {
   pulseNote: [0, 11],
   bandLevel: [0, SOUNDS.length - 1], // the most to hear in lessons
   jamLevel: [0, SOUNDS.length - 1],
+  jamProgression: [0, PROGRESSIONS.length - 1],
   bandPreset: [0, PRESETS - 1],
   ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
 };
