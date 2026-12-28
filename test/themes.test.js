@@ -32,6 +32,7 @@ const PAIRS = [
   ['--on-primary', '--primary', 4.5],
   ['--on-root-note', '--root-note', 4.5], ['--on-chord-note', '--chord-note', 4.5],
   ['--focus', '--bg', 3], ['--focus', '--panel', 3], ['--strings', '--fretboard', 3],
+  ['--root-note', '--panel', 4.5], ['--chord-note', '--panel', 4.5],
   ['--root-note', '--fretboard', 3], ['--chord-note', '--fretboard', 3],
 ];
 

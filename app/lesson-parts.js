@@ -39,6 +39,8 @@ export function lessonParts({ lesson, bpm, voicings }) {
   const head = el('div', { className: 'neck-head' });
   const chordButtons = voicings.map((voicing, i) => el('button', {
     type: 'button',
+    // Coloured like the neck: the home chord as a root, the lesson's others as chord notes.
+    className: !voicing.taught ? '' : i === 0 ? 'home' : 'taught',
     onclick: () => {
       chord = chord === voicing ? null : voicing;
       if (lesson.neck.show === 'chord') pick = lessonPick(lesson);

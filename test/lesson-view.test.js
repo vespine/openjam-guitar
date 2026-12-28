@@ -44,3 +44,11 @@ test('every chord button in every lesson shows a real, playable chord', () => {
     }
   }
 });
+
+test('chords the lesson teaches are told apart from the rest of the key', () => {
+  const taught = (each, others) => keyVoicings(each, others).filter((chord) => chord.taught).map(({ name }) => name);
+  assert.deepEqual(taught(unit('e')[0], unit('e')), ['E', 'A', 'B', 'C♯m']);
+  assert.deepEqual(taught(unit('e')[2], unit('e')), ['E', 'A', 'B', 'C♯m'], 'fills use the chords from the session before');
+  const minor = { ...unit('e')[0], chords: [{ name: 'F♯m', frets: '244222', fingers: '134111' }] };
+  assert.deepEqual(taught(minor, [minor]), ['F♯m']);
+});

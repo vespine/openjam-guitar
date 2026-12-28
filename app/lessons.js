@@ -44,8 +44,8 @@ export function lessonNeck(lesson, { pick = lessonPick(lesson), over } = {}) {
 }
 
 /**
- * How to play chords 1 to 6 of the lesson's key: [{ name, frets, fingers }].
- * A lesson without chords uses those of the session before it in its unit. Chords no lesson
+ * How to play chords 1 to 6 of the lesson's key: [{ name, frets, fingers, taught }].
+ * `taught` marks the lesson's own chords. A lesson without chords uses those of the session before it in its unit. Chords no lesson
  * teaches (2 and 3) use the fullest shape that stays in the same frets as the others, or the nearest.
  */
 export function keyVoicings(lesson, unitLessons) {
@@ -55,8 +55,11 @@ export function keyVoicings(lesson, unitLessons) {
     const [first, last] = fretRange(parseFrets(frets));
     return Math.max(0, zoneFirst - first) + Math.max(0, last - zoneLast);
   };
-  return chordFamily(lesson.key).map((name) => chords.find((chord) => chord.name === name)
-    ?? minorVoicings(name).sort((a, b) => outside(a) - outside(b))[0]);
+  return chordFamily(lesson.key).map((name) => {
+    const chord = chords.find((each) => each.name === name);
+    if (chord) return { ...chord, taught: true };
+    return minorVoicings(name).sort((a, b) => outside(a) - outside(b))[0];
+  });
 }
 
 /** The lesson's chords as tab or, without any, the tab of the box or shape on its neck. */

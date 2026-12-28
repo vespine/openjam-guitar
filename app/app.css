@@ -144,6 +144,12 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 /* A long press here would select text and open the browser's search. */
 .neck-area, .choice { user-select: none; -webkit-user-select: none; }
 .chord-buttons button, .chord-buttons button[aria-pressed] { gap: 7px; padding: 0 12px; font-weight: 500; }
+.chord-buttons button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.chord-buttons button.home, .chord-buttons button.taught { border-width: 2px; padding: 0 11px; }
+.chord-buttons .home { border-color: var(--root-note); color: var(--root-note); }
+.chord-buttons .taught { border-color: var(--chord-note); color: var(--chord-note); }
+.chord-buttons .home[aria-pressed="true"] { background: var(--root-note); border-color: var(--root-note); color: var(--on-root-note); }
+.chord-buttons .taught[aria-pressed="true"] { background: var(--chord-note); border-color: var(--chord-note); color: var(--on-chord-note); }
 .chord-number { opacity: 0.7; }
 .neck { position: relative; overflow-x: auto; }
 .board { display: grid; grid-template-columns: 24px repeat(16, minmax(44px, 1fr)); min-width: 728px; }

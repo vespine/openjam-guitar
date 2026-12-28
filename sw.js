@@ -2,16 +2,16 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = 'a1dc75bc77a8';
+const VERSION = 'bd6dc8c804bd';
 const FILES = {
-  'app/app.css': 'sha256-/qmBrD4pMjwoX6UEYEjkGWiE3Sd/vYwpHJxetYIn6LM=',
+  'app/app.css': 'sha256-VWHetuLlBu5dI+AOlJwgM4KEiSbppCEcbcieuZl/w7E=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
   'app/backup.js': 'sha256-JvCAPupWo3o1FGcgFyHxSonviFXOy6ywBsTF5ris2nE=',
   'app/choices.js': 'sha256-CRHdYQ618ID5FBhZfg5ph/9jbM8pS/4P2uDKkxjJH6U=',
   'app/dates.js': 'sha256-IwP+UL7afedFoXNyhMzgFeUhyZb9cd73uGGKstEGlpM=',
   'app/dom.js': 'sha256-EQjd58vYQzMdofHD2gFBPX95zLb4AsBkFLN0D6SW4dI=',
-  'app/lesson-parts.js': 'sha256-GIxrP1z3NHXGlpeUc5frcxN8i11Im3NQKv9y++4MXf4=',
-  'app/lessons.js': 'sha256-wSCBOBx2KksSvnlevvvz1tKmTuVIjSlFo5EZZE9QidM=',
+  'app/lesson-parts.js': 'sha256-tW98gLPJDtjk4/1LW/gj+rQ1+VTy0BJBtH2AexIRd8w=',
+  'app/lessons.js': 'sha256-u/vmWE+imyQhMIaXndF5pQUBWd4KlRULOKoM+owlZ3E=',
   'app/log-form.js': 'sha256-uxlz4rXvoi2gKg0b8hhtY7gniE2WZ13+lbEh9XiNwsY=',
   'app/main.js': 'sha256-BO1xoNgJa5vy70md7LFh0EjAf+PVx1P3ehX1CEcLRUs=',
   'app/neck-parts.js': 'sha256-3geDUxCASJFmj99e4U+sNMW1DT3oQzBqujvW78LvkJo=',
