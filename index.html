@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpenJam Guitar</title>
+  <meta name="description" content="A free, offline guitar tutor. Learn to jam, ten minutes a day.">
+  <meta name="theme-color" content="#2a1913">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app/app.css">
+  <script type="module" src="app/main.js"></script>
+</head>
+<body>
+  <header><h1>OpenJam Guitar</h1></header>
+
+  <main>
+    <section id="view-today" aria-label="Today"></section>
+    <section id="view-neck" aria-label="Neck" hidden></section>
+    <section id="view-log" aria-label="Log" hidden></section>
+    <section id="view-library" aria-label="Library" hidden></section>
+  </main>
+
+  <div class="dock">
+    <div id="update" role="status" hidden>
+      <span>Update ready</span>
+      <button type="button">Reload</button>
+    </div>
+    <nav aria-label="Main">
+      <a href="#today" id="nav-today">Today</a>
+      <a href="#neck" id="nav-neck">Neck</a>
+      <a href="#log" id="nav-log">Log</a>
+      <a href="#library" id="nav-library">Library</a>
+    </nav>
+  </div>
+</body>
+</html>

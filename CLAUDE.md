@@ -14,6 +14,8 @@ The full plan is in `docs/plan.md`. Read it before starting any new feature.
 - **Offline first.** The app must work with no network after the first visit:
   service worker, web app manifest, and every asset (fonts included) served from this
   repo. No CDN links, no analytics, no API calls.
+  After changing any app file, run `node scripts/update-sw.js` so `sw.js` lists it and
+  installed copies see the update. A test fails if you forget.
 - **Private by default.** Progress lives in IndexedDB on the device. Export and import
   as a JSON file. Nothing leaves the device.
 - **Lessons are data.** Lesson content lives in `modules/<id>/` as JSON files that
@@ -32,12 +34,14 @@ The full plan is in `docs/plan.md`. Read it before starting any new feature.
 ```
 index.html  manifest.webmanifest  sw.js
 app/        views, engine, storage
+fonts/  icons/
 tools/      metronome.js  timer.js  fretboard.js  tab.js
 theory/     notes.js  keys.js  caged.js  boxes.js  (+ *.test.js)
 modules/jam/module.json
 modules/jam/lessons/*.json
 schema/lesson.schema.json
-scripts/validate-lessons.js
+scripts/    validate-lessons.js  update-sw.js
+test/       tests for app/ and sw.js
 reference/  ten-minute-guitar.html (the prototype, for porting only)
 docs/       plan.md
 ```
