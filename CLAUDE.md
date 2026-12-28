@@ -24,8 +24,10 @@ The full plan is in `docs/plan.md`. Read it before starting any new feature.
   zones, pentatonic boxes, tab generators) has unit tests with known answers, e.g.
   E major open = `022100`, A minor pentatonic Box 1 = frets 5 to 8. Run
   `node --test` before every commit.
-- **Phone and tablet first.** The main device is a Galaxy Tab S8 Ultra in portrait,
-  then a phone. Touch targets at least 44px, inputs at least 16px, works in dark rooms.
+- **Tablet first.** This is a tablet app. Design every screen for a Galaxy Tab S8 Ultra
+  in portrait, then landscape, and use the space. A phone gets its own simpler layout
+  below 600px wide: it must be usable, but never shrink, hide or reorder anything on the
+  tablet to suit it. Touch targets at least 44px, inputs at least 16px, works in dark rooms.
 - **Colours live in themes.** Only `app/themes.css` sets colours, named by job
   (`--root-note`, `--on-primary`). Never rely on colour alone: on the neck, extra scale
   notes also get a dashed outline, so a black and white theme still works.
