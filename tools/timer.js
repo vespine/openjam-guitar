@@ -69,6 +69,7 @@ export class SessionTimer {
     return {
       status,
       part,
+      elapsed: inPart,
       remaining: PARTS[part].seconds - inPart,
       progress: PARTS.map(({ seconds }, i) => (i < part ? 1 : i > part ? 0 : inPart / seconds)),
     };
@@ -86,8 +87,9 @@ function chime() {
   [64, 71].forEach((midi, i) => pulse(audio, audio.currentTime + 0.05 + i * 0.25, frequency(midi)));
 }
 
-/** The timer with its controls. `onChange` gets the new and the last state when the status or part changes. */
-export function timerPanel({ onChange }) {
+/** The timer with its controls. `onChange` gets the new and the last state when the status or part changes.
+    `onTick` gets the state several times a second while it runs. */
+export function timerPanel({ onChange, onTick }) {
   const timer = new SessionTimer();
   let shown = timer.state();
   let ticking;
@@ -130,6 +132,7 @@ export function timerPanel({ onChange }) {
     clearTimeout(ticking);
     if (state.status === 'running') ticking = setTimeout(draw, 200);
     if (state.status !== before.status || state.part !== before.part) onChange(state, before);
+    if (state.status === 'running') onTick(state);
   }
   draw();
 

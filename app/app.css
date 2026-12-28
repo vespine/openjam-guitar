@@ -213,7 +213,12 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
 .steps { margin: 0; padding-left: 24px; display: grid; gap: 10px; }
 .steps li::marker { font-weight: 600; }
 .lesson .tab-area h4 { margin-top: 12px; }
-.fingerings strong { display: inline-block; min-width: 2.4em; }
+.fingerings strong { display: inline-block; min-width: 3.4em; }
+.fingerings button { gap: 8px; margin-bottom: 8px; }
+.finger-key { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 20px; }
+.finger-key dt { font-weight: 600; }
+.finger-key dd { margin: 0; }
+.steps-label { margin-left: 6px; }
 .lesson-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; }
 .lesson-head p { grid-column: 1 / -1; }
 
@@ -273,7 +278,6 @@ textarea {
   .lesson-tab:has(.fingerings) { flex-direction: row; gap: 20px; }
   .lesson-tab .tab { flex: none; }
   .lesson-tab .fingerings { font-size: 17px; line-height: 1.4; }
-  .lesson-tab .fingerings .muted { margin-top: 4px; font-size: 16px; line-height: 1.25; }
   button.mark { margin: 4px 3px 0; }
   .lesson-list ol { grid-template-columns: repeat(4, 1fr); }
   .lesson-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

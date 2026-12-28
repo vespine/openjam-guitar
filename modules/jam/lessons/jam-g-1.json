@@ -8,10 +8,22 @@
     "startBpm": 60
   },
   "steps": [
-    "Finger each chord in the tab and pick it one string at a time until every note rings. All four are open chords, so listen for strings your fingers mute by accident.",
-    "Strum each chord four times, saying its number out loud: one, four, five, six.",
-    "Rock progression, I–IV–V–I: G, C, D, G. Four beats each at 60 BPM, changing on beat 1.",
-    "Pop progression, I–V–vi–IV: G, D, Em, C. Four beats each at 60 BPM. You'll know it from hundreds of songs."
+    {
+      "text": "Finger each chord in the tab and pick it one string at a time until every note rings. All four are open chords, so listen for strings your fingers mute by accident.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum each chord four times, saying its number out loud: one, four, five, six.",
+      "seconds": 60
+    },
+    {
+      "text": "Rock progression, I–IV–V–I: G, C, D, G. Four beats each at 60 BPM, changing on beat 1.",
+      "seconds": 90
+    },
+    {
+      "text": "Pop progression, I–V–vi–IV: G, D, Em, C. Four beats each at 60 BPM. You'll know it from hundreds of songs.",
+      "seconds": 90
+    }
   ],
   "apply": "Put the four chords in your own order and strum a groove.",
   "done": "Both progressions loop 4 times at 60 BPM without a gap.",

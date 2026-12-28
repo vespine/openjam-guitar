@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { isVoicing, parseFrets } from '../theory/caged.js';
 import { chordFamily } from '../theory/keys.js';
 
+const FOCUS_SECONDS = 300;
 const readJson = (...path) => JSON.parse(readFileSync(join(...path), 'utf8'));
 const schema = (name) => readJson(import.meta.dirname, '../schema', `${name}.schema.json`);
 const LESSON = schema('lesson');
@@ -65,11 +66,15 @@ export function checkLesson(lesson) {
   const found = checkFields(lesson, LESSON);
   if (found.length) return found;
   const family = chordFamily(lesson.key);
-  for (const { name, frets, fingers } of lesson.chords ?? []) {
+  for (const { name, frets, fingers, altFingers = fingers } of lesson.chords ?? []) {
     if (!family.includes(name)) found.push(`${name} is not in the key of ${lesson.key}`);
     if (!isVoicing(parseFrets(frets), name)) found.push(`${name} ${frets} does not play ${name}`);
-    if (!canFinger(parseFrets(frets), fingers)) found.push(`${name} ${frets} can't be played with fingers ${fingers}`);
+    for (const each of new Set([fingers, altFingers])) {
+      if (!canFinger(parseFrets(frets), each)) found.push(`${name} ${frets} can't be played with fingers ${each}`);
+    }
   }
+  const seconds = lesson.steps.reduce((sum, step) => sum + step.seconds, 0);
+  if (seconds !== FOCUS_SECONDS) found.push(`steps take ${seconds} seconds, but Focus is ${FOCUS_SECONDS}`);
   const { show, shape, box } = lesson.neck;
   if (show === 'chord' && box) found.push('neck.box only goes with a pentatonic');
   if (show !== 'chord' && shape) found.push('neck.shape only goes with chord');

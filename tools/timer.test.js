@@ -11,16 +11,16 @@ function setup() {
 test('a session is 3 minutes of drill, 5 of focus and 2 of applying it', () => {
   const { timer } = setup();
   assert.deepEqual(timer.parts.map((p) => p.seconds), [180, 300, 120]);
-  assert.deepEqual(timer.state(), { status: 'ready', part: 0, remaining: 180, progress: [0, 0, 0] });
+  assert.deepEqual(timer.state(), { status: 'ready', part: 0, elapsed: 0, remaining: 180, progress: [0, 0, 0] });
 });
 
 test('parts follow each other', () => {
   const { timer, wait } = setup();
   timer.start();
   wait(90);
-  assert.deepEqual(timer.state(), { status: 'running', part: 0, remaining: 90, progress: [0.5, 0, 0] });
+  assert.deepEqual(timer.state(), { status: 'running', part: 0, elapsed: 90, remaining: 90, progress: [0.5, 0, 0] });
   wait(90);
-  assert.deepEqual(timer.state(), { status: 'running', part: 1, remaining: 300, progress: [1, 0, 0] });
+  assert.deepEqual(timer.state(), { status: 'running', part: 1, elapsed: 0, remaining: 300, progress: [1, 0, 0] });
 });
 
 test('time is right even if the screen was off for several parts', () => {
@@ -59,7 +59,7 @@ test('it finishes, and starting again begins a new session', () => {
   const { timer, wait } = setup();
   timer.start();
   wait(700);
-  assert.deepEqual(timer.state(), { status: 'done', part: 2, remaining: 0, progress: [1, 1, 1] });
+  assert.deepEqual(timer.state(), { status: 'done', part: 2, elapsed: 120, remaining: 0, progress: [1, 1, 1] });
   timer.start();
   assert.equal(timer.state().remaining, 180);
   timer.reset();

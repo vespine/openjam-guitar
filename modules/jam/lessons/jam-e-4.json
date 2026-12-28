@@ -8,10 +8,22 @@
     "startBpm": 70
   },
   "steps": [
-    "Pick a progression and keep it for the whole session: E, A, B, E, or E, B, C♯m, A. Four beats on each chord at 70 BPM.",
-    "First, strum it with open chords until it feels easy.",
-    "Next, play it with the zone shapes in the tab.",
-    "Then swap: 4 bars of chords, 4 bars of fills from Box 5. End each fill on an E."
+    {
+      "text": "Pick a progression and keep it for the whole session: E, A, B, E, or E, B, C♯m, A. Four beats on each chord at 70 BPM.",
+      "seconds": 30
+    },
+    {
+      "text": "First, strum it with open chords until it feels easy.",
+      "seconds": 60
+    },
+    {
+      "text": "Next, play it with the zone shapes in the tab.",
+      "seconds": 90
+    },
+    {
+      "text": "Then swap: 4 bars of chords, 4 bars of fills from Box 5. End each fill on an E.",
+      "seconds": 120
+    }
   ],
   "apply": "Play it like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
   "done": "You keep going for 2 minutes without stopping, even if you have to simplify.",

@@ -8,10 +8,22 @@
     "startBpm": 60
   },
   "steps": [
-    "Learn the four shapes in the tab: D is the A shape at fret 5, G is the E shape at fret 3, A is the E shape at fret 5 and Bm is the Am shape at fret 2.",
-    "Change between D and G, then D and A, then A and Bm, without strumming. Look ahead to the next fret before you move.",
-    "Play I–IV–V–I in the zone: D, G, A, D. Four beats each at 60 BPM. Your index finger stays between frets 2 and 5.",
-    "Now I–V–vi–IV: D, A, Bm, G. Four beats each at 60 BPM."
+    {
+      "text": "Learn the four shapes in the tab: D is the A shape at fret 5, G is the E shape at fret 3, A is the E shape at fret 5 and Bm is the Am shape at fret 2.",
+      "seconds": 60
+    },
+    {
+      "text": "Change between D and G, then D and A, then A and Bm, without strumming. Look ahead to the next fret before you move.",
+      "seconds": 60
+    },
+    {
+      "text": "Play I–IV–V–I in the zone: D, G, A, D. Four beats each at 60 BPM. Your index finger stays between frets 2 and 5.",
+      "seconds": 90
+    },
+    {
+      "text": "Now I–V–vi–IV: D, A, Bm, G. Four beats each at 60 BPM.",
+      "seconds": 90
+    }
   ],
   "apply": "Imagine a friend strumming the open chords. Play your zone shapes short and light on beats 2 and 4, so both parts fit together.",
   "done": "I–IV–V–I loops 4 times at 60 BPM, all in the zone, without a gap.",

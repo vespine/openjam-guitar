@@ -3,6 +3,7 @@
 import { choices } from './choices.js';
 import { el } from './dom.js';
 import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
+import { minutes, stepAt } from './steps.js';
 import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
@@ -16,22 +17,43 @@ export function lessonParts({ lesson, bpm, voicings }) {
   const pages = [
     ['intro', 'Intro', lesson.intro],
     ['drill', 'Drill', lesson.drill.text, `Play it at ${bpm} BPM.`],
-    ...lesson.steps.map((step, i) => [`step-${i}`, String(i + 1), step]),
+    ...lesson.steps.map(({ text, seconds }, i) => [
+      `step-${i}`, String(i + 1), text, `Step ${i + 1} of ${lesson.steps.length} · about ${minutes(seconds)}`]),
     ['apply', 'Apply', lesson.apply, `Done when: ${lesson.done}`],
   ];
 
+  let page; // the one on show
+  let following = true; // steps move on with the timer, until you pick one yourself
+
   /** Shows one page of the instructions: 'intro', 'drill', 'step-0'... or 'apply'. */
-  function show(page, focus = false) {
+  function show(id) {
+    following = true;
+    draw(id);
+  }
+
+  /** Moves on to the step for this many seconds into Focus. */
+  function follow(elapsed) {
+    const step = `step-${stepAt(lesson.steps, elapsed)}`;
+    if (following && step !== page) draw(step);
+  }
+
+  function draw(id) {
+    page = id;
     const [, , text, note] = pages.find(([id]) => id === page);
+    const buttons = choices({
+      legend: 'Part of the lesson', name: 'guide', value: page,
+      options: pages.map(([value, name]) => [value, name]),
+      onPick: (picked) => {
+        following = false;
+        draw(picked);
+        guide.querySelector('input:checked').focus({ preventScroll: true });
+      },
+    });
+    buttons.querySelector('[value="step-0"]').parentElement.before(el('span', { className: 'muted steps-label' }, 'Focus'));
     guide.replaceChildren(
-      choices({
-        legend: 'Part of the lesson', name: 'guide', value: page,
-        options: pages.map(([id, label]) => [id, label]),
-        onPick: (id) => show(id, true),
-      }),
+      buttons,
       el('p', { className: 'guide-text' }, text),
       ...(note ? [el('p', { className: 'muted' }, note)] : []));
-    if (focus) guide.querySelector('input:checked').focus({ preventScroll: true });
   }
 
   let pick = lessonPick(lesson);
@@ -82,13 +104,28 @@ export function lessonParts({ lesson, bpm, voicings }) {
   }
 
   show('intro');
-  return { neck, guide, tab, show, draw: drawNeck };
+  return { neck, guide, tab, show, follow, draw: drawNeck };
 }
 
 export function fingerings({ chords }) {
   if (!chords) return [];
+  const row = (name, fingers) => el('div', {}, el('strong', {}, name), ` ${[...fingers].join(' ')}`);
   return [el('div', { className: 'fingerings' },
-    el('h4', {}, 'Fingers, low E to high e'),
-    ...chords.map(({ name, fingers }) => el('div', {}, el('strong', {}, name), ` ${[...fingers].join(' ')}`)),
-    el('p', { className: 'muted' }, '1 index, 2 middle, 3 ring, 4 little, 0 open, x not played'))];
+    el('button', { type: 'button', ariaLabel: 'Fingers: what the numbers mean', onclick: openFingerKey }, 'Fingers', el('span', { className: 'muted' }, '?')),
+    ...chords.flatMap(({ name, fingers, altFingers }) => [row(name, fingers), ...(altFingers ? [row(`${name} (alt)`, altFingers)] : [])]))];
+}
+
+function openFingerKey() {
+  const meanings = [['1', 'Index finger'], ['2', 'Middle finger'], ['3', 'Ring finger'], ['4', 'Little finger'], ['0', 'Open string'], ['x', "Don't play this string"]];
+  const dialog = el('dialog', { ariaLabel: 'Finger numbers' },
+    el('form', { method: 'dialog' },
+      el('h2', {}, 'Finger numbers'),
+      el('p', {}, 'Read each chord from the low E string to the high e.'),
+      el('dl', { className: 'finger-key' }, ...meanings.flatMap(([number, meaning]) => [el('dt', {}, number), el('dd', {}, meaning)])),
+      el('div', { className: 'row' }, el('button', { type: 'submit', className: 'primary' }, 'Close'))));
+  // A tap outside the box closes it too.
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => dialog.remove());
+  document.body.append(dialog);
+  dialog.showModal();
 }

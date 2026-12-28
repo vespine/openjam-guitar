@@ -76,6 +76,9 @@ function practicePage({ section, settings, sessions, modules }) {
       }
       if (now.status === 'done' && before.status !== 'done') log();
     },
+    onTick: ({ part, elapsed }) => {
+      if (part === 1) guided.follow(elapsed);
+    },
   });
   const { unit } = places.find((place) => place.lesson === lesson);
   const guided = lessonParts({ ...session, voicings: keyVoicings(lesson, unit.lessons) });

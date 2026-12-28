@@ -8,10 +8,22 @@
     "startBpm": 60
   },
   "steps": [
-    "Use one finger per fret: index on 2, middle on 3, ring on 4, little finger on 5.",
-    "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
-    "Find the C notes, the squares on the neck: A string fret 3 and G string fret 5. Those are your landing spots.",
-    "Strum C for 4 beats, then play a fill of 3 or 4 notes that ends on a C. Do the same after F and after G."
+    {
+      "text": "Use one finger per fret: index on 2, middle on 3, ring on 4, little finger on 5.",
+      "seconds": 30
+    },
+    {
+      "text": "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+      "seconds": 90
+    },
+    {
+      "text": "Find the C notes, the squares on the neck: A string fret 3 and G string fret 5. Those are your landing spots.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum C for 4 beats, then play a fill of 3 or 4 notes that ends on a C. Do the same after F and after G.",
+      "seconds": 120
+    }
   ],
   "apply": "Go back and forth: 4 beats of chords, 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
   "done": "Five fills in a row land on a C, in time with the pulse at 60 BPM.",

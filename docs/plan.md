@@ -81,7 +81,7 @@ checks the fields, and that every chord really plays the notes in its name.
   "key": "E",
   "intro": "Songs in E mostly use these chords...",
   "drill": { "text": "E, A, B, E: one strum per beat", "startBpm": 60 },
-  "steps": ["Finger each chord in the tab...", "..."],
+  "steps": [{ "text": "Finger each chord in the tab...", "seconds": 60 }, "..."],
   "apply": "Put the four chords in your own order and strum a groove.",
   "done": "Both progressions loop 4 times at 60 BPM without a gap.",
   "chords": [{ "name": "E", "frets": "022100", "fingers": "023100" }],

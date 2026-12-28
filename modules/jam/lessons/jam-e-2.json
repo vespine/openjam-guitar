@@ -8,10 +8,22 @@
     "startBpm": 60
   },
   "steps": [
-    "Learn the four shapes in the tab: E is the A shape at fret 7, A is the E shape at fret 5, B is the E shape at fret 7 and C♯m is the Am shape at fret 4.",
-    "Change between E and A, then E and B, then B and C♯m, without strumming. Look ahead to the next fret before you move.",
-    "Play I–IV–V–I in the zone: E, A, B, E. Four beats each at 60 BPM. Your index finger stays between frets 4 and 7.",
-    "Now I–V–vi–IV: E, B, C♯m, A. Four beats each at 60 BPM."
+    {
+      "text": "Learn the four shapes in the tab: E is the A shape at fret 7, A is the E shape at fret 5, B is the E shape at fret 7 and C♯m is the Am shape at fret 4.",
+      "seconds": 60
+    },
+    {
+      "text": "Change between E and A, then E and B, then B and C♯m, without strumming. Look ahead to the next fret before you move.",
+      "seconds": 60
+    },
+    {
+      "text": "Play I–IV–V–I in the zone: E, A, B, E. Four beats each at 60 BPM. Your index finger stays between frets 4 and 7.",
+      "seconds": 90
+    },
+    {
+      "text": "Now I–V–vi–IV: E, B, C♯m, A. Four beats each at 60 BPM.",
+      "seconds": 90
+    }
   ],
   "apply": "Imagine a friend strumming the open chords. Play your zone shapes short and light on beats 2 and 4, so both parts fit together.",
   "done": "I–IV–V–I loops 4 times at 60 BPM, all in the zone, without a gap.",

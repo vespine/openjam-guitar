@@ -8,7 +8,7 @@ const root = join(import.meta.dirname, '..');
 const good = {
   id: 'jam-e-1', title: 'Key of E: the chords', key: 'E', intro: 'Two chords.',
   drill: { text: 'E to A, one strum per beat', startBpm: 60 },
-  steps: ['Play E.', 'Play A.'], apply: 'Make something up.', done: 'It loops 4 times.',
+  steps: [{ text: 'Play E.', seconds: 120 }, { text: 'Play A.', seconds: 180 }], apply: 'Make something up.', done: 'It loops 4 times.',
   chords: [
     { name: 'E', frets: '022100', fingers: '023100' },
     { name: 'A', frets: 'x02220', fingers: 'x01230' },
@@ -32,7 +32,7 @@ test('missing, empty, misspelled and wrong kinds of field are caught', () => {
   assert.match(problems({ title: '' }), /title is empty/);
   assert.match(problems({ stepz: [] }), /stepz is not a known field/);
   assert.match(problems({ steps: 'Play' }), /steps should be a list/);
-  assert.match(problems({ steps: ['ok', 3] }), /steps\[1\] should be text/);
+  assert.match(problems({ steps: [{ text: 'ok', seconds: 150 }, { text: 3, seconds: 150 }] }), /steps\[1\]\.text should be text/);
   assert.match(problems({ drill: { text: 'x', startBpm: 500 } }), /drill\.startBpm should be at most 260/);
   assert.match(problems({ key: 'H' }), /key does not look right/);
 });
@@ -43,6 +43,16 @@ test('a chord whose notes do not match its name is caught', () => {
 
 test('a chord from another key is caught', () => {
   assert.match(problems(chord('C', 'x32010', 'x32010')), /C is not in the key of E/);
+});
+
+test('steps that do not fill the 5 minutes of Focus are caught', () => {
+  assert.match(problems({ steps: [{ text: 'a', seconds: 60 }, { text: 'b', seconds: 60 }] }), /steps take 120 seconds, but Focus is 300/);
+});
+
+test('an impossible alternative fingering is caught', () => {
+  const a = { name: 'A', frets: 'x02220', fingers: 'x02340' };
+  assert.equal(problems({ chords: [{ ...a, altFingers: 'x01230' }] }), '');
+  assert.match(problems({ chords: [{ ...a, altFingers: 'x01200' }] }), /can't be played with fingers x01200/);
 });
 
 test('impossible fingerings are caught', () => {
