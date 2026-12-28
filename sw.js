@@ -2,9 +2,9 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '0f67d36ea312';
+const VERSION = '13b6ec8033a2';
 const FILES = {
-  'app/app.css': 'sha256-s8Rbv4omYnKmixSxCmkNA0NHqyCUBzb/Cv2eDpzDlbU=',
+  'app/app.css': 'sha256-M6eWigJmFhuHtt1yLuKqYbAnxVBHs6vfDdFqHM91dNs=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
   'app/backup.js': 'sha256-CgCiH01MAd6oncUv/YC6VbHtgks+L+ES/m+u85WToi0=',
   'app/band-box.js': 'sha256-pbNDKdZCOTBHp6qHKHOQyEdJ/B6+JoA+y5AAuLf26k8=',
@@ -16,9 +16,12 @@ const FILES = {
   'app/log-form.js': 'sha256-uxlz4rXvoi2gKg0b8hhtY7gniE2WZ13+lbEh9XiNwsY=',
   'app/main.js': 'sha256-WqfJfx9qmCWTEa9C4HCRhEzH9jEwLRQtg9NR+2tQPgI=',
   'app/neck-parts.js': 'sha256-2nRz98Sb/KhQ6EMl/neqxsh9vNLCoV4FGSzXT71FcyU=',
-  'app/path.js': 'sha256-sYapxaIrrQZnAK9eXLc+OtNabSVkZPVDwCd1mjwgzNo=',
+  'app/path.js': 'sha256-doKFK8Utz7Hrn0y1JiebxLwHPEsmTI/q8fkoz0Cs9jw=',
   'app/practice.js': 'sha256-6rCYfha48gdjAWTegLk8P+A+JVmkK4KT+kT2uXTtWj0=',
+  'app/progress-parts.js': 'sha256-mXTo0Hh7ost/9/mdVmQiZvp96sXmPpxlRwpPGzw8Q8M=',
+  'app/progress.js': 'sha256-6GwVN+ih0YYz1Ikw1JHV7DOW5i7keDFQG/bkJouhDfg=',
   'app/router.js': 'sha256-fHw0/sWEnfPqywyqTuD3eX099yIDf03CHsGz9xHQgtU=',
+  'app/session-text.js': 'sha256-SCiX+hk9acNu+CqKFAZnRGg8Q64Nk2Z9q14OtGzuiZs=',
   'app/steps.js': 'sha256-aWl5v5wruWqPS197ZnqZOFEAB8droimQvtj6twFs+yc=',
   'app/storage.js': 'sha256-D73LW1WUPMBJNRGgFI1lQz0NK3rJpDIUvpzf+Gu9Rv8=',
   'app/themes.css': 'sha256-5R3eE9Kdk83nK6waYflpeU12QF/Kcc6csSkEyX32KzU=',
@@ -26,7 +29,7 @@ const FILES = {
   'app/updates.js': 'sha256-ZyxTHGBvzN1Dp0UDTj8j7+igKU+eITyaSbqUQ5CXPbs=',
   'app/views/jam.js': 'sha256-3qWM3TlxkNmn6LPRGq/2Eiyy0Hkb4TyWDKnLKKyn1lo=',
   'app/views/library.js': 'sha256-xRIt1rv98PXSn6HDpa6XExJYlXWNTFU0qOaTIG/61Hk=',
-  'app/views/log.js': 'sha256-3omPjhOIMO6EZVUZnQL8/kV7SPwgXSrYDiGLUk5cy6M=',
+  'app/views/log.js': 'sha256-WO8n8qoG+SsQH623jjs42tJ3UH08EeT8jsvCK5N3uUA=',
   'app/views/today.js': 'sha256-FkVB8rCvdt+3z2YMVqKQN6Xxn5rWeij191VFp0xRAyA=',
   'fonts/barlow-400.woff2': 'sha256-7No97OzqaRjRk4esidqgSPrTRcu7QqvbyKFRpr3PXjo=',
   'fonts/barlow-500.woff2': 'sha256-K7UvtPwG9yu0IH0O85YVMK4n+5zdvaVYHXCxS6ROPU4=',

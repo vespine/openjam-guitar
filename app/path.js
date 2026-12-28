@@ -27,9 +27,9 @@ export function chosenSession(lesson, sessions) {
   return plan(lesson, played, isFinished(lesson, played));
 }
 
-const inOrder = (sessions) => sessions.toSorted((a, b) => a.ts - b.ts);
+export const inOrder = (sessions) => sessions.toSorted((a, b) => a.ts - b.ts);
 
-const isFinished = (lesson, played) => played.some((session) => session.lesson === lesson.id && !session.repeat);
+export const isFinished = (lesson, played) => played.some((session) => session.lesson === lesson.id && !session.repeat);
 
 function plan(lesson, played, review) {
   const last = played.findLast((session) => session.lesson === lesson.id && session.bpm);

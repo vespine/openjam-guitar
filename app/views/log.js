@@ -2,15 +2,19 @@ import { choices } from '../choices.js';
 import { dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { makeBackup, parseBackup } from '../backup.js';
+import { loadModules } from '../lessons.js';
+import { progressParts } from '../progress-parts.js';
+import { feelName, sessionDate } from '../session-text.js';
 import { getSessions, getSettings, save } from '../storage.js';
 
 const RECENT = 25;
 
 export async function render(section, message = '') {
-  const [sessions, settings] = await Promise.all([getSessions(), getSettings()]);
+  const [sessions, settings, modules] = await Promise.all([getSessions(), getSettings(), loadModules()]);
   const status = el('p', { className: 'muted', role: 'status' });
   section.replaceChildren(
     el('h2', {}, 'Log'),
+    el('div', { className: 'progress' }, ...progressParts(modules, sessions)),
     recentSessions(sessions),
     el('h2', {}, 'Settings'),
     weeklyTarget(settings, section),
@@ -35,10 +39,10 @@ function recentSessions(sessions) {
 }
 
 function sessionItem(session) {
-  const details = [new Date(session.ts).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })];
+  const details = [sessionDate(session)];
   if (session.review) details.push('Review');
   if (session.bpm) details.push(`${session.bpm} BPM`);
-  if (session.feel) details.push(['Rough', 'OK', 'Good'][session.feel - 1]);
+  if (session.feel) details.push(feelName(session));
   const item = el('li', {},
     el('strong', {}, session.title || 'Practice session'),
     el('div', { className: 'muted' }, details.join(' · ')));

@@ -36,7 +36,7 @@ p { margin: 0; }
 .muted { color: var(--text-muted); }
 
 main { flex: 1; padding: calc(12px + env(safe-area-inset-top)) 16px 16px; }
-#view-log { max-width: 980px; margin: 0 auto; }
+#view-log { max-width: 1340px; margin: 0 auto; }
 #view-log > * { margin-bottom: 14px; }
 #view-log > h2:not(:first-child) { margin-top: 32px; font-size: 32px; }
 
@@ -79,6 +79,33 @@ legend { padding: 0; margin-bottom: 8px; }
 .sessions li { border-top: 1px solid var(--line); padding: 12px 0; }
 .sessions strong { font-weight: 600; }
 p[role="status"] { min-height: 1.5em; }
+
+/* Progress: every lesson at a glance, and one lesson's tempo */
+.progress { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.lesson-map, .tempo-chart { display: flex; flex-direction: column; gap: 10px; }
+.map-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.map-row button { flex-direction: column; gap: 0; min-height: 56px; padding: 4px; line-height: 1.25; }
+.map-row .new { border-style: dashed; }
+.map-name { font-size: 12px; white-space: nowrap; }
+.map-name::first-letter { text-transform: uppercase; }
+.map-row button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.plot { position: relative; flex: 1; min-height: 240px; margin: 12px 0 0; }
+.tick { position: absolute; inset-inline: 0; line-height: 0; }
+.tick::after { content: ""; position: absolute; inset: 0 0 auto 44px; border-top: 1px solid var(--line); }
+.plot-area { position: absolute; inset: 0 0 0 44px; }
+.plot-area svg { position: absolute; width: 100%; height: 100%; }
+.plot-area polyline { fill: none; stroke: var(--primary); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.play, .play[aria-pressed] { position: absolute; top: 0; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 8px; background: none; transform: translateX(-50%); }
+.play[aria-pressed="true"]::before { content: ""; position: absolute; inset-block: 0; border-left: 1px dashed var(--text-muted); }
+/* How it felt: hollow, half full, full. */
+.play-dot { width: 18px; height: 18px; border: 3px solid var(--primary); border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 2px var(--panel); }
+.play .play-dot { position: absolute; transform: translateY(-50%); }
+.play[aria-pressed="true"] .play-dot { width: 24px; height: 24px; }
+.play-dot.feel-2 { background: linear-gradient(to top, var(--primary) 50%, var(--panel) 50%); }
+.play-dot.feel-3 { background: var(--primary); }
+.play-dot.feel-0 { width: 12px; height: 12px; }
+.plot-dates { display: flex; justify-content: space-between; padding-left: 44px; }
+.play-details { min-height: 3em; overflow-wrap: anywhere; }
 
 /* Navigation */
 .dock {
@@ -326,6 +353,7 @@ textarea {
   .lesson-tab .tab { flex: none; }
   .lesson-tab .fingerings { font-size: 17px; line-height: 1.4; }
   button.mark { margin: 4px 3px 0; }
+  .map-name { font-size: 15px; }
   .lesson-list ol { grid-template-columns: repeat(4, 1fr); }
   .lesson-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .string-name, .fret-number { font-size: 20px; }
@@ -367,6 +395,7 @@ textarea {
   .practice-head { align-self: center; }
   .practice-head h2 { font-size: 36px; }
   .practice-head .row { flex-wrap: nowrap; }
+  .progress { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* The list stays put on the left while the lesson scrolls. */
   .library { grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
   .lesson-list { position: sticky; top: 12px; height: calc(100dvh - 24px); overflow-y: auto; padding-right: 8px; }
