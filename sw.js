@@ -2,10 +2,11 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '502c10fb22c2';
+const VERSION = '0a831902a77a';
 const FILES = [
   'app/app.css',
   'app/backup.js',
+  'app/choices.js',
   'app/dom.js',
   'app/main.js',
   'app/router.js',
@@ -31,6 +32,8 @@ const FILES = [
   'theory/caged.js',
   'theory/keys.js',
   'theory/notes.js',
+  'tools/fretboard.js',
+  'tools/tab.js',
 ];
 // </generated>
 

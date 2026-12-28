@@ -1,0 +1,33 @@
+// Plain-text guitar tab.
+
+import { el } from '../app/dom.js';
+import { STRINGS } from '../theory/notes.js';
+
+const TOP_TO_BOTTOM = [5, 4, 3, 2, 1, 0];
+
+/** Notes played one at a time. Each is [string, fret], where fret can also be text such as '7b9'. */
+export function scaleTab(notes) {
+  return TOP_TO_BOTTOM.map((row) => {
+    const cells = notes.map(([string, fret]) => {
+      const text = String(fret);
+      return (string === row ? text : '').padEnd(text.length + 2, '-');
+    });
+    return `${STRINGS[row]}|-${cells.join('')}|`;
+  }).join('\n');
+}
+
+/** Chords side by side with their names above. Each is [name, frets], frets from low E to high e. */
+export function chordTab(chords) {
+  const widths = chords.map(([name, frets]) => Math.max(name.length, ...frets.map((fret) => String(fret).length)) + 2);
+  const names = `   ${chords.map(([name], i) => name.padEnd(widths[i])).join('')}`.trimEnd();
+  const lines = TOP_TO_BOTTOM.map((row) => {
+    const cells = chords.map(([, frets], i) => String(frets[row]).padEnd(widths[i], '-'));
+    return `${STRINGS[row]}|-${cells.join('')}|`;
+  });
+  return [names, ...lines].join('\n');
+}
+
+export function tabBlock(text) {
+  // Focusable, so a wide tab can be scrolled with the keyboard.
+  return el('pre', { className: 'tab', tabIndex: 0 }, text);
+}

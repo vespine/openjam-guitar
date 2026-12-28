@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { neckModel } from './fretboard.js';
+import { pitchClass } from '../theory/notes.js';
+
+const neck = (key, mode, pick = 'all') => neckModel({ pc: pitchClass(key), mode, pick });
+const [LOW_E, A, , G] = [0, 1, 2, 3];
+
+test('notes are named for the key', () => {
+  assert.equal(neck('E', 'chord').cells[LOW_E][4].note, 'G♯');
+  assert.equal(neck('A♭', 'chord').cells[LOW_E][4].note, 'A♭');
+  assert.equal(neck('C', 'minor').cells[A][6].note, 'E♭');
+});
+
+test('roots, chord notes and extra scale notes are told apart', () => {
+  const { cells } = neck('A', 'minor');
+  assert.deepEqual(cells[LOW_E][5], { note: 'A', interval: 'R', kind: 'root', faded: false });
+  assert.deepEqual(cells[LOW_E][8], { note: 'C', interval: '♭3', kind: 'chord', faded: false });
+  assert.deepEqual(cells[A][5], { note: 'D', interval: '4', kind: 'extra', faded: false });
+  assert.equal(cells[LOW_E][6], null);
+});
+
+test('picking a box fades the notes outside it', () => {
+  const { cells, windows, caption } = neck('A', 'minor', 1);
+  assert.deepEqual(windows, [[5, 8]]);
+  assert.equal(cells[LOW_E][5].faded, false);
+  assert.equal(cells[LOW_E][3].faded, true);
+  assert.equal(caption, 'A minor pentatonic · Box 1, frets 5 to 8, over the Em-shape chord');
+});
+
+test('a note just past the edge of a box is not part of it', () => {
+  // Box 1 of A minor stops at fret 7 on the G string; fret 9 belongs to Box 2.
+  assert.equal(neck('A', 'minor', 1).cells[G][9].faded, true);
+});
+
+test('captions for a CAGED shape, and for one that fits twice', () => {
+  assert.equal(neck('E', 'chord', 'A').caption, 'E major chord · A shape, frets 7 to 9');
+  assert.equal(neck('E', 'chord', 'E').caption, 'E major chord · E shape, frets 0 to 2 and 12 to 14');
+  assert.equal(neck('E', 'major').caption, 'E major pentatonic');
+});
+
+test('marks show where each shape or box starts', () => {
+  assert.deepEqual(neck('C', 'chord').marks, { 0: 'C', 3: 'A', 5: 'G', 8: 'E', 10: 'D', 12: 'C' });
+  assert.deepEqual(neck('A', 'minor').marks, { 0: 'Box 4', 2: 'Box 5', 5: 'Box 1', 7: 'Box 2', 9: 'Box 3', 12: 'Box 4' });
+});
+
+test('one shape or box also comes with its tab', () => {
+  assert.match(neck('E', 'chord', 'A').tab, /^e\|-7--\|$/m);
+  assert.match(neck('A', 'minor', 1).tab, /^E\|-5--8-/m);
+  assert.equal(neck('A', 'minor').tab, null);
+});

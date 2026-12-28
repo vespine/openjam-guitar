@@ -1,3 +1,4 @@
+import { choices } from '../choices.js';
 import { el } from '../dom.js';
 import { makeBackup, parseBackup } from '../backup.js';
 import { getSessions, getSettings, save } from '../storage.js';
@@ -44,21 +45,17 @@ function sessionItem(session) {
 }
 
 function weeklyTarget(settings, section) {
-  const group = el('fieldset', {}, el('legend', { className: 'muted' }, 'Sessions per week to aim for'));
-  const row = el('div', { className: 'row' });
-  for (let n = 1; n <= 7; n++) {
-    const input = el('input', { type: 'radio', name: 'weekly-target', value: n, checked: n === settings.weeklyTarget });
-    input.addEventListener('change', async () => {
+  return choices({
+    legend: 'Sessions per week to aim for', name: 'weekly-target', value: settings.weeklyTarget,
+    options: [1, 2, 3, 4, 5, 6, 7].map((n) => [n, String(n)]),
+    onPick: async (weeklyTarget) => {
       try {
-        await save({ settings: { weeklyTarget: n } });
+        await save({ settings: { weeklyTarget } });
       } catch {
         await render(section, 'Could not save that setting.');
       }
-    });
-    row.append(el('label', { className: 'choice' }, input, el('span', {}, String(n))));
-  }
-  group.append(row);
-  return group;
+    },
+  });
 }
 
 function backupButtons(section, status) {
