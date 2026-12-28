@@ -1,0 +1,44 @@
+{
+  "id": "jam-e-2",
+  "title": "Key of E: one zone",
+  "key": "E",
+  "intro": "The same four chords, all between frets 4 and 9. No jumping around the neck, and a higher sound than open chords.",
+  "drill": {
+    "text": "Last session's open chords: E, B, C♯m, A. One strum per beat, four beats each.",
+    "startBpm": 60
+  },
+  "steps": [
+    "Learn the four shapes in the tab: E is the A shape at fret 7, A is the E shape at fret 5, B is the E shape at fret 7 and C♯m is the Am shape at fret 4.",
+    "Change between E and A, then E and B, then B and C♯m, without strumming. Look ahead to the next fret before you move.",
+    "Play I–IV–V–I in the zone: E, A, B, E. Four beats each at 60 BPM. Your index finger stays between frets 4 and 7.",
+    "Now I–V–vi–IV: E, B, C♯m, A. Four beats each at 60 BPM."
+  ],
+  "apply": "Imagine a friend strumming the open chords. Play your zone shapes short and light on beats 2 and 4, so both parts fit together.",
+  "done": "I–IV–V–I loops 4 times at 60 BPM, all in the zone, without a gap.",
+  "chords": [
+    {
+      "name": "E",
+      "frets": "x79997",
+      "fingers": "x12341"
+    },
+    {
+      "name": "A",
+      "frets": "577655",
+      "fingers": "134211"
+    },
+    {
+      "name": "B",
+      "frets": "799877",
+      "fingers": "134211"
+    },
+    {
+      "name": "C♯m",
+      "frets": "x46654",
+      "fingers": "x13421"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "A"
+  }
+}

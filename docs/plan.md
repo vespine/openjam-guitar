@@ -71,14 +71,20 @@ the order E, A, G, D, C, then F, B flat and minor keys.
 
 ## Example lesson file
 
+`schema/lesson.schema.json` describes every field. `node scripts/validate-lessons.js`
+checks the fields, and that every chord really plays the notes in its name.
+
 ```json
 {
   "id": "jam-e-1",
   "title": "Key of E: the chords",
-  "drill": { "text": "I-IV-V-I, one strum per beat", "startBpm": 70 },
-  "steps": ["Play each of the big four, four strums each", "..."],
-  "tab": { "chords": [["E", "022100"], ["A", "x02220"]] },
-  "neck": { "key": "E", "show": "chord", "shape": "A" },
-  "done": "Both progressions loop 4 times without a gap"
+  "key": "E",
+  "intro": "Songs in E mostly use these chords...",
+  "drill": { "text": "E, A, B, E: one strum per beat", "startBpm": 60 },
+  "steps": ["Finger each chord in the tab...", "..."],
+  "apply": "Put the four chords in your own order and strum a groove.",
+  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "chords": [{ "name": "E", "frets": "022100", "fingers": "023100" }],
+  "neck": { "show": "chord" }
 }
 ```

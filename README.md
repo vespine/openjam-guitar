@@ -8,7 +8,7 @@ and progress tracking. It starts with learning to jam in any key: chord families
 CAGED shapes and pentatonic fills. Lessons are plain data files, so anyone can add a
 module.
 
-> Status: early development. The app shell installs and works offline; there are no lessons yet.
+> Status: early development. The app shell installs and works offline; you can read the Jam in a key lessons, but not run one as a session yet.
 
 ## What it will do
 
@@ -41,6 +41,7 @@ After changing any app file, refresh the offline file list, then run the tests
 (Node 22 or later, nothing to install):
 
 ```
+node scripts/validate-lessons.js
 node scripts/update-sw.js
 node --test
 ```

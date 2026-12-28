@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenJam Guitar module",
+  "type": "object",
+  "required": ["id", "title", "summary", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the folder name." },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "lessons"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "lessons": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Lesson ids, in the order to play them." }
+        }
+      }
+    }
+  }
+}

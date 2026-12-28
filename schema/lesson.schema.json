@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenJam Guitar lesson",
+  "description": "One 10-minute session: a 3 minute drill, 5 minutes of steps, then 2 minutes of applying it.",
+  "type": "object",
+  "required": ["id", "title", "key", "intro", "drill", "steps", "apply", "done", "neck"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the file name, without .json." },
+    "title": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "pattern": "^[A-G][♯♭]?$", "description": "The major key. The metronome is tuned to it." },
+    "intro": { "type": "string", "minLength": 1, "description": "What this session is about, in a sentence or two." },
+    "drill": {
+      "type": "object",
+      "required": ["text", "startBpm"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "startBpm": { "type": "integer", "minimum": 30, "maximum": 260 }
+      }
+    },
+    "steps": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string", "minLength": 1 } },
+    "apply": { "type": "string", "minLength": 1, "description": "The last 2 minutes: use it to make music." },
+    "done": { "type": "string", "minLength": 1, "description": "How you know you've got it. Something you can hear or count." },
+    "chords": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Shown as tab, with fingers. Without it, the tab comes from the shape or box in neck.",
+      "items": {
+        "type": "object",
+        "required": ["name", "frets", "fingers"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-G][♯♭]?m?$" },
+          "frets": { "type": "string", "pattern": "^([x0-9]{6}|(x|[0-9]{1,2})( (x|[0-9]{1,2})){5})$", "description": "Low E to high e, such as x02220. Use spaces if any fret is 10 or more." },
+          "fingers": { "type": "string", "pattern": "^[x0-4]{6}$", "description": "Low E to high e: 1 index, 2 middle, 3 ring, 4 little, 0 open, x not played." }
+        }
+      }
+    },
+    "neck": {
+      "type": "object",
+      "required": ["show"],
+      "additionalProperties": false,
+      "properties": {
+        "show": { "type": "string", "enum": ["chord", "major", "minor"] },
+        "shape": { "type": "string", "enum": ["C", "A", "G", "E", "D"], "description": "With chord: the CAGED shape to pick out." },
+        "box": { "type": "integer", "minimum": 1, "maximum": 5, "description": "With major or minor: the pentatonic box to pick out." }
+      }
+    }
+  }
+}

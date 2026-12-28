@@ -1,0 +1,22 @@
+{
+  "id": "jam-e-3",
+  "title": "Key of E: fills",
+  "key": "E",
+  "intro": "E major pentatonic Box 5 sits right on your chord zone, so the notes are already under your fingers. They work over all four chords.",
+  "drill": {
+    "text": "Last session's zone chords: E, A, B, E. One strum per beat, four beats each.",
+    "startBpm": 60
+  },
+  "steps": [
+    "Use one finger per fret: index on 6, middle on 7, ring on 8, little finger on 9.",
+    "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+    "Find the E notes, the squares on the neck: A string fret 7 and G string fret 9. Those are your landing spots.",
+    "Strum E for 4 beats, then play a fill of 3 or 4 notes that ends on an E. Do the same after A and after B."
+  ],
+  "apply": "Go back and forth: 4 beats of chords, 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+  "done": "Five fills in a row land on an E, in time with the pulse at 60 BPM.",
+  "neck": {
+    "show": "major",
+    "box": 5
+  }
+}

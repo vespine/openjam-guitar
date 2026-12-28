@@ -1,0 +1,43 @@
+{
+  "id": "jam-c-1",
+  "title": "Key of C: the chords",
+  "key": "C",
+  "intro": "Songs in C mostly use these chords: C, Dm, Em, F, G, Am. Four of them do most of the work: C is one (I), F is four (IV), G is five (V) and Am is six (vi).",
+  "drill": {
+    "text": "C, F, G, C: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
+    "startBpm": 60
+  },
+  "steps": [
+    "Finger each chord in the tab and pick it one string at a time until every note rings. F is a barre chord at fret 1, the stiffest place on the neck, so keep your index finger right up against the fret.",
+    "Strum each chord four times, saying its number out loud: one, four, five, six.",
+    "Rock progression, I–IV–V–I: C, F, G, C. Four beats each at 60 BPM, changing on beat 1.",
+    "Pop progression, I–V–vi–IV: C, G, Am, F. Four beats each at 60 BPM. You'll know it from hundreds of songs."
+  ],
+  "apply": "Put the four chords in your own order and strum a groove.",
+  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "chords": [
+    {
+      "name": "C",
+      "frets": "x32010",
+      "fingers": "x32010"
+    },
+    {
+      "name": "F",
+      "frets": "133211",
+      "fingers": "134211"
+    },
+    {
+      "name": "G",
+      "frets": "320003",
+      "fingers": "210003"
+    },
+    {
+      "name": "Am",
+      "frets": "x02210",
+      "fingers": "x02310"
+    }
+  ],
+  "neck": {
+    "show": "chord"
+  }
+}

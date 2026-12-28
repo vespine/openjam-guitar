@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chordShape, isVoicing, openChord, shapeWindows } from './caged.js';
+import { chordShape, isVoicing, openChord, parseFrets, shapeWindows } from './caged.js';
 import { chordFamily, keyName } from './keys.js';
 import { pitchClass } from './notes.js';
 
@@ -83,4 +83,9 @@ test('the chords in the prototype lessons are all correct', () => {
     const played = key.zn.flat().filter((fret) => fret !== 'x');
     assert.deepEqual([Math.min(...played), Math.max(...played)], [low, high], `${key.k} zone`);
   }
+});
+
+test('frets written as text', () => {
+  assert.deepEqual(parseFrets('x02220'), ['x', 0, 2, 2, 2, 0]);
+  assert.deepEqual(parseFrets('x x 10 12 13 12'), ['x', 'x', 10, 12, 13, 12]);
 });

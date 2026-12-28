@@ -1,0 +1,52 @@
+{
+  "id": "jam",
+  "title": "Jam in a key",
+  "summary": "Play along at any jam. One key at a time: its chords, the same chords in one zone of the neck, and fills that fit.",
+  "units": [
+    {
+      "title": "Key of E",
+      "lessons": [
+        "jam-e-1",
+        "jam-e-2",
+        "jam-e-3",
+        "jam-e-4"
+      ]
+    },
+    {
+      "title": "Key of A",
+      "lessons": [
+        "jam-a-1",
+        "jam-a-2",
+        "jam-a-3",
+        "jam-a-4"
+      ]
+    },
+    {
+      "title": "Key of G",
+      "lessons": [
+        "jam-g-1",
+        "jam-g-2",
+        "jam-g-3",
+        "jam-g-4"
+      ]
+    },
+    {
+      "title": "Key of D",
+      "lessons": [
+        "jam-d-1",
+        "jam-d-2",
+        "jam-d-3",
+        "jam-d-4"
+      ]
+    },
+    {
+      "title": "Key of C",
+      "lessons": [
+        "jam-c-1",
+        "jam-c-2",
+        "jam-c-3",
+        "jam-c-4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "jam-a-1",
+  "title": "Key of A: the chords",
+  "key": "A",
+  "intro": "Songs in A mostly use these chords: A, Bm, C♯m, D, E, F♯m. Four of them do most of the work: A is one (I), D is four (IV), E is five (V) and F♯m is six (vi).",
+  "drill": {
+    "text": "A, D, E, A: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
+    "startBpm": 60
+  },
+  "steps": [
+    "Finger each chord in the tab and pick it one string at a time until every note rings. F♯m is a barre chord at fret 2, so press with the side of your index finger.",
+    "Strum each chord four times, saying its number out loud: one, four, five, six.",
+    "Rock progression, I–IV–V–I: A, D, E, A. Four beats each at 60 BPM, changing on beat 1.",
+    "Pop progression, I–V–vi–IV: A, E, F♯m, D. Four beats each at 60 BPM. You'll know it from hundreds of songs."
+  ],
+  "apply": "Put the four chords in your own order and strum a groove.",
+  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "chords": [
+    {
+      "name": "A",
+      "frets": "x02220",
+      "fingers": "x01230"
+    },
+    {
+      "name": "D",
+      "frets": "xx0232",
+      "fingers": "xx0132"
+    },
+    {
+      "name": "E",
+      "frets": "022100",
+      "fingers": "023100"
+    },
+    {
+      "name": "F♯m",
+      "frets": "244222",
+      "fingers": "134111"
+    }
+  ],
+  "neck": {
+    "show": "chord"
+  }
+}

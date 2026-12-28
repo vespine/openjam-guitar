@@ -36,8 +36,8 @@ p { margin: 0; }
 .muted { color: var(--text-muted); }
 
 main { flex: 1; padding: calc(12px + env(safe-area-inset-top)) 16px 16px; }
-#view-log, #view-library { max-width: 980px; margin: 0 auto; }
-#view-log > *, #view-library > * { margin-bottom: 14px; }
+#view-log { max-width: 980px; margin: 0 auto; }
+#view-log > * { margin-bottom: 14px; }
 #view-log > h2:not(:first-child) { margin-top: 32px; font-size: 32px; }
 
 .panel { background: var(--panel); border-radius: 16px; padding: 16px 20px; }
@@ -184,6 +184,24 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
   font: clamp(13px, calc(100cqw / var(--characters) / 0.61), 19px)/1.4 ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
 }
 
+/* Library */
+h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
+.library { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.lesson-list h3 { margin-top: 12px; }
+.lesson-list h4 { margin: 16px 0 6px; }
+.lesson-list ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lesson-list button { width: 100%; justify-content: flex-start; white-space: normal; text-align: left; }
+.lesson-list button[aria-current] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+.lesson { scroll-margin-top: 12px; outline: none; }
+.lesson, .lesson-columns, .lesson-columns > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+.lesson .neck-area, .lesson .tab-area { grid-area: auto; }
+.lesson .neck-area h3 { margin-bottom: 8px; }
+.minutes { margin-left: 10px; font: 400 17px/1 Barlow, system-ui, sans-serif; }
+.steps { margin: 0; padding-left: 24px; display: grid; gap: 10px; }
+.steps li::marker { font-weight: 600; }
+.lesson .tab-area h4 { margin-top: 12px; }
+.fingerings { gap: 4px 20px; font-variant-numeric: tabular-nums; }
+
 /* Phone, and anything too small for the tablet layouts: one column. */
 .practice, .neck-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .practice { grid-template-areas: "head" "timer" "pulse" "neck" "controls" "tab"; }
@@ -203,6 +221,8 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
   .controls fieldset:nth-child(2) .choice span { display: flex; }
   .controls .choice span { padding: 0 12px; }
   .neck-head h3 { font-size: 26px; }
+  .lesson-list ol { grid-template-columns: repeat(4, 1fr); }
+  .lesson-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .string-name, .fret-number { font-size: 20px; }
 }
 
@@ -238,6 +258,11 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
   .practice { grid-template: "head timer timer" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
   .neck-view { grid-template: "neck neck" auto "controls tab" auto / 570px minmax(0, 1fr); }
   .practice-head { align-self: center; }
+  /* The list stays put on the left while the lesson scrolls. */
+  .library { grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
+  .lesson-list { position: sticky; top: 12px; height: calc(100dvh - 24px); overflow-y: auto; padding-right: 8px; }
+  .lesson-list ol { grid-template-columns: 1fr; }
+  #view-library { --string-gap: 48px; --dot: 40px; }
   .controls fieldset:last-child .row { flex-wrap: nowrap; }
   .controls fieldset:last-child .choice { flex: 1 1 auto; }
   .controls fieldset:last-child .choice span { display: flex; padding: 0 6px; }

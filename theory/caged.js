@@ -47,3 +47,8 @@ export function isVoicing(frets, name) {
     && played.every((pc) => wanted.includes(pc))
     && wanted.every((pc) => played.includes(pc));
 }
+
+/** Reads frets as people write them: 'x02220', or with spaces once any fret has two digits. */
+export function parseFrets(text) {
+  return (text.includes(' ') ? text.split(' ') : [...text]).map((fret) => (fret === x ? x : Number(fret)));
+}

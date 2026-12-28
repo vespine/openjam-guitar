@@ -1,0 +1,43 @@
+{
+  "id": "jam-g-1",
+  "title": "Key of G: the chords",
+  "key": "G",
+  "intro": "Songs in G mostly use these chords: G, Am, Bm, C, D, Em. Four of them do most of the work: G is one (I), C is four (IV), D is five (V) and Em is six (vi).",
+  "drill": {
+    "text": "G, C, D, G: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
+    "startBpm": 60
+  },
+  "steps": [
+    "Finger each chord in the tab and pick it one string at a time until every note rings. All four are open chords, so listen for strings your fingers mute by accident.",
+    "Strum each chord four times, saying its number out loud: one, four, five, six.",
+    "Rock progression, I–IV–V–I: G, C, D, G. Four beats each at 60 BPM, changing on beat 1.",
+    "Pop progression, I–V–vi–IV: G, D, Em, C. Four beats each at 60 BPM. You'll know it from hundreds of songs."
+  ],
+  "apply": "Put the four chords in your own order and strum a groove.",
+  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "chords": [
+    {
+      "name": "G",
+      "frets": "320003",
+      "fingers": "210003"
+    },
+    {
+      "name": "C",
+      "frets": "x32010",
+      "fingers": "x32010"
+    },
+    {
+      "name": "D",
+      "frets": "xx0232",
+      "fingers": "xx0132"
+    },
+    {
+      "name": "Em",
+      "frets": "022000",
+      "fingers": "023000"
+    }
+  ],
+  "neck": {
+    "show": "chord"
+  }
+}

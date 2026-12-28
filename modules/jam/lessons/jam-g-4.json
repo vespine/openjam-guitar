@@ -1,0 +1,44 @@
+{
+  "id": "jam-g-4",
+  "title": "Jam in G",
+  "key": "G",
+  "intro": "Put it all together: chords, zone and fills over one progression. The pulse keeps time. If you have a backing track in G major, you can use that instead.",
+  "drill": {
+    "text": "G major pentatonic Box 2, up and down, one note per beat.",
+    "startBpm": 70
+  },
+  "steps": [
+    "Pick a progression and keep it for the whole session: G, C, D, G, or G, D, Em, C. Four beats on each chord at 70 BPM.",
+    "First, strum it with open chords until it feels easy.",
+    "Next, play it with the zone shapes in the tab.",
+    "Then swap: 4 bars of chords, 4 bars of fills from Box 2. End each fill on a G."
+  ],
+  "apply": "Play it like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
+  "done": "You keep going for 2 minutes without stopping, even if you have to simplify.",
+  "chords": [
+    {
+      "name": "G",
+      "frets": "355433",
+      "fingers": "134211"
+    },
+    {
+      "name": "C",
+      "frets": "x35553",
+      "fingers": "x12341"
+    },
+    {
+      "name": "D",
+      "frets": "x57775",
+      "fingers": "x12341"
+    },
+    {
+      "name": "Em",
+      "frets": "xx2453",
+      "fingers": "xx1342"
+    }
+  ],
+  "neck": {
+    "show": "major",
+    "box": 2
+  }
+}

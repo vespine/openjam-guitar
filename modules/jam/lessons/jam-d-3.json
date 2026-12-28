@@ -1,0 +1,22 @@
+{
+  "id": "jam-d-3",
+  "title": "Key of D: fills",
+  "key": "D",
+  "intro": "D major pentatonic Box 5 sits right on your chord zone, so the notes are already under your fingers. They work over all four chords.",
+  "drill": {
+    "text": "Last session's zone chords: D, G, A, D. One strum per beat, four beats each.",
+    "startBpm": 60
+  },
+  "steps": [
+    "Use one finger per fret: index on 4, middle on 5, ring on 6, little finger on 7.",
+    "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+    "Find the D notes, the squares on the neck: A string fret 5 and G string fret 7. Those are your landing spots.",
+    "Strum D for 4 beats, then play a fill of 3 or 4 notes that ends on a D. Do the same after G and after A."
+  ],
+  "apply": "Go back and forth: 4 beats of chords, 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+  "done": "Five fills in a row land on a D, in time with the pulse at 60 BPM.",
+  "neck": {
+    "show": "major",
+    "box": 5
+  }
+}
