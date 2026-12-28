@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix } from 'node:path';
-import { appFiles, contentVersion, updateSource } from '../scripts/update-sw.js';
+import { appFiles, contentVersion, fingerprint, updateSource } from '../scripts/update-sw.js';
 
 const root = join(import.meta.dirname, '..');
 const read = (file) => readFileSync(join(root, file), 'utf8');
@@ -44,6 +45,13 @@ test('Windows line endings do not change the version', (t) => {
   const unix = contentVersion(tempApp(t, { 'index.html': 'a\nb' }));
   const windows = contentVersion(tempApp(t, { 'index.html': 'a\r\nb' }));
   assert.equal(unix, windows);
+});
+
+test('fingerprints match the bytes that are served, images included', () => {
+  for (const file of ['app/main.js', 'icons/icon-192.png', 'fonts/barlow-400.woff2']) {
+    const sha = createHash('sha256').update(readFileSync(join(root, file))).digest('base64');
+    assert.equal(fingerprint(root, file), `sha256-${sha}`, file);
+  }
 });
 
 test('every file the app refers to is saved for offline use', () => {

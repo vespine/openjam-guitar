@@ -1,4 +1,4 @@
-// Lists every app file in sw.js, with a version that changes when any of them does.
+// Lists every app file in sw.js with its fingerprint, and a version that changes when any of them does.
 // Run it after changing the app: node scripts/update-sw.js
 
 import { createHash } from 'node:crypto';
@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 const TOP_FILES = ['index.html', 'manifest.webmanifest'];
 const FOLDERS = ['app', 'fonts', 'icons', 'modules', 'theory', 'tools'];
 const TYPES = /\.(js|css|json|png|svg|woff2)$/;
+const BINARY = /\.(png|woff2)$/;
 
 export function appFiles(root) {
   const files = TOP_FILES.filter((file) => existsSync(join(root, file)));
@@ -25,17 +26,21 @@ export function appFiles(root) {
 
 export function contentVersion(root) {
   const hash = createHash('sha256');
-  for (const file of appFiles(root)) {
-    // Ignore Windows line endings, so the version is the same on every computer.
-    const content = readFileSync(join(root, file), 'latin1').replaceAll('\r\n', '\n');
-    hash.update(`${file}\0${content.length}\0`).update(content, 'latin1');
-  }
+  for (const file of appFiles(root)) hash.update(`${file} ${fingerprint(root, file)}\n`);
   return hash.digest('hex').slice(0, 12);
 }
 
+/** The file's SHA-256, in the form browsers check downloads against. */
+export function fingerprint(root, file) {
+  let content = readFileSync(join(root, file), 'latin1');
+  // Git serves text with Unix line endings, even if this computer uses Windows ones.
+  if (!BINARY.test(file)) content = content.replaceAll('\r\n', '\n');
+  return `sha256-${createHash('sha256').update(content, 'latin1').digest('base64')}`;
+}
+
 export function updateSource(source, root) {
-  const files = appFiles(root).map((file) => `  '${file}',\n`).join('');
-  const block = `const VERSION = '${contentVersion(root)}';\nconst FILES = [\n${files}];\n`;
+  const files = appFiles(root).map((file) => `  '${file}': '${fingerprint(root, file)}',\n`).join('');
+  const block = `const VERSION = '${contentVersion(root)}';\nconst FILES = {\n${files}};\n`;
   return source.replace(/(\/\/ <generated>\n)[^]*(\/\/ <\/generated>)/, (_, start, end) => start + block + end);
 }
 

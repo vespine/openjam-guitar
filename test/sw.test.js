@@ -36,3 +36,21 @@ test('anything that is not an app file is left to the network', async () => {
   }
   assert.equal(await answer('index.html', 'POST'), null);
 });
+
+test('installing asks for every file with its fingerprint, past any cache, and saves it under its own name', async () => {
+  const saved = [];
+  let installed;
+  const handlers = {};
+  vm.runInNewContext(readFileSync(join(import.meta.dirname, '../sw.js'), 'utf8'), {
+    URL,
+    fetch: async (address, options) => ({ ok: true, address, options }),
+    caches: { open: async () => ({ put: async (name, response) => { saved.push([name, response]); } }) },
+    self: { registration: { scope: SCOPE }, addEventListener: (type, fn) => { handlers[type] = fn; } },
+  });
+  handlers.install({ waitUntil: (promise) => { installed = promise; } });
+  await installed;
+  const [, response] = saved.find(([name]) => name === 'app/main.js');
+  assert.match(response.address, /^app\/main\.js\?v=[0-9a-f]{12}$/);
+  assert.equal(response.options.cache, 'reload');
+  assert.match(response.options.integrity, /^sha256-.{44}$/);
+});
