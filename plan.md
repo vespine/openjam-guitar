@@ -1,0 +1,83 @@
+# OpenJam Guitar: plan
+
+## Summary
+
+A free, open-source guitar tutor as an offline web app (PWA on GitHub Pages) that turns
+10-minute sessions into steady progress. First module: Jam in a key.
+
+- Start fresh, reuse what works from the Ten-minute guitar prototype.
+- Offline and no API: audio, lessons and progress all run in the browser.
+- Lessons are data, not code: each module is a folder of lesson files.
+- Listening (pitch detection) comes later, on purpose.
+- Built for one player first, open to everyone later.
+
+## Who it's for
+
+An intermediate player who knows open chords and reads tab, is stuck on a plateau, has
+10 minutes a few times a week, and wants to play with other people.
+
+## Core jobs
+
+1. Pick today's session from a structured path.
+2. Run the session: timer, metronome, numbered steps, tab and fretboard views.
+3. Record tempo reached, how it felt, a note.
+4. Show progress: sessions per week, tempo over time, lessons done.
+5. Bring old material back for review.
+
+## Not in scope (for now)
+
+Video lessons, AI feedback, accounts and sync, copyrighted song tabs, grading playing by ear.
+
+## Teaching approach
+
+Session (10 minutes): 3 min warm-up drill to a click (tempo logged), 5 min focus
+(numbered steps, tab, fretboard), 2 min apply (a fill, a progression, a phrase).
+
+Every lesson states finger placement, order, tempo and a clear "done when". Every
+fourth session reviews an older lesson at a slightly higher tempo.
+
+Jam in a key: one key per unit, four sessions each (chords, one zone, fills, jam), in
+the order E, A, G, D, C, then F, B flat and minor keys.
+
+## Roadmap
+
+| Version | Module | Gate to move on |
+| --- | --- | --- |
+| v0.1 | Core + Jam in a key (E, A, G, D, C) | Installs offline on the tablet; E unit works end to end |
+| v0.2 | More keys (F, B flat, minors), ear and key-finding | |
+| v0.3 | Backing tracks from a built-in synth | A full jam session works with no internet |
+| v0.4 | Listening: tuner and single-note checks (pitchy) | Note checks dependable on the tablet's mic |
+| v0.5 | Classical module: arpeggio studies, notation via alphaTab | A month of real use |
+| v0.6 | Open to everyone: contributor guide, schema docs, CI validator | |
+
+## Decisions
+
+| Area | Choice |
+| --- | --- |
+| Platform | PWA on GitHub Pages |
+| Code | Plain ES modules, no build step |
+| Lessons | JSON per module, checked by a schema |
+| Storage | IndexedDB, JSON export and import |
+| Licences | MIT (code), CC BY-SA 4.0 (lessons) |
+| Notation | Own tab renderer now; alphaTab (MPL-2.0) later |
+| Listening | pitchy (MIT) from v0.4; audiojs pitch-detection (MIT) for chords and key |
+
+## Open questions
+
+- Generated backing tracks, your own audio files, or both?
+- Left-handed fretboard view?
+- Second module: classical and fingerstyle, or ear and key-finding?
+
+## Example lesson file
+
+```json
+{
+  "id": "jam-e-1",
+  "title": "Key of E: the chords",
+  "drill": { "text": "I-IV-V-I, one strum per beat", "startBpm": 70 },
+  "steps": ["Play each of the big four, four strums each", "..."],
+  "tab": { "chords": [["E", "022100"], ["A", "x02220"]] },
+  "neck": { "key": "E", "show": "chord", "shape": "A" },
+  "done": "Both progressions loop 4 times without a gap"
+}
+```
