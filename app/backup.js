@@ -3,6 +3,9 @@
 const APP = 'openjam-guitar';
 const VERSION = 1;
 
+// Settings that can be imported, with the lowest and highest whole number each allows.
+const SETTINGS = { weeklyTarget: [1, 7], bpm: [30, 260], pulseNote: [0, 11] };
+
 export function makeBackup({ sessions, settings }, now = new Date()) {
   return { app: APP, version: VERSION, exportedAt: now.toISOString(), settings, sessions };
 }
@@ -24,7 +27,9 @@ export function parseBackup(text) {
     throw new Error('That backup is damaged, so nothing was imported.');
   }
   const settings = {};
-  if (file.settings.weeklyTarget !== undefined) settings.weeklyTarget = file.settings.weeklyTarget;
+  for (const name of Object.keys(SETTINGS)) {
+    if (file.settings[name] !== undefined) settings[name] = file.settings[name];
+  }
   return { sessions: file.sessions, settings };
 }
 
@@ -44,7 +49,6 @@ function isSession(s) {
 }
 
 function isSettings(s) {
-  return isObject(s)
-    && (s.weeklyTarget === undefined
-      || (Number.isInteger(s.weeklyTarget) && s.weeklyTarget >= 1 && s.weeklyTarget <= 7));
+  return isObject(s) && Object.entries(SETTINGS).every(([name, [low, high]]) => (
+    s[name] === undefined || (Number.isInteger(s[name]) && s[name] >= low && s[name] <= high)));
 }

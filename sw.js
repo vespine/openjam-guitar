@@ -2,7 +2,7 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '1a0e53da20c1';
+const VERSION = '1587e2d83f62';
 const FILES = [
   'app/app.css',
   'app/backup.js',
@@ -33,6 +33,8 @@ const FILES = [
   'theory/keys.js',
   'theory/notes.js',
   'tools/fretboard.js',
+  'tools/metronome.js',
+  'tools/sound.js',
   'tools/tab.js',
 ];
 // </generated>

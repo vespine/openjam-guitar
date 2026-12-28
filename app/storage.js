@@ -2,7 +2,7 @@
 
 const DB_NAME = 'openjam-guitar';
 const DB_VERSION = 1;
-const DEFAULT_SETTINGS = { weeklyTarget: 3 };
+const DEFAULT_SETTINGS = { weeklyTarget: 3, bpm: 80, pulseNote: 4 };
 
 let opening;
 
