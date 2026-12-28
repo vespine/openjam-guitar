@@ -1,0 +1,74 @@
+{
+  "id": "jam-bb-2",
+  "title": "Key of B♭: one zone",
+  "key": "B♭",
+  "intro": "The same four chords, all between frets 5 and 10. No jumping around the neck, and a higher sound than last session's chords.",
+  "drill": {
+    "text": "Last session's low chords: B♭, F, Gm, E♭. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["B♭", "F", "Gm", "E♭"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Learn the four shapes in the tab: B♭ is the E shape at fret 6, E♭ is the A shape at fret 6, F is the A shape at fret 8 and Gm is the Dm shape at fret 5. It's the A zone, one fret higher.",
+      "seconds": 60
+    },
+    {
+      "text": "Change between B♭ and E♭, then B♭ and F, then F and Gm, without strumming. Look ahead to the next fret before you move.",
+      "seconds": 60
+    },
+    {
+      "text": "Play I–IV–V–I in the zone: B♭, E♭, F, B♭. Four beats each at 60 BPM. Your index finger stays between frets 5 and 8.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["B♭", "E♭", "F", "B♭"]
+      }
+    },
+    {
+      "text": "Now I–V–vi–IV: B♭, F, Gm, E♭. Four beats each at 60 BPM.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["B♭", "F", "Gm", "E♭"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Play B♭, E♭, F, B♭ with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the low chords, so both parts fit together.",
+    "band": {
+      "sound": "band",
+      "chords": ["B♭", "E♭", "F", "B♭"]
+    }
+  },
+  "done": "I–IV–V–I loops 4 times at 60 BPM, all in the zone, without a gap.",
+  "chords": [
+    {
+      "name": "B♭",
+      "frets": "688766",
+      "fingers": "134211"
+    },
+    {
+      "name": "E♭",
+      "frets": "x68886",
+      "fingers": "x12341"
+    },
+    {
+      "name": "F",
+      "frets": "x 8 10 10 10 8",
+      "fingers": "x12341"
+    },
+    {
+      "name": "Gm",
+      "frets": "xx5786",
+      "fingers": "xx1342"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "E"
+  }
+}

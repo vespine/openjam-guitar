@@ -47,6 +47,24 @@
         "jam-c-3",
         "jam-c-4"
       ]
+    },
+    {
+      "title": "Key of F",
+      "lessons": [
+        "jam-f-1",
+        "jam-f-2",
+        "jam-f-3",
+        "jam-f-4"
+      ]
+    },
+    {
+      "title": "Key of B♭",
+      "lessons": [
+        "jam-bb-1",
+        "jam-bb-2",
+        "jam-bb-3",
+        "jam-bb-4"
+      ]
     }
   ]
 }

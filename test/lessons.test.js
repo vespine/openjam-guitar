@@ -1,10 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chordShape, fretRange, parseFrets } from '../theory/caged.js';
+import { chordFamily } from '../theory/keys.js';
+import { pitchAt, pitchClass } from '../theory/notes.js';
+import { neckModel } from '../tools/fretboard.js';
 import { checkLesson, checkModules } from '../scripts/validate-lessons.js';
 
 const root = join(import.meta.dirname, '..');
+
+const lessons = readdirSync(join(root, 'modules/jam/lessons')).map((file) => JSON.parse(readFileSync(join(root, 'modules/jam/lessons', file), 'utf8')));
 
 const good = {
   id: 'jam-e-1', title: 'Key of E: the chords', key: 'E', intro: 'Two chords.',
@@ -79,13 +85,63 @@ test('the band only plays chords of the key, and only when its sound has chords'
 });
 
 test("wherever a lesson's text names a progression, the band plays it", () => {
-  for (const key of 'eagdc') {
-    for (const n of [1, 2, 3, 4]) {
-      const lesson = JSON.parse(readFileSync(join(root, `modules/jam/lessons/jam-${key}-${n}.json`), 'utf8'));
-      for (const { text, band } of [lesson.drill, ...lesson.steps, lesson.apply]) {
-        const named = text.match(/(?:[A-G]♯?m?, ){3}[A-G]♯?m?(?![\w♯])/);
-        if (named && band) assert.equal(band.chords.join(', '), named[0], `${lesson.id}: ${text}`);
+  for (const lesson of lessons) {
+    for (const { text, band } of [lesson.drill, ...lesson.steps, lesson.apply]) {
+      const named = text.match(/(?:[A-G][♯♭]?m?, ){3}[A-G][♯♭]?m?(?![\w♯♭])/);
+      if (named && band) assert.equal(band.chords.join(', '), named[0], `${lesson.id}: ${text}`);
+    }
+  }
+});
+
+// What a lesson says in words, checked against the neck.
+const inText = (pattern, use) => {
+  let found = 0;
+  for (const lesson of lessons) {
+    for (const text of [lesson.intro, ...lesson.steps.map((step) => step.text)]) {
+      for (const match of text.matchAll(pattern)) {
+        use(lesson, ...match.slice(1));
+        found++;
       }
     }
   }
+  return found;
+};
+
+test('"F is the A shape at fret 8" is true of the chord in the tab', () => {
+  const found = inText(/([A-G][♯♭]?m?) is the ([A-G])m? shape at fret (\d+)/gu, (lesson, name, shape, fret) => {
+    const { frets } = lesson.chords.find((chord) => chord.name === name);
+    assert.deepEqual(parseFrets(frets), chordShape(shape, name), `${lesson.id} ${name}`);
+    assert.equal(fretRange(parseFrets(frets))[0], Number(fret), `${lesson.id} ${name}`);
+  });
+  assert.equal(found, 28);
+});
+
+test('"all between frets 5 and 10" covers exactly the chords in the tab', () => {
+  const found = inText(/all between frets (\d+) and (\d+)/g, (lesson, ...range) => {
+    assert.deepEqual(fretRange(lesson.chords.flatMap(({ frets }) => parseFrets(frets))), range.map(Number), lesson.id);
+  });
+  assert.equal(found, 7);
+});
+
+test('landing spots are the home note, and every one in the box', () => {
+  const STRINGS = ['low E', 'A', 'D', 'G', 'B', 'high e'];
+  const spots = {};
+  inText(/(low E|A|D|G|B|high e) string fret (\d+)/g, (lesson, string, fret) => {
+    assert.equal(pitchAt(STRINGS.indexOf(string), Number(fret)), pitchClass(lesson.key), `${lesson.id} ${string} ${fret}`);
+    (spots[lesson.id] ??= []).push(`${string} ${fret}`);
+  });
+  for (const lesson of lessons.filter(({ steps }) => steps.some(({ text }) => text.includes('landing spots')))) {
+    const { windows: [[first, last]] } = neckModel({ pc: pitchClass(lesson.key), mode: 'major', pick: lesson.neck.box });
+    const roots = STRINGS.flatMap((string, i) => Array.from({ length: last - first + 1 }, (_, n) => first + n)
+      .filter((fret) => pitchAt(i, fret) === pitchClass(lesson.key)).map((fret) => `${string} ${fret}`));
+    assert.deepEqual(spots[lesson.id], roots, lesson.id);
+    const fingers = lesson.steps[0].text.match(/index on (\d+).*little finger on (\d+)/);
+    assert.deepEqual([Number(fingers[1]), Number(fingers[2])], [first, last], lesson.id);
+  }
+  assert.equal(Object.keys(spots).length, 7);
+});
+
+test('the intro lists the chords of the key', () => {
+  const found = inText(/mostly use these chords: ([^.]+)\./g, (lesson, chords) => assert.equal(chords, chordFamily(lesson.key).join(', '), lesson.id));
+  assert.equal(found, 7);
 });

@@ -1,0 +1,51 @@
+{
+  "id": "jam-bb-3",
+  "title": "Key of B♭: fills",
+  "key": "B♭",
+  "intro": "B♭ major pentatonic Box 2 sits right on your chord zone, so the notes are already under your fingers. They work over all four chords.",
+  "drill": {
+    "text": "Last session's zone chords: B♭, E♭, F, B♭. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["B♭", "E♭", "F", "B♭"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Use one finger per fret: index on 5, middle on 6, ring on 7, little finger on 8.",
+      "seconds": 30
+    },
+    {
+      "text": "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+      "seconds": 90,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Find the B♭ notes, the squares on the neck: low E string fret 6, D string fret 8 and high e string fret 6. Those are your landing spots.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum B♭ for 4 beats, then play a fill of 3 or 4 notes that ends on a B♭. Do the same after E♭ and after F.",
+      "seconds": 120,
+      "band": {
+        "sound": "band",
+        "chords": ["B♭", "B♭", "E♭", "E♭", "F", "F"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Go round B♭, E♭ and F: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "band": {
+      "sound": "band",
+      "chords": ["B♭", "B♭", "E♭", "E♭", "F", "F"]
+    }
+  },
+  "done": "Five fills in a row land on a B♭, in time with the pulse at 60 BPM.",
+  "neck": {
+    "show": "major",
+    "box": 2
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "jam-f-1",
+  "title": "Key of F: the chords",
+  "key": "F",
+  "intro": "Songs in F mostly use these chords: F, Gm, Am, B♭, C, Dm. Four of them do most of the work: F is one (I), B♭ is four (IV), C is five (V) and Dm is six (vi).",
+  "drill": {
+    "text": "F, B♭, C, F: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["F", "B♭", "C", "F"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Finger each chord in the tab and pick it one string at a time until every note rings. F and B♭ are barre chords at fret 1, the stiffest place on the neck, so keep your index finger right up against the fret. C and Dm are open.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum each chord four times, saying its number out loud: one, four, five, six.",
+      "seconds": 60,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Rock progression, I–IV–V–I: F, B♭, C, F. Four beats each at 60 BPM, changing on beat 1.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["F", "B♭", "C", "F"]
+      }
+    },
+    {
+      "text": "Pop progression, I–V–vi–IV: F, C, Dm, B♭. Four beats each at 60 BPM. You'll know it from hundreds of songs.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["F", "C", "Dm", "B♭"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Put the four chords in your own order and strum a groove.",
+    "band": {
+      "sound": "drums"
+    }
+  },
+  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "chords": [
+    {
+      "name": "F",
+      "frets": "133211",
+      "fingers": "134211"
+    },
+    {
+      "name": "B♭",
+      "frets": "x13331",
+      "fingers": "x12341"
+    },
+    {
+      "name": "C",
+      "frets": "x32010",
+      "fingers": "x32010"
+    },
+    {
+      "name": "Dm",
+      "frets": "xx0231",
+      "fingers": "xx0231"
+    }
+  ],
+  "neck": {
+    "show": "chord"
+  }
+}
