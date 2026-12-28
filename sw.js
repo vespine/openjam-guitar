@@ -2,9 +2,9 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '4e67983fefe1';
+const VERSION = 'ed0648474a46';
 const FILES = {
-  'app/app.css': 'sha256-YT+wYbIkpYy138EXotgZNonk+s9vhG4oSA6OAcjjozk=',
+  'app/app.css': 'sha256-mitzCciyvq6X341R+apGoDxKCV4mMGmY7G+GpX5V7vY=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
   'app/backup.js': 'sha256-JvCAPupWo3o1FGcgFyHxSonviFXOy6ywBsTF5ris2nE=',
   'app/choices.js': 'sha256-CRHdYQ618ID5FBhZfg5ph/9jbM8pS/4P2uDKkxjJH6U=',
@@ -25,7 +25,7 @@ const FILES = {
   'app/views/library.js': 'sha256-EB+kzwkQvsX2erPfQi/tYMz5ujfWQ9Ij9UJ9zXH9cjs=',
   'app/views/log.js': 'sha256-3omPjhOIMO6EZVUZnQL8/kV7SPwgXSrYDiGLUk5cy6M=',
   'app/views/neck.js': 'sha256-h4zaOaVXRBrrmYLeVxGLofMvUSZMh5C67jG0BmDzFAQ=',
-  'app/views/today.js': 'sha256-OGIVja5463gbUPOuLeV9Df0bPTPABDPztXKmBP5rur8=',
+  'app/views/today.js': 'sha256-54xcNksO6YvbIoKPLekf91XVWoSFkznLatP3JkkKPOY=',
   'fonts/barlow-400.woff2': 'sha256-7No97OzqaRjRk4esidqgSPrTRcu7QqvbyKFRpr3PXjo=',
   'fonts/barlow-500.woff2': 'sha256-K7UvtPwG9yu0IH0O85YVMK4n+5zdvaVYHXCxS6ROPU4=',
   'fonts/barlow-600.woff2': 'sha256-h76iPqqutp7SpodzTNtU6N03+avQKxlQHXRKIOFU53o=',
@@ -63,8 +63,9 @@ const FILES = {
   'theory/caged.js': 'sha256-NU0Lb5NlyjGsaRei8VOD79FDnSOWgNiN1q4sCQI423g=',
   'theory/keys.js': 'sha256-imYFCx2PgylUb0/EAdNKikL+SzE1PlJMUFbL6SzTYaA=',
   'theory/notes.js': 'sha256-z+cL+4+9UKv01Eao85pVYSxqOfGdSQs/Lqeo8qkT3Yk=',
+  'tools/band.js': 'sha256-8swqOudfsoamNLncrnWkY64ShnMLdUZSdHRKEJxEfKE=',
   'tools/fretboard.js': 'sha256-jkDMOhpRgmqsZt3MTzUxdqBTfBHMCevYxTi9uTgrjxQ=',
-  'tools/metronome.js': 'sha256-XAmkilHR3IB9/oY+4VY1Q58LLQbGmH90OmTL3Ym+piM=',
+  'tools/metronome.js': 'sha256-ty1L6E4S29DFrOCOn8IS3aoAtuj16L6Nf0boCQK5oTI=',
   'tools/sound.js': 'sha256-t5EXqCThvHNGZeL9Bc7Cc/qVLkV2SNVf3y3l6578h5E=',
   'tools/tab.js': 'sha256-7UopxcUKf1q+bgMwt0xrYpblR+KHxqLIgwLYtKFx7q0=',
   'tools/timer.js': 'sha256-4Tv3mmINz3+tg8yK7d/5odfHF1FQkl5NyCLLLH5MTdo=',

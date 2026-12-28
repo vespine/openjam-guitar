@@ -132,6 +132,15 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .beats { display: flex; align-items: center; gap: 16px; }
 .beat { width: 32px; height: 32px; border: 3px solid var(--text-muted); border-radius: 50%; }
 .beat:first-child { width: 40px; height: 40px; border-radius: 11px; }
+.beats .chords { display: none; white-space: nowrap; }
+.beats .chords strong { font: 700 30px/1 var(--display); }
+.beats.with-chords { gap: 10px; }
+.beats.with-chords .chords { display: inline; margin-left: 6px; }
+.beats.with-chords .beat { width: 22px; height: 22px; }
+.beats.with-chords .beat:first-child { width: 26px; height: 26px; border-radius: 8px; }
+.metronome legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.metronome fieldset .row { gap: 6px; }
+.metronome fieldset .choice span { min-width: 44px; padding: 0 9px; }
 .beat.on { background: var(--primary); border-color: var(--primary); }
 
 /* Neck */
@@ -269,7 +278,7 @@ textarea {
   .neck-view { grid-template: "neck neck" auto "controls tab" auto / minmax(0, 1fr) minmax(0, 1fr); }
   .timer-top { display: flex; justify-content: space-between; align-items: center; }
   .part-name { font-size: 32px; }
-  .metronome { display: flex; justify-content: space-between; }
+  .metronome { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
   .controls fieldset:nth-child(2) .row { display: grid; grid-template-columns: repeat(6, 1fr); }
   .controls fieldset:nth-child(2) .choice span { display: flex; }
   .controls .choice span { padding: 0 12px; }
@@ -335,4 +344,5 @@ textarea {
 @media (min-width: 900px) and (orientation: portrait) {
   .practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
   .practice-head .row { grid-area: 1 / 2 / 3; margin-top: 0; }
+  .metronome:has(fieldset:not([hidden] *)) { padding-block: 10px; }
 }

@@ -56,6 +56,7 @@ function practicePage({ section, settings, sessions, modules }) {
     bpm: session.bpm,
     note: () => (free ? practice.pc : key),
     onRunning: (on) => awake.set('pulse', on),
+    canPlayBand: () => free,
   });
   const timer = timerPanel({
     onChange: (now, before) => {
