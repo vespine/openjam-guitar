@@ -1,0 +1,49 @@
+// Open chords, and the same five shapes (C A G E D) moved up the neck.
+// Chord frets are listed from low E to high e; 'x' is a string you don't play.
+
+import { chordNotes, parseChord } from './keys.js';
+import { LAST_FRET, pitchAt, pitchClass } from './notes.js';
+
+export const SHAPES = ['C', 'A', 'G', 'E', 'D'];
+
+const x = 'x';
+const OPEN_CHORDS = {
+  C: [x, 3, 2, 0, 1, 0], A: [x, 0, 2, 2, 2, 0], G: [3, 2, 0, 0, 0, 3], E: [0, 2, 2, 1, 0, 0], D: [x, x, 0, 2, 3, 2],
+  Am: [x, 0, 2, 2, 1, 0], Em: [0, 2, 2, 0, 0, 0], Dm: [x, x, 0, 2, 3, 1],
+};
+const mod12 = (n) => ((n % 12) + 12) % 12;
+
+export function openChord(name) {
+  return OPEN_CHORDS[name]?.slice() ?? null;
+}
+
+/** A chord played with a CAGED shape, as low on the neck as it goes. Null if the shape has no minor form. */
+export function chordShape(shape, name) {
+  const { root, minor } = parseChord(name);
+  const open = OPEN_CHORDS[shape + (minor ? 'm' : '')];
+  if (!open) return null;
+  const up = mod12(pitchClass(root) - pitchClass(shape));
+  return open.map((fret) => (fret === x ? x : fret + up));
+}
+
+/** Every [first, last] fret range where a major CAGED shape fits on the neck. */
+export function shapeWindows(shape, root) {
+  const frets = chordShape(shape, root).filter((fret) => fret !== x);
+  return repeatUpNeck(Math.min(...frets), Math.max(...frets));
+}
+
+/** The same range again every 12 frets, for as long as it fits. */
+export function repeatUpNeck(first, last) {
+  const windows = [];
+  for (; last <= LAST_FRET; first += 12, last += 12) windows.push([first, last]);
+  return windows;
+}
+
+/** True if the frets play exactly the notes of the chord, with the root lowest. */
+export function isVoicing(frets, name) {
+  const played = frets.flatMap((fret, string) => (fret === x ? [] : [pitchAt(string, fret)]));
+  const wanted = chordNotes(name).map(pitchClass);
+  return played[0] === wanted[0]
+    && played.every((pc) => wanted.includes(pc))
+    && wanted.every((pc) => played.includes(pc));
+}

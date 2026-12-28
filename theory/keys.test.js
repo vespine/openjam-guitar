@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chordFamily, chordNotes, keyName, scale } from './keys.js';
+
+const words = (text) => text.split(' ');
+
+test('major scales are spelled with one of each letter', () => {
+  const known = {
+    C: 'C D E F G A B', G: 'G A B C D E F♯', D: 'D E F♯ G A B C♯', A: 'A B C♯ D E F♯ G♯',
+    E: 'E F♯ G♯ A B C♯ D♯', B: 'B C♯ D♯ E F♯ G♯ A♯', 'F♯': 'F♯ G♯ A♯ B C♯ D♯ E♯',
+    F: 'F G A B♭ C D E', 'B♭': 'B♭ C D E♭ F G A', 'E♭': 'E♭ F G A♭ B♭ C D',
+    'A♭': 'A♭ B♭ C D♭ E♭ F G', 'D♭': 'D♭ E♭ F G♭ A♭ B♭ C',
+  };
+  for (const [key, notes] of Object.entries(known)) assert.deepEqual(scale(key, 'major'), words(notes), key);
+});
+
+test('natural minor scales', () => {
+  assert.deepEqual(scale('A', 'minor'), words('A B C D E F G'));
+  assert.deepEqual(scale('E', 'minor'), words('E F♯ G A B C D'));
+  assert.deepEqual(scale('C', 'minor'), words('C D E♭ F G A♭ B♭'));
+  assert.deepEqual(scale('G♯', 'minor'), words('G♯ A♯ B C♯ D♯ E F♯'));
+});
+
+test('no key we name needs a double sharp or double flat', () => {
+  for (const mode of ['major', 'minor']) {
+    for (let pc = 0; pc < 12; pc++) {
+      for (const note of scale(keyName(pc, mode), mode)) assert.match(note, /^[A-G][♯♭]?$/);
+    }
+  }
+});
+
+test('keys use their usual names', () => {
+  assert.deepEqual([1, 3, 6, 8, 10].map((pc) => keyName(pc, 'major')), ['D♭', 'E♭', 'F♯', 'A♭', 'B♭']);
+  assert.deepEqual([1, 3, 6, 8, 10].map((pc) => keyName(pc, 'minor')), ['C♯', 'E♭', 'F♯', 'G♯', 'B♭']);
+});
+
+test('chord families: I ii iii IV V vi', () => {
+  const known = {
+    E: 'E F♯m G♯m A B C♯m', A: 'A Bm C♯m D E F♯m', G: 'G Am Bm C D Em',
+    D: 'D Em F♯m G A Bm', C: 'C Dm Em F G Am', F: 'F Gm Am B♭ C Dm', 'B♭': 'B♭ Cm Dm E♭ F Gm',
+  };
+  for (const [key, chords] of Object.entries(known)) assert.deepEqual(chordFamily(key), words(chords), key);
+});
+
+test('the notes in a chord', () => {
+  assert.deepEqual(chordNotes('E'), words('E G♯ B'));
+  assert.deepEqual(chordNotes('C♯m'), words('C♯ E G♯'));
+  assert.deepEqual(chordNotes('B♭'), words('B♭ D F'));
+  assert.throws(() => chordNotes('E7'), RangeError);
+});
