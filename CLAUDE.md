@@ -33,6 +33,9 @@ The full plan is in `docs/plan.md`. Read it before starting any new feature.
   notes also get a dashed outline, so a black and white theme still works.
 - **Small steps.** One feature per change, with a short commit message saying what
   now works.
+- **Merging.** Changes the owner asked for can go straight into `main` without asking
+  again, once every test and browser check passes. Never force-push `main`. Afterwards,
+  check that the live site matches. Ask first about anything they didn't ask for.
 
 ## Folder layout (target)
 
