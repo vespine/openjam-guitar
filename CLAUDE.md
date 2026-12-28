@@ -26,6 +26,9 @@ The full plan is in `docs/plan.md`. Read it before starting any new feature.
   `node --test` before every commit.
 - **Phone and tablet first.** The main device is a Galaxy Tab S8 Ultra in portrait,
   then a phone. Touch targets at least 44px, inputs at least 16px, works in dark rooms.
+- **Colours live in themes.** Only `app/themes.css` sets colours, named by job
+  (`--root-note`, `--on-primary`). Never rely on colour alone: on the neck, extra scale
+  notes also get a dashed outline, so a black and white theme still works.
 - **Small steps.** One feature per change, with a short commit message saying what
   now works.
 

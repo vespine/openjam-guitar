@@ -5,14 +5,6 @@
 @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); }
 
 :root {
-  color-scheme: dark;
-  --bg: #2a1913;
-  --panel: #3a241b;
-  --line: #5a3a2c;
-  --ink: #f4ead7;
-  --muted: #c8b49a;
-  --accent: #ff5d73;
-  --teal: #5ad1c3;
   --display: "Barlow Condensed", Barlow, system-ui, sans-serif;
 }
 
@@ -25,7 +17,7 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
   font: 18px/1.5 Barlow, system-ui, sans-serif;
 }
 
@@ -35,7 +27,7 @@ h2 { font-size: 32px; margin: 32px 0 12px; }
 h2:first-child { margin-top: 8px; }
 h3 { font-size: 24px; margin-bottom: 6px; }
 p { margin: 0 0 12px; }
-.muted { color: var(--muted); }
+.muted { color: var(--text-muted); }
 
 header, main, nav, #update { width: 100%; max-width: 980px; margin: 0 auto; padding-inline: 20px; }
 header { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: 8px; }
@@ -60,13 +52,13 @@ button, .choice span {
   font-weight: 500;
   cursor: pointer;
 }
-:focus-visible, .choice input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+:focus-visible, .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 fieldset { border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-bottom: 8px; }
 .choice { position: relative; }
 .choice input { position: absolute; inset: 0; opacity: 0; }
-.choice input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.choice input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
 
 .sessions { list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
 .sessions li { border-top: 1px solid var(--line); padding: 12px 0; }
@@ -88,10 +80,10 @@ nav a {
   justify-content: center;
   min-height: 52px;
   border-radius: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
   font-weight: 600;
   text-decoration: none;
 }
-nav a[aria-current] { background: var(--ink); color: var(--bg); }
+nav a[aria-current] { background: var(--text); color: var(--bg); }
 #update { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; font-weight: 600; }
-#update button { background: var(--teal); border-color: var(--teal); color: var(--bg); font-weight: 600; }
+#update button { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }

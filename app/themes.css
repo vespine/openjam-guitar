@@ -1,0 +1,23 @@
+/* Every colour in the app, named by its job. This is the only file that sets colours.
+
+   To add a theme, copy the block below, give it a new name without `:root`, and
+   change the values. Set color-scheme to light if the background is light.
+   test/themes.test.js checks that nothing is missing and that text is readable. */
+
+:root, [data-theme="stage"] {
+  color-scheme: dark;
+  --bg: #121417;
+  --panel: #1d2126;
+  --line: #3a414a;
+  --text: #f1f3f5;
+  --text-muted: #a7afb9;
+  --primary: #ffb454;
+  --on-primary: #121417;
+  --focus: #4fd1c5;
+  --fretboard: #23282e;
+  --strings: #7d8691;
+  --root-note: #ffb454;
+  --on-root-note: #121417;
+  --chord-note: #4fd1c5;
+  --on-chord-note: #121417;
+}

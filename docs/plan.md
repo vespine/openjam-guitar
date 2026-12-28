@@ -60,6 +60,7 @@ the order E, A, G, D, C, then F, B flat and minor keys.
 | Storage | IndexedDB, JSON export and import |
 | Licences | GPL v3 (code), CC BY-SA 4.0 (lessons) |
 | Notation | Own tab renderer now; alphaTab (MPL-2.0) later |
+| Colours | Default theme Stage (charcoal, amber, teal); high-viz, pastel and others later, with a picker on the Log tab |
 | Listening | pitchy (MIT) from v0.4; audiojs pitch-detection (MIT) for chords and key |
 
 ## Open questions
