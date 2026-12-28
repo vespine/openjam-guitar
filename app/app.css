@@ -131,6 +131,11 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .beats { display: flex; align-items: center; gap: 16px; }
 .beat { width: 32px; height: 32px; border: 3px solid var(--text-muted); border-radius: 50%; }
 .beat:first-child { width: 40px; height: 40px; border-radius: 11px; }
+/* The cog sits in the corner, clear of the beats. */
+.metronome { position: relative; }
+.cog { position: absolute; top: 6px; right: 6px; min-width: 44px; min-height: 44px; padding: 0; border-color: transparent; }
+.cog::before { content: ""; width: 24px; height: 24px; background: currentColor; mask: url("../icons/settings.svg") center / contain no-repeat; }
+
 /* Wide enough for its longest name, so the buttons beside it never move. */
 .metronome .toggle { min-width: 152px; }
 .metronome legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -253,6 +258,16 @@ dialog h2 { font-size: 32px; }
 dialog .choice span, dialog button, dialog .tempo { background: var(--bg); }
 dialog .choice input:checked + span, dialog button.primary { background: var(--primary); }
 dialog p[role="alert"]:empty { display: none; }
+.band-box { width: min(1000px, calc(100vw - 32px)); }
+.band-groups { columns: 2 380px; column-gap: 40px; }
+.band-groups section { break-inside: avoid; padding-bottom: 14px; }
+.band-groups h3 { margin-bottom: 2px; }
+.setting { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 44px; }
+.setting legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.slider { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 10px; font-size: 16px; }
+.slider span:first-child { text-align: right; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
+
 textarea {
   width: 100%;
   padding: 10px 14px;
@@ -345,4 +360,5 @@ textarea {
   .practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
   .practice-head .row { grid-area: 1 / 2 / 3; margin-top: 0; }
   .metronome:has(fieldset:not([hidden] *)) { padding-block: 10px; }
+  .cog { position: static; }
 }

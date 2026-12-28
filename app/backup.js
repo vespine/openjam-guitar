@@ -1,10 +1,16 @@
 // The export file: building it, and checking one before anything is imported.
 
+import { BAND_HIGHEST } from '../tools/band-settings.js';
+
 const APP = 'openjam-guitar';
 const VERSION = 1;
 
 // Settings that can be imported, with the lowest and highest whole number each allows.
-const SETTINGS = { weeklyTarget: [1, 7], pulseNote: [0, 11] };
+const SETTINGS = {
+  weeklyTarget: [1, 7],
+  pulseNote: [0, 11],
+  ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
+};
 
 export function makeBackup({ sessions, settings }, now = new Date()) {
   return { app: APP, version: VERSION, exportedAt: now.toISOString(), settings, sessions };

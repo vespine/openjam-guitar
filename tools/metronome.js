@@ -44,6 +44,7 @@ export class Metronome {
   #timer = null;
   #onBeat;
   #band;
+  #bandSettings;
 
   /** `sound` is a function: 'pulse', or a sound from band.js playing I, IV, V, I in the key. */
   constructor({ bpm, note, sound = () => 'pulse', onBeat }) {
@@ -70,6 +71,12 @@ export class Metronome {
     this.hush();
   }
 
+  /** Changes how the band sounds: see band-settings.js. */
+  tune(settings) {
+    this.#bandSettings = settings;
+    this.#band?.tune(settings);
+  }
+
   /** Cuts off any band notes still ringing. */
   hush() {
     this.#band?.stop();
@@ -83,7 +90,7 @@ export class Metronome {
       if (sound === 'pulse') {
         pulse(audio, time, frequency(pulseMidi(this.note(), beat)));
       } else {
-        this.#band ??= new Band(audio);
+        this.#band ??= new Band(audio, this.#bandSettings);
         const chord = chordAt(rockProgression(this.note()), beat);
         this.#band.play(bandNotes({ sound, chord, beat }), time, 60 / this.bpm);
       }
@@ -96,9 +103,9 @@ const SOUNDS = [['pulse', 'Pulse'], ['drums', 'Drums'], ['bass', 'Bass'], ['band
 
 /**
  * The metronome with its controls, and `chords`: the band's chord now and next, to show by the neck. `note` is a function, so the pulse follows the key as it changes.
- * `canPlayBand` says whether to offer the band as well as the pulse.
+ * `onSettings` runs when the cog is tapped. `canPlayBand` says whether to offer the band as well as the pulse.
  */
-export function metronomePanel({ bpm, note, onRunning, canPlayBand = () => false }) {
+export function metronomePanel({ bpm, note, onRunning, onSettings, canPlayBand = () => false }) {
   const lights = Array.from({ length: BEATS }, () => el('span', { className: 'beat' }));
   const light = (beat) => lights.forEach((dot, i) => dot.classList.toggle('on', i === beat));
   let picked = 'pulse';
@@ -138,23 +145,32 @@ export function metronomePanel({ bpm, note, onRunning, canPlayBand = () => false
     onRunning(metronome.running);
   }
   const soundRow = el('div');
+  const cog = button('', onSettings, 'Band settings');
+  cog.classList.add('cog');
   function refresh() {
     const name = { pulse: 'pulse', drums: 'drums' }[sound()] ?? 'band';
     toggle.textContent = toggle.ariaLabel = `${metronome.running ? 'Stop' : 'Start'} ${keyName(note(), 'major')} ${name}`;
     chords.hidden = name !== 'band';
     if (!metronome.running) showChord(0);
     if (soundRow.hidden === canPlayBand()) metronome.hush();
-    soundRow.hidden = !canPlayBand();
+    soundRow.hidden = cog.hidden = !canPlayBand();
   }
-  soundRow.append(choices({
+  const drawSounds = () => soundRow.replaceChildren(choices({
     legend: 'Play along with', name: 'sound', value: picked, options: SOUNDS,
     onPick: (value) => { picked = value; metronome.hush(); refresh(); },
   }));
+  function playBand() {
+    picked = 'band';
+    drawSounds();
+    refresh();
+  }
+  drawSounds();
   refresh();
 
   const panel = el('div', { className: 'panel metronome', role: 'group', ariaLabel: 'Metronome' },
     el('div', { className: 'beats', ariaHidden: 'true' }, ...lights),
     soundRow,
+    cog,
     el('div', { className: 'row' },
       button('−5', () => setTempo(metronome.bpm - 5), '5 slower'),
       tempo,
@@ -166,5 +182,5 @@ export function metronomePanel({ bpm, note, onRunning, canPlayBand = () => false
         if (tapped) setTempo(tapped);
       }, 'Tap the tempo'),
       toggle));
-  return { panel, chords, metronome, start, stop, refresh };
+  return { panel, chords, metronome, start, stop, refresh, playBand, sound };
 }

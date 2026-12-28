@@ -1,8 +1,10 @@
 // Practice sessions and settings, kept in IndexedDB on this device.
 
+import { BAND_DEFAULTS } from '../tools/band-settings.js';
+
 const DB_NAME = 'openjam-guitar';
 const DB_VERSION = 1;
-const DEFAULT_SETTINGS = { weeklyTarget: 3, pulseNote: 4 };
+const DEFAULT_SETTINGS = { weeklyTarget: 3, pulseNote: 4, ...BAND_DEFAULTS };
 
 let opening;
 

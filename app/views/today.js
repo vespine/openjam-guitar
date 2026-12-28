@@ -1,4 +1,5 @@
 import { awake } from '../awake.js';
+import { openBandSettings } from '../band-box.js';
 import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { lessonParts } from '../lesson-parts.js';
@@ -31,6 +32,7 @@ export async function render(section) {
   // The same goes for a tempo or box you've set, unless something here is out of date.
   const basis = JSON.stringify([chosenId, settings.weeklyTarget, dayOf(new Date()), sessions.map(({ id }) => id)]);
   if (page?.basis === basis) {
+    page.tune(settings);
     page.refresh();
     return;
   }
@@ -57,7 +59,9 @@ function practicePage({ section, settings, sessions, modules }) {
     note: () => (free ? practice.pc : key),
     onRunning: (on) => awake.set('pulse', on),
     canPlayBand: () => free,
+    onSettings: () => openBandSettings(pulse),
   });
+  pulse.metronome.tune(settings);
   const timer = timerPanel({
     onChange: (now, before) => {
       awake.set('timer', now.status === 'running');
@@ -133,6 +137,7 @@ function practicePage({ section, settings, sessions, modules }) {
     lessonId: lesson.id,
     isBusy: () => pulse.metronome.running || timer.timer.state().status !== 'ready',
     refresh: draw,
+    tune: (latest) => pulse.metronome.tune(latest),
     stop,
   };
 }

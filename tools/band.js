@@ -2,10 +2,18 @@
 
 import { chordFamily, chordNotes, keyName, parseChord } from '../theory/keys.js';
 import { frequency, pitchClass } from '../theory/notes.js';
+import { BAND_DEFAULTS, bandTone } from './band-settings.js';
 
 const BEATS = 4;
 const LOWEST_BASS = 40; // E2: any lower and tablet speakers lose it
 const LOWEST_CHORD = 55; // G3, so the chord sits above the bass and in the guitar's middle
+const ROOM_SECONDS = 1.6;
+// Leaves quiet sound alone and bends the top fifth, so nothing goes past full volume with a crackle.
+const ROUND_OFF = new Float32Array(1025).map((_, i) => {
+  const x = i / 512 - 1;
+  const over = Math.abs(x) - 0.8;
+  return over <= 0 ? x : Math.sign(x) * (0.8 + 0.15 * Math.tanh(over / 0.15));
+});
 
 /** I, IV, V, I in a major key. */
 export function rockProgression(pc) {
@@ -47,26 +55,69 @@ export function bandNotes({ sound, chord, beat }) {
   return notes;
 }
 
+// A square wave is louder than the others at the same height.
+const waveLevel = (type) => (type === 'square' ? 0.6 : 1);
+
 /** Plays band notes through one volume control, so everything can be stopped at once. */
 export class Band {
   #audio;
-  #out;
   #noise;
+  #room;
+  #tone;
+  #out = null;
+  #reverb;
+  #channels; // one volume control per instrument, so sliders work at once
+  #padFilter;
 
-  constructor(audio) {
+  constructor(audio, settings = BAND_DEFAULTS) {
     this.#audio = audio;
-    const samples = new Float32Array(audio.sampleRate).map(() => Math.random() * 2 - 1);
-    this.#noise = new AudioBuffer({ length: samples.length, sampleRate: audio.sampleRate });
-    this.#noise.copyToChannel(samples, 0);
+    this.#tone = bandTone(settings);
+    const { sampleRate } = audio;
+    this.#noise = this.#sound(1, sampleRate, () => Math.random() * 2 - 1);
+    // Fading noise, which is roughly what the echoes of a room add up to.
+    const length = ROOM_SECONDS * sampleRate;
+    this.#room = this.#sound(2, length, (i) => (Math.random() * 2 - 1) * (1 - i / length) ** 3);
+  }
+
+  #sound(numberOfChannels, length, sample) {
+    const buffer = new AudioBuffer({ numberOfChannels, length, sampleRate: this.#audio.sampleRate });
+    for (let c = 0; c < numberOfChannels; c++) buffer.copyToChannel(new Float32Array(length).map((_, i) => sample(i)), c);
+    return buffer;
+  }
+
+  /** Changes the sound, even while it's playing. */
+  tune(settings) {
+    this.#tone = bandTone(settings);
+    if (!this.#out) return;
+    const now = this.#audio.currentTime;
+    const glide = (param, value) => param.setTargetAtTime(value, now, 0.03);
+    for (const [kind, channel] of Object.entries(this.#channels)) glide(channel.gain, this.#tone.volume[kind]);
+    glide(this.#padFilter.frequency, this.#tone.padTone);
+    glide(this.#reverb.gain, this.#tone.reverb);
+  }
+
+  #connect() {
+    const audio = this.#audio;
+    // Evens out the moments when everything lands together, then rounds off anything still too loud.
+    const limit = new DynamicsCompressorNode(audio, { threshold: -12, ratio: 6, attack: 0.004, release: 0.15 });
+    this.#out = new GainNode(audio);
+    this.#out.connect(limit).connect(new WaveShaperNode(audio, { curve: ROUND_OFF })).connect(audio.destination);
+
+    this.#channels = Object.fromEntries(Object.entries(this.#tone.volume).map(([kind, gain]) => [kind, new GainNode(audio, { gain })]));
+    const { kick, snare, hat, bass, chord } = this.#channels;
+    for (const channel of [kick, snare, hat, bass]) channel.connect(this.#out);
+    this.#padFilter = new BiquadFilterNode(audio, { type: 'lowpass', frequency: this.#tone.padTone });
+    chord.connect(this.#padFilter).connect(this.#out);
+
+    // Only the snare and pad: reverb on low notes turns to mud.
+    this.#reverb = new GainNode(audio, { gain: this.#tone.reverb });
+    snare.connect(this.#reverb);
+    this.#padFilter.connect(this.#reverb);
+    this.#reverb.connect(new ConvolverNode(audio, { buffer: this.#room })).connect(this.#out);
   }
 
   play(notes, time, beatLength) {
-    if (!this.#out) {
-      // Evens out the moments when everything lands together.
-      const limit = new DynamicsCompressorNode(this.#audio, { threshold: -12, ratio: 6, attack: 0.004, release: 0.15 });
-      this.#out = new GainNode(this.#audio);
-      this.#out.connect(limit).connect(this.#audio.destination);
-    }
+    if (!this.#out) this.#connect();
     for (const { kind, after, level, midi, length } of notes) {
       this[kind](time + after * beatLength, level, midi, length * beatLength);
     }
@@ -79,53 +130,57 @@ export class Band {
   }
 
   // Every sound swells in over a few milliseconds. Starting at full volume makes a click.
-  #shape(source, { time, swell, level, fade, length }, filter) {
+  #shape(kind, source, { time, swell, level, fade, length }, filter) {
     const volume = new GainNode(this.#audio, { gain: 0 });
     volume.gain.setValueAtTime(0, time);
     volume.gain.linearRampToValueAtTime(level, time + swell);
     volume.gain.setTargetAtTime(0, time + swell, fade);
     volume.gain.setTargetAtTime(0, time + Math.max(swell, length), 0.03);
-    (filter ? source.connect(filter) : source).connect(volume).connect(this.#out);
+    (filter ? source.connect(filter) : source).connect(volume).connect(this.#channels[kind]);
     source.start(time);
     source.stop(time + length + 0.25);
   }
 
   kick(time, level) {
+    const { kickPitch } = this.#tone;
     const drum = new OscillatorNode(this.#audio, { type: 'sine' });
-    drum.frequency.setValueAtTime(130, time);
-    drum.frequency.exponentialRampToValueAtTime(58, time + 0.09);
-    this.#shape(drum, { time, swell: 0.006, level, fade: 0.09, length: 0.35 });
+    drum.frequency.setValueAtTime(kickPitch * 2.24, time);
+    drum.frequency.exponentialRampToValueAtTime(kickPitch, time + 0.09);
+    this.#shape('kick', drum, { time, swell: 0.006, level, fade: 0.09, length: 0.35 });
   }
 
   /** More of a brush than a stick. */
   snare(time, level) {
-    this.#hiss(time, level, { type: 'bandpass', frequency: 1700, Q: 0.6 }, 0.012, 0.06);
+    this.#hiss('snare', time, level, { type: 'bandpass', frequency: this.#tone.snareTone, Q: 0.6 }, 0.06);
   }
 
   /** A soft shaker. */
   hat(time, level) {
-    this.#hiss(time, level, { type: 'highpass', frequency: 6500 }, 0.012, 0.03);
+    this.#hiss('hat', time, level, { type: 'highpass', frequency: 6500 }, 0.03);
   }
 
-  #hiss(time, level, filter, swell, fade) {
+  #hiss(kind, time, level, filter, fade) {
     const noise = new AudioBufferSourceNode(this.#audio, { buffer: this.#noise, loop: true });
-    this.#shape(noise, { time, swell, level, fade, length: 0.3 }, new BiquadFilterNode(this.#audio, filter));
+    this.#shape(kind, noise, { time, swell: 0.012, level, fade, length: 0.3 }, new BiquadFilterNode(this.#audio, filter));
   }
 
   /** A round synth bass: bright for a moment, then mellow. The overtones help small speakers suggest a low note. */
   bass(time, level, midi, length) {
-    const voice = new OscillatorNode(this.#audio, { type: 'sawtooth', frequency: frequency(midi) });
-    const filter = new BiquadFilterNode(this.#audio, { type: 'lowpass', frequency: 900, Q: 0.7 });
-    filter.frequency.setValueAtTime(900, time);
-    filter.frequency.setTargetAtTime(320, time, 0.12);
-    this.#shape(voice, { time, swell: 0.012, level, fade: 0.8, length }, filter);
+    const { bassWave: type, bassTone, bassLength } = this.#tone;
+    const voice = new OscillatorNode(this.#audio, { type, frequency: frequency(midi) });
+    const filter = new BiquadFilterNode(this.#audio, { type: 'lowpass', Q: 0.7 });
+    filter.frequency.setValueAtTime(bassTone * 2.8, time);
+    filter.frequency.setTargetAtTime(bassTone, time, 0.12);
+    this.#shape('bass', voice, { time, swell: 0.012, level: level * waveLevel(type), fade: 0.8, length: length * bassLength }, filter);
   }
 
   /** A warm synth pad: two voices slightly apart, held for the whole bar. */
   chord(time, level, midi, length) {
-    for (const detune of [-7, 7]) {
-      const voice = new OscillatorNode(this.#audio, { type: 'sawtooth', frequency: frequency(midi), detune });
-      this.#shape(voice, { time, swell: 0.08, level: level / 2, fade: 4, length }, new BiquadFilterNode(this.#audio, { type: 'lowpass', frequency: 1000 }));
+    const { padWave: type, padDetune, padSwell } = this.#tone;
+    for (const detune of [-padDetune, padDetune]) {
+      const voice = new OscillatorNode(this.#audio, { type, frequency: frequency(midi), detune });
+      const swell = Math.min(padSwell, length / 2);
+      this.#shape('chord', voice, { time, swell, level: (level * waveLevel(type)) / 2, fade: 4, length });
     }
   }
 }

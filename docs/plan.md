@@ -44,8 +44,8 @@ the order E, A, G, D, C, then F, B flat and minor keys.
 | Version | Module | Gate to move on |
 | --- | --- | --- |
 | v0.1 | Core + Jam in a key (E, A, G, D, C) | Installs offline on the tablet; E unit works end to end |
-| v0.2 | More keys (F, B flat, minors), ear and key-finding | |
-| v0.3 | Backing tracks from a built-in synth | A full jam session works with no internet |
+| v0.2 | Backing tracks from a built-in synth | A full jam session works with no internet |
+| v0.3 | More keys (F, B flat, minors), ear and key-finding | |
 | v0.4 | Listening: tuner and single-note checks (pitchy) | Note checks dependable on the tablet's mic |
 | v0.5 | Classical module: arpeggio studies, notation via alphaTab | A month of real use |
 | v0.6 | Open to everyone: contributor guide, schema docs, CI validator | |
