@@ -86,7 +86,7 @@ function chime() {
   [64, 71].forEach((midi, i) => pulse(audio, audio.currentTime + 0.05 + i * 0.25, frequency(midi)));
 }
 
-export function timerPanel() {
+export function timerPanel({ onRunning }) {
   const timer = new SessionTimer();
   let shown = timer.state();
   let ticking;
@@ -109,6 +109,7 @@ export function timerPanel() {
     const state = timer.state();
     const moved = state.part > shown.part || (state.status === 'done' && shown.status !== 'done');
     if (moved) chime();
+    if ((state.status === 'running') !== (shown.status === 'running')) onRunning(state.status === 'running');
     shown = state;
 
     const part = timer.parts[state.part].name;
@@ -117,7 +118,7 @@ export function timerPanel() {
     if (name.textContent !== text) name.textContent = text;
     time.textContent = state.status === 'ready' ? '10:00' : clock(state.remaining);
     bars.forEach((bar, i) => { bar.style.width = `${state.progress[i] * 100}%`; });
-    go.textContent = { ready: 'Start', running: 'Pause', paused: 'Resume', done: 'Start again' }[state.status];
+    go.textContent = { ready: 'Start', running: 'Pause', paused: 'Resume', done: 'Restart' }[state.status];
     next.disabled = state.status === 'ready' || state.status === 'done';
     reset.disabled = state.status === 'ready';
 
@@ -127,10 +128,9 @@ export function timerPanel() {
   draw();
 
   const panel = el('div', { className: 'panel timer' },
-    name, time,
+    el('div', { className: 'timer-top' }, name, time, el('div', { className: 'row' }, go, next, reset)),
     el('div', { className: 'parts' }, ...timer.parts.map((part, i) => el('div', { style: `flex-grow: ${part.seconds}` },
       el('div', { className: 'bar' }, bars[i]),
-      el('div', { className: 'muted' }, `${part.name} ${part.seconds / 60} min`)))),
-    el('div', { className: 'row' }, go, next, reset));
+      el('div', { className: 'muted' }, `${part.name} ${part.seconds / 60} min`)))));
   return { panel, timer };
 }

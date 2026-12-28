@@ -1,22 +1,36 @@
+import { awake } from '../awake.js';
 import { el } from '../dom.js';
-import { getSettings, save } from '../storage.js';
+import { neckParts } from '../neck-parts.js';
+import { loadPractice, practice } from '../practice.js';
+import { save } from '../storage.js';
 import { metronomePanel } from '../../tools/metronome.js';
 import { timerPanel } from '../../tools/timer.js';
 
-let metronome;
-let timer;
+let page;
 
 export async function render(section) {
-  // Leave the page alone while a session or the metronome is going.
-  if (metronome?.running || ['running', 'paused'].includes(timer?.state().status)) return;
-  const settings = await getSettings();
-  const pulse = metronomePanel({ ...settings, onChange: (settings) => save({ settings }).catch(console.error) });
-  metronome = pulse.metronome;
-  const session = timerPanel();
-  timer = session.timer;
-  section.replaceChildren(
-    el('h2', {}, 'Today'),
-    el('p', { className: 'muted' }, 'Lessons are on their way. Until then, use these for your own practice.'),
-    el('div', { className: 'tools' }, session.panel, pulse.panel),
-  );
+  // Leave the timer and pulse alone while either is going, but catch up with changes made on the Neck.
+  if (page?.isBusy()) {
+    page.refresh();
+    return;
+  }
+  const { bpm } = await loadPractice();
+  const session = timerPanel({ onRunning: (on) => awake.set('timer', on) });
+  const pulse = metronomePanel({
+    bpm,
+    note: () => practice.pc,
+    onTempo: (tempo) => save({ settings: { bpm: tempo } }).catch(console.error),
+    onRunning: (on) => awake.set('pulse', on),
+  });
+  const { neck, controls, tab, draw } = neckParts('today', pulse.refresh);
+  section.replaceChildren(el('div', { className: 'practice' },
+    el('div', { className: 'practice-head' },
+      el('p', { className: 'muted' }, 'Free practice, until the lessons arrive'),
+      el('h2', {}, 'Today')),
+    session.panel, neck, controls, tab, pulse.panel));
+  draw();
+  page = {
+    isBusy: () => pulse.metronome.running || ['running', 'paused'].includes(session.timer.state().status),
+    refresh: () => { draw(); pulse.refresh(); },
+  };
 }

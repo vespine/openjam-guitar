@@ -29,5 +29,8 @@ export function chordTab(chords) {
 
 export function tabBlock(text) {
   // Focusable, so a wide tab can be scrolled with the keyboard.
-  return el('pre', { className: 'tab', tabIndex: 0 }, text);
+  const block = el('pre', { className: 'tab', tabIndex: 0 }, text);
+  // Lets the stylesheet pick the largest text that fits.
+  block.style.setProperty('--characters', Math.max(...text.split('\n').map((line) => line.length)));
+  return block;
 }

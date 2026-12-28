@@ -6,10 +6,18 @@
 
 :root {
   --display: "Barlow Condensed", Barlow, system-ui, sans-serif;
+  /* Sizes that change with the layout. These are the phone's. */
+  --control: 48px;
+  --string-gap: 48px;
+  --dot: 36px;
+  --dot-text: 15px;
+  --clock: 88px;
+  --characters: 40; /* width of a tab, set on each one */
 }
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 body {
   margin: 0;
@@ -21,92 +29,122 @@ body {
   font: 18px/1.5 Barlow, system-ui, sans-serif;
 }
 
-h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.1; }
-h1 { font-size: 28px; }
-h2 { font-size: 32px; margin: 32px 0 12px; }
-h2:first-child { margin-top: 8px; }
-h3 { font-size: 24px; margin-bottom: 6px; }
-p { margin: 0 0 12px; }
+h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.1; }
+h2 { font-size: 40px; }
+h3 { font-size: 24px; }
+p { margin: 0; }
 .muted { color: var(--text-muted); }
 
-header, main, nav, #update { width: 100%; max-width: 980px; margin: 0 auto; padding-inline: 20px; }
-header { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: 8px; }
-main { flex: 1; padding-bottom: 32px; }
+main { flex: 1; padding: calc(12px + env(safe-area-inset-top)) 16px 16px; }
+#view-log, #view-library { max-width: 980px; margin: 0 auto; }
+#view-log > *, #view-library > * { margin-bottom: 14px; }
+#view-log > h2:not(:first-child) { margin-top: 32px; font-size: 32px; }
 
-.panel { background: var(--panel); border-radius: 16px; padding: 20px; }
-.panel > :last-child { margin-bottom: 0; }
+.panel { background: var(--panel); border-radius: 16px; padding: 16px 20px; }
+.panel h3 { margin-bottom: 6px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
+/* Buttons and choices */
 button, .choice span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
-  min-height: 48px;
-  padding: 0 18px;
+  min-width: var(--control);
+  min-height: var(--control);
+  padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
   color: inherit;
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 }
-@media (max-width: 600px) { button, .choice span { padding: 0 13px; } }
+button.primary, .choice input:checked + span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+button:disabled { opacity: 0.45; cursor: default; }
 :focus-visible, .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 fieldset { border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-bottom: 8px; }
 .choice { position: relative; }
-.choice input { position: absolute; inset: 0; opacity: 0; }
-.choice input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
+/* Log */
 .sessions { list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
 .sessions li { border-top: 1px solid var(--line); padding: 12px 0; }
 .sessions strong { font-weight: 600; }
+p[role="status"] { min-height: 1.5em; }
 
-[role="status"].muted { margin-top: 12px; min-height: 1.5em; }
-
+/* Navigation */
 .dock {
   position: sticky;
   bottom: 0;
+  z-index: 1;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
   background: var(--bg);
   border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom);
 }
-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-block: 8px; }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 nav a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
+  min-height: 56px;
   border-radius: 12px;
   color: var(--text-muted);
   font-weight: 600;
   text-decoration: none;
 }
 nav a[aria-current] { background: var(--text); color: var(--bg); }
-#update { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; font-weight: 600; }
-#update button, button.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+#update { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 600; }
 
-.tab {
-  margin: 0;
-  padding: 16px;
-  overflow-x: auto;
-  background: var(--panel);
-  border-radius: 12px;
-  font: 16px/1.35 ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
+/* Timer */
+.timer { grid-area: timer; display: grid; gap: 12px; align-content: center; }
+.timer-top { display: grid; justify-items: center; gap: 8px; }
+.part-name { font: 700 28px/1.1 var(--display); }
+.clock { font: 700 var(--clock)/1 var(--display); font-variant-numeric: tabular-nums; }
+.parts { display: flex; gap: 8px; font-size: 16px; }
+.parts > div { flex-basis: 0; }
+.bar { height: 12px; margin-bottom: 4px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--primary); }
+
+/* Metronome */
+.metronome { grid-area: pulse; display: grid; justify-items: center; align-content: space-around; gap: 12px; }
+.metronome .row { flex-wrap: nowrap; }
+.tempo {
+  width: 100px;
+  height: calc(var(--control) + 4px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 700 44px/1 var(--display);
+  text-align: center;
+  appearance: textfield;
 }
+.tempo::-webkit-inner-spin-button { appearance: none; }
+.beats { display: flex; align-items: center; gap: 16px; }
+.beat { width: 32px; height: 32px; border: 3px solid var(--text-muted); border-radius: 50%; }
+.beat:first-child { width: 40px; height: 40px; border-radius: 11px; }
+.beat.on { background: var(--primary); border-color: var(--primary); }
 
-.controls { display: grid; gap: 16px; margin-top: 24px; }
-.caption { margin: 24px 0 12px; }
-h2 + div > .caption:first-child { margin-top: 0; }
+/* Neck */
+.neck-area { grid-area: neck; }
+.neck-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.neck-head legend, .controls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.controls { grid-area: controls; display: grid; align-content: center; gap: 10px; }
 
 .neck { position: relative; overflow-x: auto; }
 .board { display: grid; grid-template-columns: 24px repeat(16, minmax(44px, 1fr)); min-width: 728px; }
 .string-name { display: grid; place-items: center; color: var(--text-muted); font-weight: 600; }
 .fret {
-  height: 48px;
+  height: var(--string-gap);
   display: grid;
   place-items: center;
   border-right: 2px solid var(--strings);
@@ -115,56 +153,95 @@ h2 + div > .caption:first-child { margin-top: 0; }
 .fret.nut { border-right: 6px solid var(--text); }
 .fret.inside { box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--text) 12%, transparent); }
 .fret-number, .mark { text-align: center; }
-.fret-number { padding-top: 6px; color: var(--text-muted); font-size: 16px; }
+.fret-number { padding-top: 4px; color: var(--text-muted); }
 .fret-number.inlay { color: var(--text); font-weight: 600; }
-.mark { min-height: 24px; font: 700 16px/1.5 var(--display); white-space: nowrap; }
+.mark { min-height: 24px; font: 700 17px/24px var(--display); white-space: nowrap; }
 
 /* Shape as well as colour: roots are square, chord notes round, extra notes dashed. */
 .dot {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: var(--dot);
+  height: var(--dot);
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-size: 15px;
+  font-size: var(--dot-text);
   font-weight: 600;
 }
-.dot.root { border-radius: 8px; background: var(--root-note); color: var(--on-root-note); }
+.dot.root { border-radius: 24%; background: var(--root-note); color: var(--on-root-note); }
 .dot.chord { background: var(--chord-note); color: var(--on-chord-note); }
 .dot.extra { background: var(--bg); color: var(--text); border: 2px dashed var(--chord-note); }
 .dot.faded { opacity: 0.25; }
-.key { gap: 8px 20px; margin-top: 12px; font-size: 16px; }
+.key { gap: 4px 18px; margin-top: auto; padding-top: 10px; font-size: 16px; }
 .key-entry { display: inline-flex; align-items: center; gap: 8px; }
-.key .dot { width: 22px; height: 22px; }
-.key .dot.root { border-radius: 5px; }
+.key .dot { width: 20px; height: 20px; }
 
-.metronome { display: grid; gap: 16px; }
-.metronome h3 { margin: 0; }
-.tempo {
-  width: 96px;
-  height: 56px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  font: 700 36px/1 var(--display);
-  text-align: center;
-  appearance: textfield;
+.tab-area { grid-area: tab; display: flex; flex-direction: column; container-type: inline-size; }
+.tab {
+  margin: 0;
+  overflow-x: auto;
+  /* As large as fits: a monospace character is about 0.6 of the text size wide. */
+  font: clamp(13px, calc(100cqw / var(--characters) / 0.61), 19px)/1.4 ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
 }
-.tempo::-webkit-inner-spin-button { appearance: none; }
-.beats { display: flex; align-items: center; gap: 10px; margin-inline: 8px; }
-.beat { width: 16px; height: 16px; border: 2px solid var(--text-muted); border-radius: 50%; }
-.beat:first-child { width: 22px; height: 22px; border-radius: 6px; }
-.beat.on { background: var(--primary); border-color: var(--primary); }
 
-.tools { display: grid; gap: 16px; }
-.timer { display: grid; gap: 12px; text-align: center; }
-.timer .row { justify-content: center; }
-.part-name { font: 700 26px/1.1 var(--display); }
-.clock { font: 700 96px/1 var(--display); font-variant-numeric: tabular-nums; }
-.parts { display: flex; gap: 8px; font-size: 16px; }
-.parts > div { flex-basis: 0; }
-.bar { height: 10px; margin-bottom: 6px; border-radius: 5px; background: var(--line); overflow: hidden; }
-.bar-fill { display: block; height: 100%; background: var(--primary); }
-button:disabled { opacity: 0.45; cursor: default; }
+/* Phone, and anything too small for the tablet layouts: one column. */
+.practice, .neck-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.practice { grid-template-areas: "head" "timer" "pulse" "neck" "controls" "tab"; }
+.practice-head { grid-area: head; }
+.neck-view { grid-template-areas: "neck" "controls" "tab"; }
+
+/* Tablet in portrait */
+@media (min-width: 900px) {
+  :root { --control: 52px; --string-gap: 62px; --dot: 46px; --dot-text: 19px; --clock: 120px; }
+  main { padding-inline: 20px; }
+  .practice { grid-template: "head head" auto "timer timer" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .neck-view { grid-template: "neck neck" auto "controls tab" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .timer-top { display: flex; justify-content: space-between; align-items: center; }
+  .part-name { font-size: 32px; }
+  .metronome { display: flex; justify-content: space-between; }
+  .controls fieldset:nth-child(2) .row { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .controls fieldset:nth-child(2) .choice span { display: flex; }
+  .controls .choice span { padding: 0 12px; }
+  .neck-head h3 { font-size: 26px; }
+  .string-name, .fret-number { font-size: 20px; }
+}
+
+/* Tablet in landscape: the main layout. Everything on Today fits without scrolling. */
+@media (min-width: 1100px) and (min-height: 640px) and (orientation: landscape) {
+  :root {
+    --control: 50px;
+    /* Whatever height is left after everything else on Today. */
+    --string-gap: clamp(44px, calc((100dvh - 578px) / 6), 76px);
+    --dot: 44px;
+    --clock: 84px;
+  }
+  #view-neck { --string-gap: clamp(44px, calc((100dvh - 416px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
+
+  body { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+  .dock {
+    grid-area: 1 / 1;
+    top: 0;
+    bottom: auto;
+    height: 100dvh;
+    padding: calc(12px + env(safe-area-inset-top)) 6px 12px 12px;
+    border-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  nav { order: -1; grid-template-columns: 1fr; }
+  nav a { min-height: 76px; }
+  #update { flex-direction: column; margin: 0; text-align: center; line-height: 1.2; }
+  main { grid-area: 1 / 2; padding: calc(12px + env(safe-area-inset-top)) 20px 12px 12px; }
+
+  .practice, .neck-view { gap: 12px 16px; }
+  .practice { grid-template: "head timer timer" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
+  .neck-view { grid-template: "neck neck" auto "controls tab" auto / 570px minmax(0, 1fr); }
+  .practice-head { align-self: center; }
+  .controls fieldset:last-child .row { flex-wrap: nowrap; }
+  .controls fieldset:last-child .choice { flex: 1 1 auto; }
+  .controls fieldset:last-child .choice span { display: flex; padding: 0 6px; }
+  .timer { padding-block: 12px; gap: 8px; }
+  .parts .muted { line-height: 1.2; }
+  .metronome { display: grid; justify-content: center; padding: 14px 16px; }
+}

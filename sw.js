@@ -2,13 +2,16 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '93c875f0e558';
+const VERSION = '6c7a4faa95d5';
 const FILES = [
   'app/app.css',
+  'app/awake.js',
   'app/backup.js',
   'app/choices.js',
   'app/dom.js',
   'app/main.js',
+  'app/neck-parts.js',
+  'app/practice.js',
   'app/router.js',
   'app/storage.js',
   'app/themes.css',
