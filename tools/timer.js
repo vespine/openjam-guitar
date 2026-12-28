@@ -86,7 +86,8 @@ function chime() {
   [64, 71].forEach((midi, i) => pulse(audio, audio.currentTime + 0.05 + i * 0.25, frequency(midi)));
 }
 
-export function timerPanel({ onRunning }) {
+/** The timer with its controls. `onChange` gets the new and the last state when the status or part changes. */
+export function timerPanel({ onChange }) {
   const timer = new SessionTimer();
   let shown = timer.state();
   let ticking;
@@ -103,13 +104,17 @@ export function timerPanel({ onRunning }) {
   });
   go.classList.add('primary');
   const next = button('Next part', () => { timer.next(); draw(); });
-  const reset = button('Reset', () => { timer.reset(); draw(); });
+  const reset = button('Reset', resetTimer);
+  function resetTimer() {
+    timer.reset();
+    draw();
+  }
 
   function draw() {
     const state = timer.state();
     const moved = state.part > shown.part || (state.status === 'done' && shown.status !== 'done');
     if (moved) chime();
-    if ((state.status === 'running') !== (shown.status === 'running')) onRunning(state.status === 'running');
+    const before = shown;
     shown = state;
 
     const part = timer.parts[state.part].name;
@@ -124,6 +129,7 @@ export function timerPanel({ onRunning }) {
 
     clearTimeout(ticking);
     if (state.status === 'running') ticking = setTimeout(draw, 200);
+    if (state.status !== before.status || state.part !== before.part) onChange(state, before);
   }
   draw();
 
@@ -132,5 +138,5 @@ export function timerPanel({ onRunning }) {
     el('div', { className: 'parts' }, ...timer.parts.map((part, i) => el('div', { style: `flex-grow: ${part.seconds}` },
       el('div', { className: 'bar' }, bars[i]),
       el('div', { className: 'muted' }, `${part.name} ${part.seconds / 60} min`)))));
-  return { panel, timer };
+  return { panel, timer, reset: resetTimer };
 }

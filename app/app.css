@@ -200,11 +200,46 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
 .steps { margin: 0; padding-left: 24px; display: grid; gap: 10px; }
 .steps li::marker { font-weight: 600; }
 .lesson .tab-area h4 { margin-top: 12px; }
-.fingerings { gap: 4px 20px; font-variant-numeric: tabular-nums; }
+.fingerings strong { display: inline-block; min-width: 2.4em; }
+.lesson-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; }
+.lesson-head p { grid-column: 1 / -1; }
+
+/* A lesson on Today */
+.guide { grid-area: controls; display: grid; align-content: start; gap: 10px; }
+.guide legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.guide-text { font-size: 22px; line-height: 1.35; }
+.guide .choice span { min-width: 44px; padding: 0 12px; }
+.practice-head .row { margin-top: 8px; }
+
+/* Logging a session */
+dialog {
+  width: min(640px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+}
+dialog::backdrop { background: color-mix(in srgb, var(--bg) 75%, transparent); }
+dialog form { display: grid; gap: 14px; }
+dialog h2 { font-size: 32px; }
+dialog .choice span, dialog button, dialog .tempo { background: var(--bg); }
+dialog .choice input:checked + span, dialog button.primary { background: var(--primary); }
+dialog p[role="alert"]:empty { display: none; }
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
 
 /* Phone, and anything too small for the tablet layouts: one column. */
 .practice, .neck-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.practice { grid-template-areas: "head" "timer" "pulse" "neck" "controls" "tab"; }
+.practice { grid-template-areas: "head" "timer" "controls" "pulse" "neck" "tab"; }
 .practice-head { grid-area: head; }
 .neck-view { grid-template-areas: "neck" "controls" "tab"; }
 
@@ -221,6 +256,11 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
   .controls fieldset:nth-child(2) .choice span { display: flex; }
   .controls .choice span { padding: 0 12px; }
   .neck-head h3 { font-size: 26px; }
+  /* Chord tabs are narrow, so the fingers fit beside them. */
+  .lesson-tab:has(.fingerings) { flex-direction: row; gap: 20px; }
+  .lesson-tab .tab { flex: none; }
+  .lesson-tab .fingerings { font-size: 17px; line-height: 1.4; }
+  .lesson-tab .fingerings .muted { margin-top: 4px; font-size: 16px; line-height: 1.25; }
   .lesson-list ol { grid-template-columns: repeat(4, 1fr); }
   .lesson-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .string-name, .fret-number { font-size: 20px; }
@@ -258,6 +298,8 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
   .practice { grid-template: "head timer timer" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
   .neck-view { grid-template: "neck neck" auto "controls tab" auto / 570px minmax(0, 1fr); }
   .practice-head { align-self: center; }
+  .practice-head h2 { font-size: 36px; }
+  .practice-head .row { flex-wrap: nowrap; }
   /* The list stays put on the left while the lesson scrolls. */
   .library { grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
   .lesson-list { position: sticky; top: 12px; height: calc(100dvh - 24px); overflow-y: auto; padding-right: 8px; }
@@ -269,4 +311,10 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
   .timer { padding-block: 12px; gap: 8px; }
   .parts .muted { line-height: 1.2; }
   .metronome { display: grid; justify-content: center; padding: 14px 16px; }
+}
+
+/* Tablet in portrait: height is short, so the buttons go beside the title. */
+@media (min-width: 900px) and (orientation: portrait) {
+  .practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  .practice-head .row { grid-area: 1 / 2 / 3; margin-top: 0; }
 }

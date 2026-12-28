@@ -75,7 +75,7 @@ export class Metronome {
 }
 
 /** The metronome with its controls. `note` is a function, so the pulse follows the key as it changes. */
-export function metronomePanel({ bpm, note, onTempo, onRunning }) {
+export function metronomePanel({ bpm, note, onRunning }) {
   const lights = Array.from({ length: BEATS }, () => el('span', { className: 'beat' }));
   const light = (beat) => lights.forEach((dot, i) => dot.classList.toggle('on', i === beat));
   const metronome = new Metronome({ bpm, note, onBeat: light });
@@ -84,20 +84,26 @@ export function metronomePanel({ bpm, note, onTempo, onRunning }) {
   const setTempo = (value) => {
     metronome.bpm = clampBpm(value);
     tempo.value = metronome.bpm;
-    onTempo(metronome.bpm);
   };
   tempo.addEventListener('change', () => setTempo(tempo.valueAsNumber || metronome.bpm));
 
   let taps = [];
   const button = (text, onclick, label = text) => el('button', { type: 'button', ariaLabel: label, onclick }, text);
-  const toggle = button('', () => {
-    if (metronome.running) metronome.stop();
-    else metronome.start();
+  const toggle = button('', () => (metronome.running ? stop() : start()));
+  toggle.classList.add('primary');
+  function start() {
+    if (!metronome.running) metronome.start();
+    changed();
+  }
+  function stop() {
+    metronome.stop();
+    changed();
+  }
+  function changed() {
     light(-1);
     refresh();
     onRunning(metronome.running);
-  });
-  toggle.classList.add('primary');
+  }
   function refresh() {
     toggle.textContent = toggle.ariaLabel = `${metronome.running ? 'Stop' : 'Start'} ${keyName(note(), 'major')} pulse`;
   }
@@ -116,5 +122,5 @@ export function metronomePanel({ bpm, note, onTempo, onRunning }) {
         if (tapped) setTempo(tapped);
       }, 'Tap the tempo'),
       toggle));
-  return { panel, metronome, refresh };
+  return { panel, metronome, start, stop, refresh };
 }

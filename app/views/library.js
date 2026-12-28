@@ -1,5 +1,7 @@
 import { el } from '../dom.js';
+import { fingerings } from '../lesson-parts.js';
 import { lessonNeck, lessonTab, loadModules } from '../lessons.js';
+import { chooseLesson } from './today.js';
 import { centreOn, fretboard } from '../../tools/fretboard.js';
 import { tabBlock } from '../../tools/tab.js';
 
@@ -49,7 +51,9 @@ function lessonParts(lesson, model, board) {
   const part = (name, minutes, ...content) => el('section', { className: 'panel' },
     el('h3', {}, name, el('span', { className: 'muted minutes' }, `${minutes} min`)), ...content);
   return [
-    el('div', {}, el('h2', {}, lesson.title), el('p', {}, lesson.intro)),
+    el('div', { className: 'lesson-head' }, el('h2', {}, lesson.title),
+      el('button', { type: 'button', className: 'primary', onclick: () => chooseLesson(lesson.id) }, 'Practise this'),
+      el('p', {}, lesson.intro)),
     el('div', { className: 'neck-area' }, el('h3', {}, model.caption), board),
     el('div', { className: 'lesson-columns' },
       el('div', {},
@@ -59,14 +63,5 @@ function lessonParts(lesson, model, board) {
       el('div', {},
         el('section', { className: 'panel tab-area' }, el('h3', {}, 'Tab'), tabBlock(lessonTab(lesson)), ...fingerings(lesson)),
         el('section', { className: 'panel' }, el('h3', {}, 'Done when'), el('p', {}, lesson.done)))),
-  ];
-}
-
-function fingerings({ chords }) {
-  if (!chords) return [];
-  return [
-    el('h4', {}, 'Fingers, low E to high e'),
-    el('div', { className: 'row fingerings' }, ...chords.map(({ name, fingers }) => el('span', {}, el('strong', {}, name), ` ${[...fingers].join(' ')}`))),
-    el('p', { className: 'muted' }, '1 index, 2 middle, 3 ring, 4 little, 0 open, x not played'),
   ];
 }

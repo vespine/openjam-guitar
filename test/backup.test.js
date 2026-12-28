@@ -43,7 +43,7 @@ test('damaged sessions are refused', () => {
     null, { ...session, id: '' }, { ...session, id: 5 }, { ...session, ts: 'x' },
     { ...session, ts: 1e300 }, { ...session, day: '28/12/2026' }, { ...session, bpm: '72' },
     { ...session, bpm: -1 }, { ...session, feel: 9 }, { ...session, title: {} },
-    { ...session, note: 3 },
+    { ...session, note: 3 }, { ...session, lesson: 1 }, { ...session, repeat: 'yes' }, { ...session, review: 1 },
   ];
   for (const s of bad) {
     assert.throws(() => parseBackup(file({ sessions: [session, s] })), /damaged/, JSON.stringify(s));
@@ -52,7 +52,7 @@ test('damaged sessions are refused', () => {
 });
 
 test('damaged settings are refused', () => {
-  const bad = [null, [], { weeklyTarget: 0 }, { weeklyTarget: '3' }, { bpm: 5 }, { bpm: '80' }, { pulseNote: 12 }, { pulseNote: 'E' }];
+  const bad = [null, [], { weeklyTarget: 0 }, { weeklyTarget: '3' }, { pulseNote: 12 }, { pulseNote: 'E' }];
   for (const settings of bad) {
     assert.throws(() => parseBackup(file({ settings })), /damaged/, JSON.stringify(settings));
   }
@@ -63,7 +63,7 @@ test('settings this version does not know are ignored', () => {
   assert.deepEqual(parseBackup(file({ settings })).settings, { weeklyTarget: 3 });
 });
 
-test('metronome settings are kept', () => {
+test('the key is kept, and an old saved tempo is dropped', () => {
   const settings = { weeklyTarget: 3, bpm: 92, pulseNote: 9 };
-  assert.deepEqual(parseBackup(file({ settings })).settings, settings);
+  assert.deepEqual(parseBackup(file({ settings })).settings, { weeklyTarget: 3, pulseNote: 9 });
 });

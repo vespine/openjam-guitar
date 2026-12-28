@@ -4,7 +4,7 @@ const APP = 'openjam-guitar';
 const VERSION = 1;
 
 // Settings that can be imported, with the lowest and highest whole number each allows.
-const SETTINGS = { weeklyTarget: [1, 7], bpm: [30, 260], pulseNote: [0, 11] };
+const SETTINGS = { weeklyTarget: [1, 7], pulseNote: [0, 11] };
 
 export function makeBackup({ sessions, settings }, now = new Date()) {
   return { app: APP, version: VERSION, exportedAt: now.toISOString(), settings, sessions };
@@ -36,6 +36,7 @@ export function parseBackup(text) {
 const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 const optional = (v, check) => v === undefined || v === null || check(v);
 const isText = (v) => typeof v === 'string';
+const isYesNo = (v) => typeof v === 'boolean';
 
 function isSession(s) {
   return isObject(s)
@@ -44,6 +45,9 @@ function isSession(s) {
     && isText(s.day) && /^\d{4}-\d{2}-\d{2}$/.test(s.day)
     && optional(s.title, isText)
     && optional(s.note, isText)
+    && optional(s.lesson, isText)
+    && optional(s.review, isYesNo)
+    && optional(s.repeat, isYesNo)
     && optional(s.bpm, (v) => Number.isFinite(v) && v > 0)
     && optional(s.feel, (v) => [1, 2, 3].includes(v));
 }

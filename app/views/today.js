@@ -1,36 +1,133 @@
 import { awake } from '../awake.js';
+import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
+import { lessonParts } from '../lesson-parts.js';
+import { loadModules } from '../lessons.js';
+import { openLogForm } from '../log-form.js';
 import { neckParts } from '../neck-parts.js';
-import { loadPractice, practice } from '../practice.js';
-import { save } from '../storage.js';
+import { chosenSession, nextSession } from '../path.js';
+import { changePractice, loadPractice, practice } from '../practice.js';
+import { getSessions } from '../storage.js';
+import { pitchClass } from '../../theory/notes.js';
 import { metronomePanel } from '../../tools/metronome.js';
 import { timerPanel } from '../../tools/timer.js';
 
 let page;
+let chosenId = null; // a lesson picked in the Library, until it is logged
+
+export function chooseLesson(id) {
+  chosenId = id;
+  location.hash = '#today';
+}
 
 export async function render(section) {
-  // Leave the timer and pulse alone while either is going, but catch up with changes made on the Neck.
-  if (page?.isBusy()) {
+  const pickedAnother = chosenId && chosenId !== page?.lessonId;
+  // Leave a session alone once it has started, but catch up with changes made on the Neck.
+  if (page?.isBusy() && !pickedAnother) {
     page.refresh();
     return;
   }
-  const { bpm } = await loadPractice();
-  const session = timerPanel({ onRunning: (on) => awake.set('timer', on) });
+  const [settings, sessions, modules] = await Promise.all([loadPractice(), getSessions(), loadModules()]);
+  // The same goes for a tempo or box you've set, unless something here is out of date.
+  const basis = JSON.stringify([chosenId, settings.weeklyTarget, dayOf(new Date()), sessions.map(({ id }) => id)]);
+  if (page?.basis === basis) {
+    page.refresh();
+    return;
+  }
+  page?.stop();
+  page = { ...practicePage({ section, settings, sessions, modules }), basis };
+  page.refresh();
+}
+
+function practicePage({ section, settings, sessions, modules }) {
+  const places = modules.flatMap((module) => module.units.flatMap((unit) => unit.lessons.map((lesson, i) => (
+    { lesson, text: `${module.title} · session ${i + 1} of ${unit.lessons.length}` }))));
+  const lessons = places.map((place) => place.lesson);
+  const chosen = lessons.find((lesson) => lesson.id === chosenId);
+  const session = chosen ? chosenSession(chosen, sessions) : nextSession(lessons, sessions);
+  const { lesson } = session;
+  const key = pitchClass(lesson.key);
+
+  let free = false; // showing the key and box buttons instead of the lesson
+  let drillBpm = null; // the tempo you finished the drill at
+  let resumePulse = false;
+
   const pulse = metronomePanel({
-    bpm,
-    note: () => practice.pc,
-    onTempo: (tempo) => save({ settings: { bpm: tempo } }).catch(console.error),
+    bpm: session.bpm,
+    note: () => (free ? practice.pc : key),
     onRunning: (on) => awake.set('pulse', on),
   });
-  const { neck, controls, tab, draw } = neckParts('today', pulse.refresh);
-  section.replaceChildren(el('div', { className: 'practice' },
-    el('div', { className: 'practice-head' },
-      el('p', { className: 'muted' }, 'Free practice, until the lessons arrive'),
-      el('h2', {}, 'Today')),
-    session.panel, neck, controls, tab, pulse.panel));
-  draw();
-  page = {
-    isBusy: () => pulse.metronome.running || ['running', 'paused'].includes(session.timer.state().status),
-    refresh: () => { draw(); pulse.refresh(); },
+  const timer = timerPanel({
+    onChange: (now, before) => {
+      awake.set('timer', now.status === 'running');
+      if (now.status === 'running' && before.status !== 'running') {
+        // The pulse comes in with the session. After a pause, only if it was on before.
+        if (before.status !== 'paused' || resumePulse) pulse.start();
+      } else if (now.status !== 'running' && before.status === 'running') {
+        resumePulse = pulse.metronome.running;
+        pulse.stop();
+      }
+      if (before.part === 0 && now.part > 0) drillBpm = pulse.metronome.bpm;
+      if (now.status === 'ready') {
+        drillBpm = null;
+        guided.show('intro');
+      } else if (now.part !== before.part || before.status === 'ready') {
+        guided.show(['drill', 'step-0', 'apply'][now.part]);
+      }
+      if (now.status === 'done' && before.status !== 'done') log();
+    },
+  });
+  const guided = lessonParts(session);
+  const explore = neckParts('today', pulse.refresh);
+
+  const log = () => openLogForm({
+    session,
+    bpm: drillBpm ?? pulse.metronome.bpm,
+    onSaved: () => {
+      stop();
+      chosenId = null;
+      page = null;
+      render(section);
+    },
+  });
+  function stop() {
+    pulse.stop();
+    timer.reset();
+  }
+
+  const swap = el('button', { type: 'button', onclick: () => { free = !free; draw(); } });
+  const week = countThisWeek(sessions);
+  const head = el('div', { className: 'practice-head' },
+    el('p', { className: 'muted' }, session.review ? 'Review, a little faster this time' : places.find((place) => place.lesson === lesson).text),
+    el('h2', {}, lesson.title),
+    el('div', { className: 'row' },
+      el('button', { type: 'button', onclick: log }, 'Log session'),
+      swap,
+      el('span', { className: 'muted' }, `${week} of ${settings.weeklyTarget} this week`)));
+  const layout = el('div', { className: 'practice' });
+  section.replaceChildren(layout);
+
+  // The Neck tab starts from this lesson too.
+  changePractice({ pc: key, mode: lesson.neck.show, pick: lesson.neck.shape ?? lesson.neck.box ?? 'all' });
+
+  let laidOut;
+  function draw() {
+    swap.textContent = free ? 'Back to lesson' : 'Free practice';
+    const parts = free ? [explore.neck, explore.controls, explore.tab] : [guided.neck, guided.guide, guided.tab];
+    if (laidOut !== free) {
+      const hadFocus = document.activeElement === swap;
+      layout.replaceChildren(head, timer.panel, ...parts, pulse.panel);
+      if (hadFocus) swap.focus({ preventScroll: true });
+      laidOut = free;
+    }
+    (free ? explore : guided).draw();
+    pulse.refresh();
+  }
+
+  return {
+    lessonId: lesson.id,
+    isBusy: () => pulse.metronome.running || timer.timer.state().status !== 'ready',
+    refresh: draw,
+    stop,
   };
 }

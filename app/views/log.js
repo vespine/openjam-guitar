@@ -1,4 +1,5 @@
 import { choices } from '../choices.js';
+import { dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { makeBackup, parseBackup } from '../backup.js';
 import { getSessions, getSettings, save } from '../storage.js';
@@ -35,6 +36,7 @@ function recentSessions(sessions) {
 
 function sessionItem(session) {
   const details = [new Date(session.ts).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })];
+  if (session.review) details.push('Review');
   if (session.bpm) details.push(`${session.bpm} BPM`);
   if (session.feel) details.push(['Rough', 'OK', 'Good'][session.feel - 1]);
   const item = el('li', {},
@@ -91,9 +93,7 @@ async function exportBackup() {
   const [sessions, settings] = await Promise.all([getSessions(), getSettings()]);
   const text = JSON.stringify(makeBackup({ sessions, settings }), null, 2);
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const now = new Date();
-  const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-  el('a', { href: url, download: `openjam-guitar-${day}.json` }).click();
+  el('a', { href: url, download: `openjam-guitar-${dayOf(new Date())}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
   return count(sessions.length);
 }
