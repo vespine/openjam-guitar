@@ -68,3 +68,22 @@ test('one chord lights up its fingering and fades its other notes', () => {
   assert.deepEqual(windows, [[4, 6]]);
   assert.equal(caption, 'C♯m chord · frets 4 to 6');
 });
+
+test('a chord over a box marks which of the box notes belong to it', () => {
+  const { cells, caption, windows } = neckModel({ pc: pitchClass('E'), mode: 'major', pick: 5, over: 'C♯m' });
+  const inBox = (kinds) => cells.map((string) => string.slice(6, 10)
+    .flatMap((cell) => (cell && kinds.includes(cell.kind) ? [cell.note] : [])).join(' '));
+  assert.deepEqual(inBox(['root', 'chord']), ['C♯', 'E', 'G♯', 'C♯ E', 'G♯', 'C♯']);
+  assert.deepEqual(inBox(['extra']), ['B', 'F♯', 'B', '', 'F♯', 'B']);
+  assert.deepEqual(cells[LOW_E][9], { note: 'C♯', interval: 'R', kind: 'root', faded: false });
+  assert.equal(cells[LOW_E][12].faded, true, 'outside the box');
+  assert.deepEqual(windows, [[6, 9]]);
+  assert.equal(caption, 'C♯m over Box 5 · land on C♯, E or G♯');
+});
+
+test('chord notes that are not in the pentatonic are left out', () => {
+  const over = (chord, pick = 5) => neckModel({ pc: pitchClass('E'), mode: 'major', pick, over: chord }).caption;
+  assert.equal(over('A'), 'A over Box 5 · land on C♯ or E');
+  assert.equal(over('B'), 'B over Box 5 · land on B or F♯');
+  assert.equal(over('E', 'all'), 'E over E major pentatonic · land on E, G♯ or B');
+});

@@ -2,7 +2,7 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = 'c609aa5983db';
+const VERSION = 'a1dc75bc77a8';
 const FILES = {
   'app/app.css': 'sha256-/qmBrD4pMjwoX6UEYEjkGWiE3Sd/vYwpHJxetYIn6LM=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
@@ -10,8 +10,8 @@ const FILES = {
   'app/choices.js': 'sha256-CRHdYQ618ID5FBhZfg5ph/9jbM8pS/4P2uDKkxjJH6U=',
   'app/dates.js': 'sha256-IwP+UL7afedFoXNyhMzgFeUhyZb9cd73uGGKstEGlpM=',
   'app/dom.js': 'sha256-EQjd58vYQzMdofHD2gFBPX95zLb4AsBkFLN0D6SW4dI=',
-  'app/lesson-parts.js': 'sha256-FZIqO7eFYzFviGIy/2isiN+Ory1QS+IH78fPBsb1Ihc=',
-  'app/lessons.js': 'sha256-s7A1qLY8IY90Jw3puh8dVWexEn4ySG7bKY3TF7FAbmA=',
+  'app/lesson-parts.js': 'sha256-GIxrP1z3NHXGlpeUc5frcxN8i11Im3NQKv9y++4MXf4=',
+  'app/lessons.js': 'sha256-wSCBOBx2KksSvnlevvvz1tKmTuVIjSlFo5EZZE9QidM=',
   'app/log-form.js': 'sha256-uxlz4rXvoi2gKg0b8hhtY7gniE2WZ13+lbEh9XiNwsY=',
   'app/main.js': 'sha256-BO1xoNgJa5vy70md7LFh0EjAf+PVx1P3ehX1CEcLRUs=',
   'app/neck-parts.js': 'sha256-3geDUxCASJFmj99e4U+sNMW1DT3oQzBqujvW78LvkJo=',
@@ -62,7 +62,7 @@ const FILES = {
   'theory/caged.js': 'sha256-NU0Lb5NlyjGsaRei8VOD79FDnSOWgNiN1q4sCQI423g=',
   'theory/keys.js': 'sha256-imYFCx2PgylUb0/EAdNKikL+SzE1PlJMUFbL6SzTYaA=',
   'theory/notes.js': 'sha256-z+cL+4+9UKv01Eao85pVYSxqOfGdSQs/Lqeo8qkT3Yk=',
-  'tools/fretboard.js': 'sha256-cjLzgcnKMeLmzuvjCQMG1AFtrnm7yFzAI+K7xP/h8qY=',
+  'tools/fretboard.js': 'sha256-jkDMOhpRgmqsZt3MTzUxdqBTfBHMCevYxTi9uTgrjxQ=',
   'tools/metronome.js': 'sha256-XAmkilHR3IB9/oY+4VY1Q58LLQbGmH90OmTL3Ym+piM=',
   'tools/sound.js': 'sha256-t5EXqCThvHNGZeL9Bc7Cc/qVLkV2SNVf3y3l6578h5E=',
   'tools/tab.js': 'sha256-7UopxcUKf1q+bgMwt0xrYpblR+KHxqLIgwLYtKFx7q0=',

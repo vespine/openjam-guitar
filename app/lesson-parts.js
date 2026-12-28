@@ -41,7 +41,7 @@ export function lessonParts({ lesson, bpm, voicings }) {
     type: 'button',
     onclick: () => {
       chord = chord === voicing ? null : voicing;
-      pick = lessonPick(lesson);
+      if (lesson.neck.show === 'chord') pick = lessonPick(lesson);
       drawNeck();
     },
   }, el('span', { className: 'chord-number' }, String(i + 1)), voicing.name));
@@ -53,7 +53,9 @@ export function lessonParts({ lesson, bpm, voicings }) {
   const neck = el('div', { className: 'neck-area' }, head, boardArea);
 
   function drawNeck(focus = false) {
-    const model = chord ? voicingModel(chord) : lessonNeck(lesson, pick);
+    // In a lesson about a pentatonic, a chord shows which notes to land on. "Fingers" still shows how to play it.
+    const overBox = chord && lesson.neck.show !== 'chord' && label !== 'finger';
+    const model = chord && !overBox ? voicingModel(chord) : lessonNeck(lesson, { pick, over: chord?.name });
     // Only a chord has fingers. Without one, show notes, but remember the choice for the next chord.
     const shown = !chord && label === 'finger' ? 'note' : label;
     const board = fretboard(model, {

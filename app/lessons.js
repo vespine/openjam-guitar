@@ -38,8 +38,9 @@ async function readModules() {
 /** The CAGED shape or box the lesson's neck picks out, or 'all'. */
 export const lessonPick = ({ neck }) => neck.shape ?? neck.box ?? 'all';
 
-export function lessonNeck(lesson, pick = lessonPick(lesson)) {
-  return neckModel({ pc: pitchClass(lesson.key), mode: lesson.neck.show, pick });
+/** The lesson's neck, with another shape or box picked, or a chord to play over, if given. */
+export function lessonNeck(lesson, { pick = lessonPick(lesson), over } = {}) {
+  return neckModel({ pc: pitchClass(lesson.key), mode: lesson.neck.show, pick, over });
 }
 
 /**

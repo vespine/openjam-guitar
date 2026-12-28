@@ -3,7 +3,7 @@
 import { el } from '../app/dom.js';
 import { BOXES, boxNotes, boxShape, boxWindows } from '../theory/boxes.js';
 import { SHAPES, chordShape, fretRange, parseFrets, shapeWindows } from '../theory/caged.js';
-import { keyName, parseChord } from '../theory/keys.js';
+import { chordNotes, keyName, parseChord } from '../theory/keys.js';
 import { INTERVALS, LAST_FRET, STRINGS, noteAbove, pitchAt, pitchClass } from '../theory/notes.js';
 import { chordTab, scaleTab } from './tab.js';
 
@@ -19,8 +19,11 @@ const FRETS = Array.from({ length: LAST_FRET + 1 }, (_, fret) => fret);
 export const picksFor = (mode) => (mode === 'chord' ? SHAPES : BOXES);
 export const pickLabel = (pick) => (typeof pick === 'number' ? `Box ${pick}` : `${pick} shape`);
 
-/** Everything needed to draw the neck. `pick` is a shape, a box number or 'all'. */
-export function neckModel({ pc, mode, pick }) {
+/**
+ * Everything needed to draw the neck. `pick` is a shape, a box number or 'all'.
+ * `over` is a chord to play a pentatonic over: its notes then stand out instead of the key's own chord.
+ */
+export function neckModel({ pc, mode, pick, over = null }) {
   const { scale, chord, extra } = MODES[mode];
   const root = keyName(pc, scale);
   const windowsOf = (p) => (mode === 'chord' ? shapeWindows(p, root) : boxWindows(p, root, scale));
@@ -30,6 +33,7 @@ export function neckModel({ pc, mode, pick }) {
     for (const [first] of windowsOf(p)) marks[first] = p;
   }
 
+  const landing = over ? chordNotes(over) : [];
   const windows = pick === 'all' ? [] : windowsOf(pick);
   const shape = mode === 'chord' && pick !== 'all' ? chordShape(pick, root) : null;
   // A shape lights only the notes it plays; a box lights every note between its frets.
@@ -38,10 +42,12 @@ export function neckModel({ pc, mode, pick }) {
   const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
     const step = (pitchAt(string, fret) - pc + 12) % 12;
     if (![...chord, ...extra].includes(step)) return null;
+    const fromRoot = over ? (pitchAt(string, fret) - pitchClass(landing[0]) + 12) % 12 : step;
+    const isChordNote = over ? landing.map(pitchClass).includes(pitchAt(string, fret)) : chord.includes(step);
     return {
       note: noteAbove(root, step),
-      interval: INTERVALS[step].label,
-      kind: step === 0 ? 'root' : chord.includes(step) ? 'chord' : 'extra',
+      interval: INTERVALS[fromRoot].label,
+      kind: fromRoot === 0 ? 'root' : isChordNote ? 'chord' : 'extra',
       faded: pick !== 'all' && !isLit(string, fret),
     };
   }));
@@ -56,6 +62,12 @@ export function neckModel({ pc, mode, pick }) {
       caption += `, over the ${boxShape(pick, scale)}${scale === 'minor' ? 'm' : ''}-shape chord`;
       tab = scaleTab(boxNotes(pick, root, scale));
     }
+  }
+  if (over) {
+    const inScale = [...chord, ...extra].map((step) => (pc + step) % 12);
+    const notes = landing.filter((note) => inScale.includes(pitchClass(note)));
+    const last = notes.pop();
+    caption = `${over} over ${pick === 'all' ? caption : pickLabel(pick)} · land on ${notes.join(', ')} or ${last}`;
   }
   return { cells, marks, windows, caption, tab };
 }
