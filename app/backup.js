@@ -1,6 +1,6 @@
 // The export file: building it, and checking one before anything is imported.
 
-import { BAND_HIGHEST } from '../tools/band-settings.js';
+import { arePresets, BAND_HIGHEST, PRESETS } from '../tools/band-settings.js';
 
 const APP = 'openjam-guitar';
 const VERSION = 1;
@@ -9,6 +9,7 @@ const VERSION = 1;
 const SETTINGS = {
   weeklyTarget: [1, 7],
   pulseNote: [0, 11],
+  bandPreset: [0, PRESETS - 1],
   ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
 };
 
@@ -36,6 +37,7 @@ export function parseBackup(text) {
   for (const name of Object.keys(SETTINGS)) {
     if (file.settings[name] !== undefined) settings[name] = file.settings[name];
   }
+  if (file.settings.bandPresets !== undefined) settings.bandPresets = file.settings.bandPresets;
   return { sessions: file.sessions, settings };
 }
 
@@ -59,6 +61,6 @@ function isSession(s) {
 }
 
 function isSettings(s) {
-  return isObject(s) && Object.entries(SETTINGS).every(([name, [low, high]]) => (
+  return isObject(s) && (s.bandPresets === undefined || arePresets(s.bandPresets)) && Object.entries(SETTINGS).every(([name, [low, high]]) => (
     s[name] === undefined || (Number.isInteger(s[name]) && s[name] >= low && s[name] <= high)));
 }

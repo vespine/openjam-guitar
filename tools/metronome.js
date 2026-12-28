@@ -5,11 +5,11 @@ import { el } from '../app/dom.js';
 import { keyName } from '../theory/keys.js';
 import { frequency } from '../theory/notes.js';
 import { Band, bandNotes, chordAt, rockProgression } from './band.js';
-import { openAudio, pulse } from './sound.js';
+import { openAudio, pulse, soundDelay } from './sound.js';
 
 const BEATS = 4;
 const MIDDLE_C = 60;
-const AHEAD = 0.12; // seconds of beats handed to the audio clock at a time
+const AHEAD = 0.35; // seconds of beats handed to the audio clock at a time, so a busy moment on screen can't make one late
 const CHECK_EVERY = 25; // milliseconds
 const TAP_GAP = 2500; // milliseconds without a tap before a new count starts
 
@@ -45,6 +45,8 @@ export class Metronome {
   #onBeat;
   #band;
   #bandSettings;
+  #queue = []; // beats handed over but not heard yet
+  missed = 0; // beats skipped because the app was too busy
 
   /** `sound` is a function: 'pulse', or a sound from band.js playing I, IV, V, I in the key. */
   constructor({ bpm, note, sound = () => 'pulse', onBeat }) {
@@ -60,15 +62,24 @@ export class Metronome {
 
   start() {
     const audio = openAudio();
-    this.#next = { time: audio.currentTime + 0.06, beat: 0 };
+    this.#prepare(audio);
+    this.#next = { time: audio.currentTime + 0.15, beat: 0 };
+    this.missed = 0;
     this.#timer = setInterval(() => this.#play(audio), CHECK_EVERY);
     this.#play(audio);
+  }
+
+  // Making the band takes a moment, so do it before working out when its first beat is due.
+  #prepare(audio) {
+    if (this.sound() !== 'pulse') this.#band ??= new Band(audio, this.#bandSettings);
   }
 
   stop() {
     clearInterval(this.#timer);
     this.#timer = null;
     this.hush();
+    this.#queue.forEach(({ timer }) => clearTimeout(timer));
+    this.#queue = [];
   }
 
   /** Changes how the band sounds: see band-settings.js. */
@@ -79,22 +90,32 @@ export class Metronome {
 
   /** Cuts off any band notes still ringing. */
   hush() {
+    if (this.running) this.#prepare(openAudio());
     this.#band?.stop();
+    // Beats already handed over went with them, so play those again with the new sound.
+    const first = this.#queue.findIndex(({ time, sound }) => time > openAudio().currentTime + 0.02 && sound !== 'pulse');
+    if (first < 0) return;
+    const { time, beat } = this.#queue[first];
+    this.#next = { time, beat };
+    this.#queue.splice(first).forEach(({ timer }) => clearTimeout(timer));
   }
 
   #play(audio) {
     const { beats, next } = takeBeats(this.#next, { now: audio.currentTime, ahead: AHEAD, bpm: this.bpm });
+    this.missed += next.beat - this.#next.beat - beats.length;
     this.#next = next;
+    this.#queue = this.#queue.filter(({ time }) => time > audio.currentTime);
     for (const { time, beat } of beats) {
       const sound = this.sound();
       if (sound === 'pulse') {
         pulse(audio, time, frequency(pulseMidi(this.note(), beat)));
       } else {
-        this.#band ??= new Band(audio, this.#bandSettings);
+        this.#prepare(audio);
         const chord = chordAt(rockProgression(this.note()), beat);
         this.#band.play(bandNotes({ sound, chord, beat }), time, 60 / this.bpm);
       }
-      setTimeout(() => { if (this.running) this.#onBeat(beat); }, (time - audio.currentTime) * 1000);
+      const timer = setTimeout(() => this.#onBeat(beat), (time - audio.currentTime + soundDelay()) * 1000);
+      this.#queue.push({ time, beat, sound, timer });
     }
   }
 }

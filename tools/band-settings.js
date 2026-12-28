@@ -2,34 +2,34 @@
 
 const WAVES = ['triangle', 'square', 'sawtooth'];
 const slider = (key, label, value, low = 'Quiet', high = 'Loud') => ({ key, label, value, low, high });
-const wave = (key) => ({ key, label: 'Sound', value: 2, options: ['Soft', 'Hollow', 'Buzzy'] });
+const wave = (key, value) => ({ key, label: 'Sound', value, options: ['Soft', 'Hollow', 'Buzzy'] });
 
 /** The settings, grouped as they're shown. Sliders go from 0 to 100. */
 export const BAND_GROUPS = [
   { name: 'Volume', items: [
-    slider('kickVolume', 'Kick', 50),
+    slider('kickVolume', 'Kick', 100),
     slider('snareVolume', 'Snare', 50),
-    slider('hatVolume', 'Shaker', 50),
-    slider('bassVolume', 'Bass', 50),
-    slider('padVolume', 'Pad', 50),
+    slider('hatVolume', 'Shaker', 49),
+    slider('bassVolume', 'Bass', 44),
+    slider('padVolume', 'Pad', 47),
   ] },
   { name: 'Drums', items: [
-    slider('kickPitch', 'Kick pitch', 50, 'Deep', 'High'),
-    slider('snareTone', 'Snare tone', 50, 'Dark', 'Bright'),
+    slider('kickPitch', 'Kick pitch', 62, 'Deep', 'High'),
+    slider('snareTone', 'Snare tone', 35, 'Dark', 'Bright'),
   ] },
   { name: 'Bass', items: [
-    wave('bassWave'),
-    slider('bassTone', 'Tone', 50, 'Dark', 'Bright'),
-    slider('bassLength', 'Notes', 100, 'Short', 'Long'),
+    wave('bassWave', 1),
+    slider('bassTone', 'Tone', 23, 'Dark', 'Bright'),
+    slider('bassLength', 'Notes', 60, 'Short', 'Long'),
   ] },
   { name: 'Pad', items: [
-    wave('padWave'),
+    wave('padWave', 0),
     slider('padTone', 'Tone', 50, 'Dark', 'Bright'),
     slider('padFade', 'Fade-in', 50, 'Quick', 'Slow'),
     slider('padWidth', 'Width', 50, 'Narrow', 'Wide'),
   ] },
   { name: 'Space', items: [
-    slider('reverb', 'Reverb', 0, 'None', 'Lots'),
+    slider('reverb', 'Reverb', 18, 'None', 'Lots'),
   ] },
 ];
 
@@ -37,6 +37,24 @@ const ITEMS = BAND_GROUPS.flatMap((group) => group.items);
 export const BAND_DEFAULTS = Object.fromEntries(ITEMS.map(({ key, value }) => [key, value]));
 /** The highest value of each setting. The lowest is always 0. */
 export const BAND_HIGHEST = Object.fromEntries(ITEMS.map(({ key, options }) => [key, options ? options.length - 1 : 100]));
+
+/** The band's sound out of all the app's settings. */
+export const bandSound = (settings) => Object.fromEntries(Object.keys(BAND_DEFAULTS).map((key) => [key, settings[key] ?? BAND_DEFAULTS[key]]));
+
+/** The three saved sounds. Until something is saved, the first is the sound you have now, so it can't be lost. */
+export function bandPresets(settings) {
+  return (settings.bandPresets ?? [settings, {}, {}]).map(bandSound);
+}
+
+export const PRESETS = 3;
+
+/** Whether an imported list of presets is safe to use. */
+export function arePresets(list) {
+  return Array.isArray(list) && list.length === PRESETS && list.every((preset) => (
+    typeof preset === 'object' && preset !== null && !Array.isArray(preset)
+    && Object.entries(preset).every(([key, value]) => (
+      Object.hasOwn(BAND_HIGHEST, key) && Number.isInteger(value) && value >= 0 && value <= BAND_HIGHEST[key]))));
+}
 
 /** Pitch and brightness are heard as ratios, so a slider moves by the same ratio all the way along. */
 const between = (low, high, value) => low * (high / low) ** (value / 100);

@@ -64,9 +64,9 @@ export class Band {
   #noise;
   #room;
   #tone;
-  #out = null;
   #reverb;
-  #channels; // one volume control per instrument, so sliders work at once
+  #outputs; // where each instrument's volume control leads. Built once: a reverb is a lot of work
+  #channels = null; // one volume control per instrument, so sliders work at once
   #padFilter;
 
   constructor(audio, settings = BAND_DEFAULTS) {
@@ -77,6 +77,7 @@ export class Band {
     // Fading noise, which is roughly what the echoes of a room add up to.
     const length = ROOM_SECONDS * sampleRate;
     this.#room = this.#sound(2, length, (i) => (Math.random() * 2 - 1) * (1 - i / length) ** 3);
+    this.#connect();
   }
 
   #sound(numberOfChannels, length, sample) {
@@ -88,10 +89,9 @@ export class Band {
   /** Changes the sound, even while it's playing. */
   tune(settings) {
     this.#tone = bandTone(settings);
-    if (!this.#out) return;
     const now = this.#audio.currentTime;
     const glide = (param, value) => param.setTargetAtTime(value, now, 0.03);
-    for (const [kind, channel] of Object.entries(this.#channels)) glide(channel.gain, this.#tone.volume[kind]);
+    for (const [kind, channel] of Object.entries(this.#channels ?? {})) glide(channel.gain, this.#tone.volume[kind]);
     glide(this.#padFilter.frequency, this.#tone.padTone);
     glide(this.#reverb.gain, this.#tone.reverb);
   }
@@ -100,33 +100,36 @@ export class Band {
     const audio = this.#audio;
     // Evens out the moments when everything lands together, then rounds off anything still too loud.
     const limit = new DynamicsCompressorNode(audio, { threshold: -12, ratio: 6, attack: 0.004, release: 0.15 });
-    this.#out = new GainNode(audio);
-    this.#out.connect(limit).connect(new WaveShaperNode(audio, { curve: ROUND_OFF })).connect(audio.destination);
+    limit.connect(new WaveShaperNode(audio, { curve: ROUND_OFF })).connect(audio.destination);
 
-    this.#channels = Object.fromEntries(Object.entries(this.#tone.volume).map(([kind, gain]) => [kind, new GainNode(audio, { gain })]));
-    const { kick, snare, hat, bass, chord } = this.#channels;
-    for (const channel of [kick, snare, hat, bass]) channel.connect(this.#out);
     this.#padFilter = new BiquadFilterNode(audio, { type: 'lowpass', frequency: this.#tone.padTone });
-    chord.connect(this.#padFilter).connect(this.#out);
+    this.#padFilter.connect(limit);
 
     // Only the snare and pad: reverb on low notes turns to mud.
     this.#reverb = new GainNode(audio, { gain: this.#tone.reverb });
-    snare.connect(this.#reverb);
     this.#padFilter.connect(this.#reverb);
-    this.#reverb.connect(new ConvolverNode(audio, { buffer: this.#room })).connect(this.#out);
+    this.#reverb.connect(new ConvolverNode(audio, { buffer: this.#room })).connect(limit);
+    this.#outputs = { kick: [limit], snare: [limit, this.#reverb], hat: [limit], bass: [limit], chord: [this.#padFilter] };
   }
 
   play(notes, time, beatLength) {
-    if (!this.#out) this.#connect();
+    this.#channels ??= Object.fromEntries(Object.entries(this.#outputs).map(([kind, outputs]) => {
+      const channel = new GainNode(this.#audio, { gain: this.#tone.volume[kind] });
+      for (const output of outputs) channel.connect(output);
+      return [kind, channel];
+    }));
     for (const { kind, after, level, midi, length } of notes) {
-      this[kind](time + after * beatLength, level, midi, length * beatLength);
+      // A note that starts in the past misses its swell and clicks, so a late one starts now instead.
+      this[kind](Math.max(time + after * beatLength, this.#audio.currentTime + 0.005), level, midi, length * beatLength);
     }
   }
 
   /** Fades out whatever is ringing, and drops anything not played yet. */
   stop() {
-    this.#out?.gain.setTargetAtTime(0, this.#audio.currentTime, 0.03);
-    this.#out = null;
+    const stopped = Object.values(this.#channels ?? {});
+    this.#channels = null;
+    for (const { gain } of stopped) gain.setTargetAtTime(0, this.#audio.currentTime, 0.03);
+    setTimeout(() => stopped.forEach((channel) => channel.disconnect()), 500);
   }
 
   // Every sound swells in over a few milliseconds. Starting at full volume makes a click.

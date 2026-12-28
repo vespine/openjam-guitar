@@ -2,12 +2,12 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '08363122322a';
+const VERSION = '54fbf6707a72';
 const FILES = {
-  'app/app.css': 'sha256-o78/8KRsjlhxhZwThQdY/hFQeOnb55fdmot0KEkioYw=',
+  'app/app.css': 'sha256-NJ5+NAVYMUMAxITsaJqyz27XCd/hOzxFCUcF+4Bs1X8=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
-  'app/backup.js': 'sha256-fwTNAGX7ZO6Y7xwggnJXGiBpx40gk+6D44M+D6rkoic=',
-  'app/band-box.js': 'sha256-6Wlvv1I3V7d3GPS5cw+ofAouiXSFXDQGaN7wLoMbpLg=',
+  'app/backup.js': 'sha256-FwNpxU6JSu6zqZxnTUT0rqOuyjflXe1jFH0dWXMfGGY=',
+  'app/band-box.js': 'sha256-7oTHdkKxOv+fTF1XfMVA6cbXRle2Qy7JSMNBDKpnQcw=',
   'app/choices.js': 'sha256-CRHdYQ618ID5FBhZfg5ph/9jbM8pS/4P2uDKkxjJH6U=',
   'app/dates.js': 'sha256-IwP+UL7afedFoXNyhMzgFeUhyZb9cd73uGGKstEGlpM=',
   'app/dom.js': 'sha256-EQjd58vYQzMdofHD2gFBPX95zLb4AsBkFLN0D6SW4dI=',
@@ -65,11 +65,11 @@ const FILES = {
   'theory/caged.js': 'sha256-NU0Lb5NlyjGsaRei8VOD79FDnSOWgNiN1q4sCQI423g=',
   'theory/keys.js': 'sha256-imYFCx2PgylUb0/EAdNKikL+SzE1PlJMUFbL6SzTYaA=',
   'theory/notes.js': 'sha256-z+cL+4+9UKv01Eao85pVYSxqOfGdSQs/Lqeo8qkT3Yk=',
-  'tools/band-settings.js': 'sha256-RBXuGh79RrrIgEyCpKUTAFsZeRZmSX7ms4wbOjGKt+o=',
-  'tools/band.js': 'sha256-4nCIQeR6D3jMQ0MCJNZKZH02Jz8/47maNMzv0ONPQCM=',
+  'tools/band-settings.js': 'sha256-X0yjPlAA29Nxf0L4H7uI9FiCfxfI06GGn/d07qhedg4=',
+  'tools/band.js': 'sha256-lcVMVqMAdufinfD9eWvOgHHaJ3HR/ifiPRjTCW5UjJ0=',
   'tools/fretboard.js': 'sha256-jkDMOhpRgmqsZt3MTzUxdqBTfBHMCevYxTi9uTgrjxQ=',
-  'tools/metronome.js': 'sha256-GbFHhfE9QFK7WCIrnOsJM6ez2tmZIZ1EW7wUlYZye9A=',
-  'tools/sound.js': 'sha256-t5EXqCThvHNGZeL9Bc7Cc/qVLkV2SNVf3y3l6578h5E=',
+  'tools/metronome.js': 'sha256-V3iamqUKZGEYYrQy4S+qZ1S9Oo7cxCd0QfUoTP0R2mg=',
+  'tools/sound.js': 'sha256-E/nUTnaAfJ2cqnb+VIBCi1gMSD6g1D5wsrefNd1aeoo=',
   'tools/tab.js': 'sha256-7UopxcUKf1q+bgMwt0xrYpblR+KHxqLIgwLYtKFx7q0=',
   'tools/timer.js': 'sha256-4Tv3mmINz3+tg8yK7d/5odfHF1FQkl5NyCLLLH5MTdo=',
 };
