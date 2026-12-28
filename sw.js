@@ -2,7 +2,7 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '1587e2d83f62';
+const VERSION = '93c875f0e558';
 const FILES = [
   'app/app.css',
   'app/backup.js',
@@ -36,6 +36,7 @@ const FILES = [
   'tools/metronome.js',
   'tools/sound.js',
   'tools/tab.js',
+  'tools/timer.js',
 ];
 // </generated>
 
