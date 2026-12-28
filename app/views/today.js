@@ -83,7 +83,7 @@ function practicePage({ section, settings, sessions, modules }) {
   });
   const { unit } = places.find((place) => place.lesson === lesson);
   const guided = lessonParts({ ...session, voicings: keyVoicings(lesson, unit.lessons) });
-  const explore = neckParts('today', pulse.refresh);
+  const explore = neckParts('today', { onChange: pulse.refresh, aside: pulse.chords });
 
   const log = () => openLogForm({
     session,

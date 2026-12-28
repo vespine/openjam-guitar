@@ -7,8 +7,9 @@ import { keyName } from '../theory/keys.js';
 import { MODES, centreOn, focusMark, fretboard, neckModel, pickLabel, picksFor } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
-/** `id` keeps the buttons of two views apart. `onChange` runs after the key, shape or labels change. */
-export function neckParts(id, onChange = () => {}) {
+/** `id` keeps the buttons of two views apart. `onChange` runs after the key, shape or labels change.
+    `aside` goes beside the title. */
+export function neckParts(id, { onChange = () => {}, aside = '' } = {}) {
   const neck = el('div', { className: 'neck-area' });
   const controls = el('div', { className: 'panel controls' });
   const tab = el('div', { className: 'panel tab-area' });
@@ -33,6 +34,7 @@ export function neckParts(id, onChange = () => {}) {
     neck.replaceChildren(
       el('div', { className: 'neck-head' },
         el('h3', {}, model.caption),
+        aside,
         choices({
           legend: 'Label dots with', name: `${id}-labels`, value: intervals,
           options: [[false, 'Notes'], [true, 'Intervals']],

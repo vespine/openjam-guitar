@@ -65,7 +65,6 @@ button.primary, button[aria-pressed="true"], .choice input:checked + span {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
-  font-weight: 600;
 }
 button:disabled { opacity: 0.45; cursor: default; }
 :focus-visible, .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -132,12 +131,8 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .beats { display: flex; align-items: center; gap: 16px; }
 .beat { width: 32px; height: 32px; border: 3px solid var(--text-muted); border-radius: 50%; }
 .beat:first-child { width: 40px; height: 40px; border-radius: 11px; }
-.beats .chords { display: none; white-space: nowrap; }
-.beats .chords strong { font: 700 30px/1 var(--display); }
-.beats.with-chords { gap: 10px; }
-.beats.with-chords .chords { display: inline; margin-left: 6px; }
-.beats.with-chords .beat { width: 22px; height: 22px; }
-.beats.with-chords .beat:first-child { width: 26px; height: 26px; border-radius: 8px; }
+/* Wide enough for its longest name, so the buttons beside it never move. */
+.metronome .toggle { min-width: 152px; }
 .metronome legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .metronome fieldset .row { gap: 6px; }
 .metronome fieldset .choice span { min-width: 44px; padding: 0 9px; }
@@ -149,6 +144,11 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .neck-head h3 { flex: 1; min-width: 200px; }
 .neck-head legend, .controls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .controls { grid-area: controls; display: grid; align-content: center; gap: 10px; }
+
+/* The chord the band is on, big enough to read while playing. */
+.chords { display: flex; align-items: baseline; gap: 10px; }
+.chords strong { font: 700 40px/1 var(--display); color: var(--primary); min-width: 1.2em; text-align: right; }
+.chords span { min-width: 3.8em; }
 
 /* A long press here would select text and open the browser's search. */
 .neck-area, .choice { user-select: none; -webkit-user-select: none; }
