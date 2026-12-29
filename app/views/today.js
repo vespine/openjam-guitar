@@ -54,7 +54,13 @@ function practicePage({ section, settings, sessions, modules }) {
   let resumePulse = false;
 
   const { unit } = places.find((place) => place.lesson === lesson);
-  const guided = lessonParts({ ...session, voicings: keyVoicings(lesson, unit.lessons), onBacking: (when) => pulse.refresh(when) });
+  const guided = lessonParts({
+    ...session,
+    voicings: keyVoicings(lesson, unit.lessons),
+    following: settings.neckFollow === 1,
+    onFollowing: (on) => save({ settings: { neckFollow: Number(on) } }).catch(console.error),
+    onBacking: (when) => pulse.refresh(when),
+  });
   const pulse = metronomePanel({
     id: 'lesson',
     bpm: session.bpm,

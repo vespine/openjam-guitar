@@ -72,6 +72,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 fieldset { border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-bottom: 8px; }
 .choice { position: relative; }
+.choice input:disabled + span { opacity: 0.45; }
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
 /* Log */
@@ -188,6 +189,8 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .chord-buttons .playing { outline: 3px solid var(--text); outline-offset: 1px; }
 .chord-buttons .upcoming { outline: 3px dotted var(--text); outline-offset: 1px; }
 .chord-number { opacity: 0.7; }
+.chord-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.neck-modes button { padding: 0 12px; white-space: nowrap; }
 .neck { position: relative; overflow-x: auto; }
 .board { display: grid; grid-template-columns: 24px repeat(16, minmax(44px, 1fr)); min-width: 728px; }
 .string-name { display: grid; place-items: center; color: var(--text-muted); font-weight: 600; }
@@ -337,10 +340,10 @@ textarea {
 
 /* Tablet in portrait */
 @media (min-width: 900px) {
-  :root { --control: 52px; --string-gap: 53px; --dot: 46px; --dot-text: 19px; --clock: 120px; }
+  :root { --control: 52px; --string-gap: 51px; --dot: 46px; --dot-text: 19px; --clock: 84px; }
   main { padding-inline: 20px; }
   /* Today and Jam share their rows and columns, so the neck, the panels and the player never move between them. */
-  .practice, .jam { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(71px, auto) 204px auto minmax(388px, auto) auto; }
+  .practice, .jam { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(71px, auto) 168px auto minmax(388px, auto) auto; }
   .practice { grid-template-areas: "head head" "timer timer" "neck neck" "controls tab" "pulse pulse"; }
   .jam { grid-template-areas: "head head" "head head" "neck neck" "controls tab" "pulse pulse"; }
   .jam h2 { font-size: 36px; }
@@ -427,7 +430,7 @@ textarea {
   .practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
   .practice-head .row { grid-area: 1 / 2 / 3; margin-top: 0; }
   .metronome { padding-block: 10px; }
-  /* Room for the longest caption, so the neck stays put. */
-  .practice .neck-head, .jam .neck-head { min-height: 64px; }
+  /* Two rows on Today, and the same height on Jam, so the neck stays put. */
+  .practice .neck-head, .jam .neck-head { min-height: 112px; }
   .practice .neck-head h3, .jam .neck-head h3 { font-size: 19px; }
 }

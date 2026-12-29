@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { canFinger } from '../scripts/validate-lessons.js';
 import { keyVoicings, lessonNeck, lessonTab } from '../app/lessons.js';
-import { isVoicing, parseFrets } from '../theory/caged.js';
+import { isVoicing, parseFrets, shapeOf, shapeVoicing, shapesOf } from '../theory/caged.js';
 import { chordFamily } from '../theory/keys.js';
 
 const lesson = (id) => JSON.parse(readFileSync(join(import.meta.dirname, `../modules/jam/lessons/${id}.json`), 'utf8'));
@@ -33,13 +33,22 @@ test('a lesson without its own chords uses the ones from the session before', ()
 });
 
 test('every chord button in every lesson shows a real, playable chord', () => {
-  for (const key of ['e', 'a', 'g', 'd', 'c']) {
+  for (const key of ['e', 'a', 'g', 'd', 'c', 'f', 'bb']) {
     for (const each of unit(key)) {
       const voicings = keyVoicings(each, unit(key));
       assert.deepEqual(voicings.map(({ name }) => name), chordFamily(each.key));
       for (const { name, frets, fingers } of voicings) {
         assert.ok(isVoicing(parseFrets(frets), name), `${each.id} ${name} ${frets}`);
         assert.ok(canFinger(parseFrets(frets), fingers), `${each.id} ${name} ${frets} ${fingers}`);
+        assert.ok(shapesOf(name).includes(shapeOf(frets, name)), `${each.id} ${name} ${frets} is one of the shapes`);
+        // The other positions you can pick for it, low and an octave up.
+        for (const shape of shapesOf(name)) {
+          for (const octave of [0, 12]) {
+            const other = shapeVoicing(shape, name, octave);
+            assert.ok(canFinger(other.frets, other.fingers), `${name} ${shape} ${other.frets} ${other.fingers}`);
+            assert.ok(isVoicing(other.frets, name), `${name} ${shape} ${other.frets}`);
+          }
+        }
       }
     }
   }

@@ -66,7 +66,42 @@ test('one chord lights up its fingering and fades its other notes', () => {
   assert.equal(cells[A][5], null);
   assert.equal(cells.flat().filter((cell) => cell && !cell.faded).length, 5);
   assert.deepEqual(windows, [[4, 6]]);
-  assert.equal(caption, 'C♯m chord · frets 4 to 6');
+  assert.equal(caption, 'C♯m chord · Am shape, frets 4 to 6');
+});
+
+const B = { name: 'B', frets: 'x24442', fingers: 'x12341' };
+const lit = ({ cells }, label) => cells.map((string) => string.flatMap((cell, fret) => (cell && !cell.faded ? [label ? cell[label] : fret] : [])).join('+') || 'x').join(' ');
+
+test('a chord marks where all its shapes start, and which one the lesson uses', () => {
+  const { marks, pick } = voicingModel(B);
+  assert.deepEqual(marks, { 2: 'A', 4: 'G', 7: 'E', 9: 'D', 11: 'C' });
+  assert.equal(pick, 'A');
+  assert.deepEqual(voicingModel({ name: 'C♯m', frets: 'x46654', fingers: 'x13421' }).marks, { 4: 'Am', 9: 'Em', 11: 'Dm' });
+});
+
+test('another shape of a chord lights up with its own fingers', () => {
+  const g = voicingModel(B, 'G');
+  assert.deepEqual([lit(g), lit(g, 'finger')], ['7 6 4 4 4 7', '3 2 1 1 1 4']);
+  assert.equal(g.title, 'B chord · G shape');
+  // Open at the nut, barred an octave up.
+  const e = voicingModel({ name: 'E', frets: 'x79997', fingers: 'x12341' }, 'E');
+  assert.equal(lit(e), '0+12 2+14 2+14 1+13 0+12 0+12');
+  assert.equal(lit(e, 'finger'), '0+1 2+3 3+4 1+2 0+1 0+1');
+});
+
+test('a chord with no shape picked shows its notes along the whole neck', () => {
+  const { cells, windows, title } = voicingModel(B, 'all');
+  assert.ok(cells.flat().every((cell) => !cell?.faded));
+  assert.deepEqual(windows, []);
+  assert.equal(title, 'B chord');
+});
+
+test('titles leave out the frets, which the neck shows anyway', () => {
+  assert.equal(neck('E', 'major', 5).title, 'E major pentatonic · Box 5');
+  assert.equal(neck('E', 'chord').title, 'E major chord');
+  const over = (pick) => neckModel({ pc: pitchClass('E'), mode: 'major', pick, over: 'A' }).title;
+  assert.equal(over(5), 'A over Box 5 · land on C♯ or E');
+  assert.equal(over('all'), 'A · land on C♯ or E');
 });
 
 test('a chord over a box marks which of the box notes belong to it', () => {

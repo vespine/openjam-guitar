@@ -12,7 +12,10 @@ const OPEN_CHORDS = {
   Am: [x, 0, 2, 2, 1, 0], Em: [0, 2, 2, 0, 0, 0], Dm: [x, x, 0, 2, 3, 1],
 };
 // Which finger goes where, as in lesson files. An open shape needs no barre, so it's fingered differently.
-const MINOR_FINGERS = { E: ['023000', '134111'], A: ['x02310', 'x13421'], D: ['xx0231', 'xx1342'] };
+const FINGERS = {
+  C: ['x32010', 'x43121'], A: ['x01230', 'x12341'], G: ['210003', '321114'], E: ['023100', '134211'], D: ['xx0132', 'xx1243'],
+  Em: ['023000', '134111'], Am: ['x02310', 'x13421'], Dm: ['xx0231', 'xx1342'],
+};
 const mod12 = (n) => ((n % 12) + 12) % 12;
 
 export function openChord(name) {
@@ -28,12 +31,29 @@ export function chordShape(shape, name) {
   return open.map((fret) => (fret === x ? x : fret + up));
 }
 
-/** The ways to play a minor chord with a shape, fullest first: [{ name, frets, fingers }], written as in lesson files. */
+/** The shapes a chord can be played with: C A G E D, or Am Em Dm for a minor chord. */
+export function shapesOf(name) {
+  return parseChord(name).minor ? ['Am', 'Em', 'Dm'] : SHAPES;
+}
+
+/** How to play a chord with one of its shapes, `up` frets above its lowest place: { frets, fingers }. */
+export function shapeVoicing(shape, name, up = 0) {
+  const frets = chordShape(shape[0], name).map((fret) => (fret === x ? x : fret + up));
+  const [open, moved] = FINGERS[shape];
+  return { frets, fingers: frets.includes(0) ? open : moved };
+}
+
+/** Which of a chord's shapes these frets are, wherever they are on the neck. */
+export function shapeOf(frets, name) {
+  const from = (list) => String(list.map((fret) => (fret === x ? x : fret - fretRange(list)[0])));
+  return shapesOf(name).find((shape) => from(parseFrets(frets)) === from(shapeVoicing(shape, name).frets));
+}
+
+/** The ways to play a minor chord, fullest first: [{ name, frets, fingers }], written as in lesson files. */
 export function minorVoicings(name) {
-  return Object.entries(MINOR_FINGERS).map(([shape, [open, moved]]) => {
-    const frets = chordShape(shape, name);
-    const isOpen = frets.includes(0);
-    return { name, frets: frets.join(frets.some((fret) => fret > 9) ? ' ' : ''), fingers: isOpen ? open : moved };
+  return ['Em', 'Am', 'Dm'].map((shape) => {
+    const { frets, fingers } = shapeVoicing(shape, name);
+    return { name, frets: frets.join(frets.some((fret) => fret > 9) ? ' ' : ''), fingers };
   });
 }
 
@@ -43,9 +63,9 @@ export function fretRange(frets) {
   return [Math.min(...played), Math.max(...played)];
 }
 
-/** Every [first, last] fret range where a major CAGED shape fits on the neck. */
-export function shapeWindows(shape, root) {
-  return repeatUpNeck(...fretRange(chordShape(shape, root)));
+/** Every [first, last] fret range where a CAGED shape of a chord fits on the neck. */
+export function shapeWindows(shape, name) {
+  return repeatUpNeck(...fretRange(chordShape(shape[0], name)));
 }
 
 /** The same range again every 12 frets, for as long as it fits. */

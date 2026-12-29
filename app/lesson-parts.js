@@ -2,6 +2,7 @@
 
 import { choices } from './choices.js';
 import { el } from './dom.js';
+import { Follow } from './follow.js';
 import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
 import { minutes, stepAt } from './steps.js';
 import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
@@ -11,9 +12,10 @@ let label = 'note'; // what the dots say, kept from one chord and lesson to the 
 
 /**
  * `voicings` are the key's chords 1 to 6, for the buttons above the neck.
+ * `following` is whether the neck follows the band's chords, and `onFollowing` gets a new choice.
  * `onBacking` runs when another page may need another backing, with how soon to change: see Arranger.change.
  */
-export function lessonParts({ lesson, bpm, voicings, onBacking }) {
+export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onBacking }) {
   const guide = el('div', { className: 'panel guide' });
   const tab = el('div', { className: 'panel tab-area lesson-tab' }, tabBlock(lessonTab(lesson)), ...fingerings(lesson));
 
@@ -26,7 +28,7 @@ export function lessonParts({ lesson, bpm, voicings, onBacking }) {
   ];
 
   let page; // the one on show
-  let following = true; // steps move on with the timer, until you pick one yourself
+  let onTimer = true; // steps move on with the timer, until you pick one yourself
 
   const backings = {
     drill: lesson.drill.band,
@@ -38,15 +40,15 @@ export function lessonParts({ lesson, bpm, voicings, onBacking }) {
 
   /** Shows one page of the instructions: 'intro', 'drill', 'step-0'... or 'apply'. */
   function show(id, when = 'bar') {
-    following = true;
+    onTimer = true;
     draw(id);
     onBacking(when);
   }
 
   /** Moves on to the step for this many seconds into Focus. */
-  function follow(elapsed) {
+  function followTimer(elapsed) {
     const step = `step-${stepAt(lesson.steps, elapsed)}`;
-    if (!following || step === page) return;
+    if (!onTimer || step === page) return;
     draw(step);
     onBacking('loop');
   }
@@ -58,7 +60,7 @@ export function lessonParts({ lesson, bpm, voicings, onBacking }) {
       legend: 'Part of the lesson', name: 'guide', value: page,
       options: pages.map(([value, name]) => [value, name]),
       onPick: (picked) => {
-        following = false;
+        onTimer = false;
         draw(picked);
         onBacking('bar');
         guide.querySelector('input:checked').focus({ preventScroll: true });
@@ -71,64 +73,100 @@ export function lessonParts({ lesson, bpm, voicings, onBacking }) {
       ...(note ? [el('p', { className: 'muted' }, note)] : []));
   }
 
-  let pick = lessonPick(lesson);
-  let chord = null; // the chord picked above the neck, or null for the lesson's own neck
-  const head = el('div', { className: 'neck-head' });
+  const follow = new Follow(following);
+  let keyPick = lessonPick(lesson); // the shape or box on the lesson's own neck
+  let chordPick; // another shape of the chord on show, or undefined for the lesson's
+
   const chordButtons = voicings.map((voicing, i) => el('button', {
     type: 'button',
     // Coloured like the neck: the home chord as a root, the lesson's others as chord notes.
     className: !voicing.taught ? '' : i === 0 ? 'home' : 'taught',
-    onclick: () => {
-      chord = chord === voicing ? null : voicing;
-      if (lesson.neck.show === 'chord') pick = lessonPick(lesson);
-      drawNeck();
-    },
+    onclick: () => update(() => follow.tap(voicing.name)),
   }, el('span', { className: 'chord-number' }, String(i + 1)), voicing.name));
+  const modeButtons = Object.entries({ follow: 'Follow', key: `Key of ${lesson.key}` }).map(([mode, text]) => el('button', {
+    type: 'button',
+    value: mode,
+    onclick: () => {
+      update(() => follow.choose(mode));
+      onFollowing(follow.following);
+    },
+  }, text));
+  const labels = choices({
+    legend: 'Label dots with', name: 'lesson-labels', value: label,
+    options: [['finger', 'Fingers'], ['note', 'Notes'], ['interval', 'Intervals']],
+    onPick: (value) => { label = value; drawNeck(); },
+  });
   const title = el('h3');
-  const labels = el('div');
-  // The chords come last, so they stay put when the labels gain a "Fingers" button.
-  head.append(title, labels, el('div', { className: 'row chord-buttons', role: 'group', ariaLabel: 'Show a chord' }, ...chordButtons));
   const boardArea = el('div');
-  const neck = el('div', { className: 'neck-area' }, head, boardArea);
+  const neck = el('div', { className: 'neck-area' },
+    el('div', { className: 'neck-head' }, title, labels,
+      el('div', { className: 'chord-bar' },
+        el('div', { className: 'row neck-modes', role: 'group', ariaLabel: 'While the band plays, show' }, ...modeButtons),
+        el('div', { className: 'row chord-buttons', role: 'group', ariaLabel: 'Hold a chord' }, ...chordButtons))),
+    boardArea);
 
-  /** Marks the chord the band is on and the one after it, or neither. */
+  /** Changes what the neck follows. Another chord starts in the lesson's shape. */
+  function update(change) {
+    const before = follow.shown;
+    change();
+    if (follow.shown !== before || follow.mode !== 'held') chordPick = undefined;
+    drawNeck();
+  }
+
+  /** Marks the chord the band is on and the one after it, or neither, and moves the neck if it's following. */
   function mark(playing) {
     chordButtons.forEach((button, i) => {
       const { name } = voicings[i];
       button.classList.toggle('playing', name === playing?.chord);
       button.classList.toggle('upcoming', name === playing?.upcoming && name !== playing.chord);
     });
+    // While the band counts in, get ready for the first chord.
+    const before = follow.shown;
+    follow.play(playing?.chord ?? playing?.upcoming ?? null);
+    if (follow.shown !== before) {
+      chordPick = undefined;
+      drawNeck();
+    }
   }
 
-  function drawNeck(focus = false) {
+  function drawNeck() {
+    const chord = voicings.find(({ name }) => name === follow.shown);
     // In a lesson about a pentatonic, a chord shows which notes to land on. "Fingers" still shows how to play it.
-    const overBox = chord && lesson.neck.show !== 'chord' && label !== 'finger';
-    const model = chord && !overBox ? voicingModel(chord) : lessonNeck(lesson, { pick, over: chord?.name });
+    const overBox = lesson.neck.show !== 'chord' && label !== 'finger';
+    const showChord = chord && !overBox;
+    const model = showChord ? voicingModel(chord, chordPick) : lessonNeck(lesson, { pick: keyPick, over: chord?.name });
+    const pick = showChord ? model.pick : keyPick;
     // Only a chord has fingers. Without one, show notes, but remember the choice for the next chord.
     const shown = !chord && label === 'finger' ? 'note' : label;
     const board = fretboard(model, {
       label: shown,
       pick,
       onMark: (name, fret) => {
-        pick = name === pick ? 'all' : name;
+        const picked = name === pick ? 'all' : name;
+        if (showChord) {
+          // Hold still while you look at another shape.
+          follow.hold();
+          chordPick = picked;
+        } else {
+          keyPick = picked;
+        }
         drawNeck();
         focusMark(boardArea, fret);
       },
     });
-    title.textContent = model.caption;
+    title.textContent = model.title;
     chordButtons.forEach((button, i) => { button.ariaPressed = String(voicings[i] === chord); });
-    labels.replaceChildren(choices({
-      legend: 'Label dots with', name: 'lesson-labels', value: shown,
-      options: [...(chord ? [['finger', 'Fingers']] : []), ['note', 'Notes'], ['interval', 'Intervals']],
-      onPick: (value) => { label = value; drawNeck(true); },
-    }));
+    for (const button of modeButtons) button.ariaPressed = String(button.value === follow.mode);
+    for (const input of labels.querySelectorAll('input')) {
+      input.checked = input.value === shown;
+      input.disabled = input.value === 'finger' && !chord;
+    }
     boardArea.replaceChildren(board);
     centreOn(board, model.windows);
-    if (focus) labels.querySelector('input:checked').focus({ preventScroll: true });
   }
 
   draw('intro');
-  return { neck, guide, tab, show, follow, backing, mark, draw: drawNeck };
+  return { neck, guide, tab, show, follow: followTimer, backing, mark, draw: drawNeck };
 }
 
 export function fingerings({ chords }) {

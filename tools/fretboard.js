@@ -2,7 +2,7 @@
 
 import { el } from '../app/dom.js';
 import { BOXES, boxNotes, boxShape, boxWindows } from '../theory/boxes.js';
-import { SHAPES, chordShape, fretRange, parseFrets, shapeWindows } from '../theory/caged.js';
+import { SHAPES, chordShape, fretRange, parseFrets, shapeOf, shapeVoicing, shapeWindows, shapesOf } from '../theory/caged.js';
 import { chordNotes, keyName, parseChord } from '../theory/keys.js';
 import { INTERVALS, LAST_FRET, STRINGS, noteAbove, pitchAt, pitchClass } from '../theory/notes.js';
 import { chordTab, scaleTab } from './tab.js';
@@ -21,6 +21,7 @@ export const pickLabel = (pick) => (typeof pick === 'number' ? `Box ${pick}` : `
 
 /**
  * Everything needed to draw the neck. `pick` is a shape, a box number or 'all'.
+ * `title` is the caption without its frets.
  * `over` is a chord to play a pentatonic over: its notes then stand out instead of the key's own chord.
  */
 export function neckModel({ pc, mode, pick, over = null }) {
@@ -53,9 +54,11 @@ export function neckModel({ pc, mode, pick, over = null }) {
   }));
 
   let caption = `${root} ${scale} ${mode === 'chord' ? 'chord' : 'pentatonic'}`;
+  let title = caption;
   let tab = null;
   if (pick !== 'all') {
-    caption += ` · ${pickLabel(pick)}, frets ${windows.map(([first, last]) => `${first} to ${last}`).join(' and ')}`;
+    title += ` · ${pickLabel(pick)}`;
+    caption = `${title}, ${fretsText(windows)}`;
     if (mode === 'chord') {
       tab = chordTab([[root, chordShape(pick, root)]]);
     } else {
@@ -67,31 +70,48 @@ export function neckModel({ pc, mode, pick, over = null }) {
     const inScale = [...chord, ...extra].map((step) => (pc + step) % 12);
     const notes = landing.filter((note) => inScale.includes(pitchClass(note)));
     const last = notes.pop();
-    caption = `${over} over ${pick === 'all' ? caption : pickLabel(pick)} · land on ${notes.join(', ')} or ${last}`;
+    const landOn = ` · land on ${notes.join(', ')} or ${last}`;
+    title = over + (pick === 'all' ? '' : ` over ${pickLabel(pick)}`) + landOn;
+    caption = `${over} over ${pick === 'all' ? caption : pickLabel(pick)}${landOn}`;
   }
-  return { cells, marks, windows, caption, tab };
+  return { cells, marks, windows, title, caption, tab };
 }
 
-/** The neck for one way of playing a chord, given as in a lesson: { name, frets, fingers }. */
-export function voicingModel({ name, frets, fingers }) {
+/**
+ * The neck for a chord, given with one way of playing it, as in a lesson: { name, frets, fingers }.
+ * `pick` is another of its shapes, or 'all'. The model says which is picked, and lit dots say their finger.
+ */
+export function voicingModel({ name, frets, fingers }, pick = shapeOf(frets, name)) {
   const { root, minor } = parseChord(name);
   const { chord } = MODES[minor ? 'minor' : 'chord'];
-  const played = parseFrets(frets);
+  const marks = {};
+  for (const shape of shapesOf(name)) {
+    for (const [first] of shapeWindows(shape, name)) marks[first] = shape;
+  }
+
+  // The lesson's own shape is only shown where the lesson plays it. The others show everywhere they fit.
+  let places = [];
+  if (pick === shapeOf(frets, name)) places = [{ frets: parseFrets(frets), fingers }];
+  else if (pick !== 'all') places = shapeWindows(pick, name).map(([first], _, [[lowest]]) => shapeVoicing(pick, name, first - lowest));
+
   const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
     const step = (pitchAt(string, fret) - pitchClass(root) + 12) % 12;
     if (!chord.includes(step)) return null;
-    const isPlayed = played[string] === fret;
+    const played = places.find((place) => place.frets[string] === fret);
     return {
       note: noteAbove(root, step),
       interval: INTERVALS[step].label,
       kind: step === 0 ? 'root' : 'chord',
-      faded: !isPlayed,
-      ...(isPlayed && { finger: fingers[string] }),
+      faded: pick !== 'all' && !played,
+      ...(played && { finger: played.fingers[string] }),
     };
   }));
-  const [first, last] = fretRange(played);
-  return { cells, marks: {}, windows: [[first, last]], caption: `${name} chord · frets ${first} to ${last}`, tab: null };
+  const windows = places.map((place) => fretRange(place.frets));
+  const title = `${name} chord${pick === 'all' ? '' : ` · ${pickLabel(pick)}`}`;
+  return { cells, marks, windows, pick, title, caption: title + (windows.length ? `, ${fretsText(windows)}` : ''), tab: null };
 }
+
+const fretsText = (windows) => `frets ${windows.map(([first, last]) => `${first} to ${last}`).join(' and ')}`;
 
 /** Draws a model. `label` is what the dots say: 'note', 'interval' or 'finger'.
     With `onMark`, the frets where a shape or box starts are buttons, and `pick` is the one that's on. Low E is at the bottom, as in tab. */
