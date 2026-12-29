@@ -15,6 +15,7 @@ const SETTINGS = {
   jamLevel: [0, SOUNDS.length - 1],
   jamProgression: [0, PROGRESSIONS.length], // the last is your own
   neckFollow: [0, 1], // whether a lesson's neck follows the band's chords
+  jamFollow: [0, 1],
   bandPreset: [0, PRESETS - 1],
   ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
 };

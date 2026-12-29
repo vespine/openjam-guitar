@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { neckModel, voicingModel } from './fretboard.js';
 import { pitchClass } from '../theory/notes.js';
+import { numbersFor, progressionIn } from './progressions.js';
 
 const neck = (key, mode, pick = 'all') => neckModel({ pc: pitchClass(key), mode, pick });
 const [LOW_E, A, , G] = [0, 1, 2, 3];
@@ -121,4 +122,26 @@ test('chord notes that are not in the pentatonic are left out', () => {
   assert.equal(over('A'), 'A over Box 5 · land on C♯ or E');
   assert.equal(over('B'), 'B over Box 5 · land on B or F♯');
   assert.equal(over('E', 'all'), 'E over E major pentatonic · land on E, G♯ or B');
+});
+
+test('a chord without a lesson shows its whole neck until a shape is picked, with tab for the shape', () => {
+  assert.equal(voicingModel({ name: 'Em' }).pick, 'all');
+  assert.equal(voicingModel({ name: 'Em' }).tab, null);
+  assert.match(voicingModel({ name: 'Em' }, 'Am').tab, /^A\|-7-/m);
+});
+
+test('a chord with only one note in the pentatonic says just that one', () => {
+  assert.equal(neckModel({ pc: pitchClass('E'), mode: 'major', pick: 5, over: 'D' }).title, 'D over Box 5 · land on F♯');
+});
+
+test('every chord the band can play has somewhere to land in the pentatonic that goes with it', () => {
+  for (let pc = 0; pc < 12; pc++) {
+    for (const minor of [false, true]) {
+      for (const chord of progressionIn({ numbers: numbersFor(minor), minor }, pc).chords) {
+        for (const mode of minor ? ['minor'] : ['major', 'minor']) {
+          assert.match(neckModel({ pc, mode, pick: 'all', over: chord }).title, / · land on [A-G][♯♭]*(,? |$)/, `${chord} in ${pc} ${mode}`);
+        }
+      }
+    }
+  }
 });

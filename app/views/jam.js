@@ -35,7 +35,15 @@ function jamPage(section, settings) {
 
   const title = el('h2');
   const bars = el('ol', { className: 'bars', ariaLabel: 'The band plays' });
-  const parts = neckParts({ onChange: draw });
+  const parts = neckParts({
+    keyChord: () => progression().key,
+    following: settings.jamFollow === 1,
+    onChange: draw,
+    onFollow: () => {
+      markHeld();
+      save({ settings: { jamFollow: Number(parts.follow.following) } }).catch(console.error);
+    },
+  });
   const band = metronomePanel({
     id: 'jam',
     bpm: START_BPM,
@@ -45,12 +53,19 @@ function jamPage(section, settings) {
     level: SOUNDS[settings.jamLevel],
     onLevel: (level) => save({ settings: { jamLevel: SOUNDS.indexOf(level) } }).catch(console.error),
     // Until the band moves on to a new progression, its chords may not be the ones on show.
-    onChord: (playing) => mark(playing?.chord === progression().chords[playing?.bar] ? playing?.bar : -1),
+    onChord: (playing) => {
+      mark(playing?.chord === progression().chords[playing?.bar] ? playing?.bar : -1);
+      parts.play(playing?.chord ?? null);
+    },
     onRunning: (on) => awake.set('jam', on),
     onSettings: () => openBandSettings(band),
   });
   function mark(bar) {
     [...bars.children].forEach((each, i) => each.classList.toggle('playing', i === bar));
+  }
+  function markHeld() {
+    const held = parts.follow.mode === 'held' ? parts.follow.shown : null;
+    for (const button of bars.querySelectorAll('button')) button.ariaPressed = String(button.value === held);
   }
 
   const picker = choices({
@@ -97,7 +112,13 @@ function jamPage(section, settings) {
       const playing = [...bars.children].findIndex((each) => each.classList.contains('playing'));
       title.textContent = `Jam in ${key.replace('m', ' minor')}`;
       bars.classList.toggle('long', chords.length > 4);
-      bars.replaceChildren(...chords.map((chord, i) => el('li', {}, el('span', { className: 'chord-number' }, numbers[i]), chord)));
+      bars.replaceChildren(...chords.map((chord, i) => el('li', {}, el('button', {
+        type: 'button',
+        value: chord,
+        ariaLabel: `Bar ${i + 1}: hold ${chord}`,
+        onclick: () => parts.tap(chord),
+      }, el('span', { className: 'chord-number' }, numbers[i]), chord))));
+      parts.release();
       // In a new key the band keeps its place. A new progression starts from the top.
       if (when === 'now') mark(playing);
       band.refresh(when);

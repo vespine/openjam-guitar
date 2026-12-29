@@ -69,8 +69,7 @@ export function neckModel({ pc, mode, pick, over = null }) {
   if (over) {
     const inScale = [...chord, ...extra].map((step) => (pc + step) % 12);
     const notes = landing.filter((note) => inScale.includes(pitchClass(note)));
-    const last = notes.pop();
-    const landOn = ` · land on ${notes.join(', ')} or ${last}`;
+    const landOn = ` · land on ${notes.join(', ').replace(/, (?=[^,]*$)/, ' or ')}`;
     title = over + (pick === 'all' ? '' : ` over ${pickLabel(pick)}`) + landOn;
     caption = `${over} over ${pick === 'all' ? caption : pickLabel(pick)}${landOn}`;
   }
@@ -78,10 +77,10 @@ export function neckModel({ pc, mode, pick, over = null }) {
 }
 
 /**
- * The neck for a chord, given with one way of playing it, as in a lesson: { name, frets, fingers }.
- * `pick` is another of its shapes, or 'all'. The model says which is picked, and lit dots say their finger.
+ * The neck for a chord, given with a lesson's way of playing it, if there is one: { name, frets, fingers }.
+ * `pick` is one of its shapes, or 'all'. It starts as the lesson's. The model says which is picked, and lit dots say their finger.
  */
-export function voicingModel({ name, frets, fingers }, pick = shapeOf(frets, name)) {
+export function voicingModel({ name, frets, fingers }, pick = frets ? shapeOf(frets, name) : 'all') {
   const { root, minor } = parseChord(name);
   const { chord } = MODES[minor ? 'minor' : 'chord'];
   const marks = {};
@@ -91,7 +90,7 @@ export function voicingModel({ name, frets, fingers }, pick = shapeOf(frets, nam
 
   // The lesson's own shape is only shown where the lesson plays it. The others show everywhere they fit.
   let places = [];
-  if (pick === shapeOf(frets, name)) places = [{ frets: parseFrets(frets), fingers }];
+  if (frets && pick === shapeOf(frets, name)) places = [{ frets: parseFrets(frets), fingers }];
   else if (pick !== 'all') places = shapeWindows(pick, name).map(([first], _, [[lowest]]) => shapeVoicing(pick, name, first - lowest));
 
   const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
@@ -108,7 +107,7 @@ export function voicingModel({ name, frets, fingers }, pick = shapeOf(frets, nam
   }));
   const windows = places.map((place) => fretRange(place.frets));
   const title = `${name} chord${pick === 'all' ? '' : ` · ${pickLabel(pick)}`}`;
-  return { cells, marks, windows, pick, title, caption: title + (windows.length ? `, ${fretsText(windows)}` : ''), tab: null };
+  return { cells, marks, windows, pick, title, caption: title + (windows.length ? `, ${fretsText(windows)}` : ''), tab: places.length ? chordTab([[name, places[0].frets]]) : null };
 }
 
 const fretsText = (windows) => `frets ${windows.map(([first, last]) => `${first} to ${last}`).join(' and ')}`;

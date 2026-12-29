@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chordShape, isVoicing, openChord, parseFrets, shapeWindows } from './caged.js';
+import { chordShape, isVoicing, nearestShape, openChord, parseFrets, shapeWindows, shapesOf } from './caged.js';
 import { chordFamily, keyName } from './keys.js';
 import { pitchClass } from './notes.js';
 
@@ -88,4 +88,21 @@ test('the chords in the prototype lessons are all correct', () => {
 test('frets written as text', () => {
   assert.deepEqual(parseFrets('x02220'), ['x', 0, 2, 2, 2, 0]);
   assert.deepEqual(parseFrets('x x 10 12 13 12'), ['x', 'x', 10, 12, 13, 12]);
+});
+
+test('the shape of a chord nearest to some frets, so chords stay in one part of the neck', () => {
+  // The zone around frets 7 to 9 in E.
+  assert.equal(nearestShape('E', [7, 9]), 'A');
+  assert.equal(nearestShape('B', [7, 9]), 'E');
+  assert.equal(nearestShape('A', [7, 9]), 'D');
+  assert.equal(nearestShape('C♯m', [4, 6]), 'Am');
+  assert.equal(nearestShape('A', [0, 2]), 'A');
+});
+
+test('the nearest shape to one of a chord\'s own shapes is that shape', () => {
+  for (const name of ['E', 'B♭', 'F♯', 'Am', 'C♯m']) {
+    for (const shape of shapesOf(name)) {
+      for (const window of shapeWindows(shape, name)) assert.equal(nearestShape(name, window), shape, `${name} ${shape}`);
+    }
+  }
 });

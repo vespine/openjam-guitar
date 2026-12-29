@@ -2,7 +2,7 @@
 
 import { getSettings, save } from './storage.js';
 
-export const practice = { pc: 4, mode: 'chord', pick: 'all', intervals: false };
+export const practice = { pc: 4, mode: 'chord', pick: 'all', label: 'note' };
 
 export async function loadPractice() {
   const settings = await getSettings();

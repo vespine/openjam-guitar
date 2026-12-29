@@ -75,6 +75,12 @@ export function repeatUpNeck(first, last) {
   return windows;
 }
 
+/** The shape of a chord that sits closest to a [first, last] fret range. */
+export function nearestShape(name, [first, last]) {
+  const distance = (shape) => Math.min(...shapeWindows(shape, name).map(([from, to]) => Math.abs(from - first) + Math.abs(to - last)));
+  return shapesOf(name).reduce((nearest, shape) => (distance(shape) < distance(nearest) ? shape : nearest));
+}
+
 /** True if the frets play exactly the notes of the chord, with the root lowest. */
 export function isVoicing(frets, name) {
   const played = frets.flatMap((fret, string) => (fret === x ? [] : [pitchAt(string, fret)]));
