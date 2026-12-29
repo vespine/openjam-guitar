@@ -147,7 +147,8 @@ export function metronomePanel({ id, bpm, note, key = () => keyName(note(), 'maj
   const lights = Array.from({ length: BEATS }, () => el('span', { className: 'beat' }));
   const light = (beat) => lights.forEach((dot, i) => dot.classList.toggle('on', i === beat));
   let trying = false; // the settings box is open, so play everything whatever the lesson asks for
-  const wanted = () => (trying ? { sound: 'band', chords: backing().chords ?? progressionIn(PROGRESSIONS[0], note()).chords } : backing());
+  const usual = () => PROGRESSIONS.find(({ minor }) => minor === key().endsWith('m'));
+  const wanted = () => (trying ? { sound: 'band', chords: backing().chords ?? progressionIn(usual(), note()).chords } : backing());
   const most = () => (trying ? 'band' : level);
   const sound = () => quieter(wanted().sound, most());
   const showChord = (part) => onChord(part?.upcoming && hasChords(most()) ? part : null);

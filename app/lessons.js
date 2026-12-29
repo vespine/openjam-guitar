@@ -1,9 +1,9 @@
 // Reads the modules and lessons, which are plain JSON files in modules/.
 
-import { fretRange, minorVoicings, parseFrets } from '../theory/caged.js';
-import { chordFamily } from '../theory/keys.js';
+import { fretRange, parseFrets, voicingsOf } from '../theory/caged.js';
+import { keyChords, majorFive, parseChord } from '../theory/keys.js';
 import { pitchClass } from '../theory/notes.js';
-import { neckModel } from '../tools/fretboard.js';
+import { neckModel, voicingModel } from '../tools/fretboard.js';
 import { chordTab } from '../tools/tab.js';
 
 async function read(path) {
@@ -38,28 +38,48 @@ async function readModules() {
 /** The CAGED shape or box the lesson's neck picks out, or 'all'. */
 export const lessonPick = ({ neck }) => neck.shape ?? neck.box ?? 'all';
 
+export const lessonPitch = ({ key }) => pitchClass(parseChord(key).root);
+export const isMinor = ({ key }) => parseChord(key).minor;
+
 /** The lesson's neck, with another shape or box picked, or a chord to play over, if given. */
 export function lessonNeck(lesson, { pick = lessonPick(lesson), over } = {}) {
-  return neckModel({ pc: pitchClass(lesson.key), mode: lesson.neck.show, pick, over });
+  if (lesson.neck.show === 'chord' && isMinor(lesson)) return voicingModel({ name: lesson.key }, pick);
+  return neckModel({ pc: lessonPitch(lesson), mode: lesson.neck.show, pick, over });
 }
 
 /**
- * How to play chords 1 to 6 of the lesson's key: [{ name, frets, fingers, taught }].
- * `taught` marks the lesson's own chords. A lesson without chords uses those of the session before it in its unit. Chords no lesson
- * teaches (2 and 3) use the fullest shape that stays in the same frets as the others, or the nearest.
+ * How to play the six chords of the lesson's key: [{ number, name, frets, fingers, taught }].
+ * `taught` marks the lesson's own chords. A lesson without chords uses those of an earlier session in its unit, the one closest to
+ * its box. Chords no lesson teaches use the fullest shape that stays in the same frets as the others, or the nearest.
+ * In a minor key, a lesson that teaches the major 5 has it in place of the minor one.
  */
 export function keyVoicings(lesson, unitLessons) {
-  const { chords } = unitLessons.slice(0, unitLessons.findIndex(({ id }) => id === lesson.id) + 1).findLast((each) => each.chords);
-  const [zoneFirst, zoneLast] = fretRange(chords.flatMap(({ frets }) => parseFrets(frets)));
+  const chords = lesson.chords ?? chordsNearBox(lesson, unitLessons);
+  const [zoneFirst, zoneLast] = rangeOf(chords);
   const outside = ({ frets }) => {
     const [first, last] = fretRange(parseFrets(frets));
     return Math.max(0, zoneFirst - first) + Math.max(0, last - zoneLast);
   };
-  return chordFamily(lesson.key).map((name) => {
+  const teaches = (name) => chords.some((chord) => chord.name === name);
+  return keyChords(lesson.key).map(({ number, name: usual }) => {
+    const name = number === 5 && teaches(majorFive(lesson.key)) ? majorFive(lesson.key) : usual;
     const chord = chords.find((each) => each.name === name);
-    if (chord) return { ...chord, taught: true };
-    return minorVoicings(name).sort((a, b) => outside(a) - outside(b))[0];
+    if (chord) return { number, ...chord, taught: true };
+    return { number, ...voicingsOf(name).sort((a, b) => outside(a) - outside(b))[0] };
   });
+}
+
+const rangeOf = (chords) => fretRange(chords.flatMap(({ frets }) => parseFrets(frets)));
+
+function chordsNearBox(lesson, unitLessons) {
+  const [[first, last]] = lessonNeck(lesson).windows;
+  const distance = ({ chords }) => {
+    const [from, to] = rangeOf(chords);
+    return Math.abs(from - first) + Math.abs(to - last);
+  };
+  return unitLessons.slice(0, unitLessons.findIndex(({ id }) => id === lesson.id))
+    .filter(({ chords }) => chords)
+    .reduce((nearest, each) => (distance(each) <= distance(nearest) ? each : nearest)).chords;
 }
 
 /** The lesson's chords as tab or, without any, the tab of the box or shape on its neck. */

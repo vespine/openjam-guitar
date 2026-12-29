@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { canFinger } from '../scripts/validate-lessons.js';
 import { keyVoicings, lessonNeck, lessonTab } from '../app/lessons.js';
 import { isVoicing, parseFrets, shapeOf, shapeVoicing, shapesOf } from '../theory/caged.js';
-import { chordFamily } from '../theory/keys.js';
+import { keyChords, majorFive } from '../theory/keys.js';
 
 const lesson = (id) => JSON.parse(readFileSync(join(import.meta.dirname, `../modules/jam/lessons/${id}.json`), 'utf8'));
 
@@ -33,10 +33,12 @@ test('a lesson without its own chords uses the ones from the session before', ()
 });
 
 test('every chord button in every lesson shows a real, playable chord', () => {
-  for (const key of ['e', 'a', 'g', 'd', 'c', 'f', 'bb']) {
+  for (const key of ['e', 'a', 'g', 'em', 'd', 'c', 'f', 'bb']) {
     for (const each of unit(key)) {
       const voicings = keyVoicings(each, unit(key));
-      assert.deepEqual(voicings.map(({ name }) => name), chordFamily(each.key));
+      const wanted = keyChords(each.key).map(({ number, name }) => (each.id === 'jam-em-4' && number === 5 ? majorFive(each.key) : name));
+      assert.deepEqual(voicings.map(({ name }) => name), wanted);
+      assert.deepEqual(voicings.map(({ number }) => number), keyChords(each.key).map(({ number }) => number));
       for (const { name, frets, fingers } of voicings) {
         assert.ok(isVoicing(parseFrets(frets), name), `${each.id} ${name} ${frets}`);
         assert.ok(canFinger(parseFrets(frets), fingers), `${each.id} ${name} ${frets} ${fingers}`);
@@ -60,4 +62,16 @@ test('chords the lesson teaches are told apart from the rest of the key', () => 
   assert.deepEqual(taught(unit('e')[2], unit('e')), ['E', 'A', 'B', 'C♯m'], 'fills use the chords from the session before');
   const minor = { ...unit('e')[0], chords: [{ name: 'F♯m', frets: '244222', fingers: '134111' }] };
   assert.deepEqual(taught(minor, [minor]), ['F♯m']);
+});
+
+test('a minor key has its own six chords, close to the lesson', () => {
+  assert.deepEqual(fretsOf('em', 1), { Em: '022000', G: '320003', Am: 'x02210', Bm: 'x24432', C: 'x32010', D: 'xx0232' });
+  const zone = fretsOf('em', 2);
+  assert.deepEqual([zone.Em, zone.Am, zone.Bm], ['x79987', '577555', '799777']);
+  assert.deepEqual(fretsOf('em', 3), fretsOf('em', 1), 'fills down at the open strings go with the open chords');
+});
+
+test('the neck of a minor key shows its own minor chord', () => {
+  assert.match(lessonNeck(lesson('jam-em-2')).caption, /^Em chord · Am shape, frets 7 to 9$/);
+  assert.match(lessonNeck(lesson('jam-em-3')).caption, /^E minor pentatonic · Box 1, frets 0 to 3/);
 });

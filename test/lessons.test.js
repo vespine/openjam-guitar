@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chordShape, fretRange, parseFrets } from '../theory/caged.js';
-import { chordFamily } from '../theory/keys.js';
+import { keyChords, parseChord } from '../theory/keys.js';
 import { pitchAt, pitchClass } from '../theory/notes.js';
 import { neckModel } from '../tools/fretboard.js';
 import { checkLesson, checkModules } from '../scripts/validate-lessons.js';
@@ -113,35 +113,47 @@ test('"F is the A shape at fret 8" is true of the chord in the tab', () => {
     assert.deepEqual(parseFrets(frets), chordShape(shape, name), `${lesson.id} ${name}`);
     assert.equal(fretRange(parseFrets(frets))[0], Number(fret), `${lesson.id} ${name}`);
   });
-  assert.equal(found, 28);
+  assert.equal(found, 31);
 });
 
 test('"all between frets 5 and 10" covers exactly the chords in the tab', () => {
   const found = inText(/all between frets (\d+) and (\d+)/g, (lesson, ...range) => {
     assert.deepEqual(fretRange(lesson.chords.flatMap(({ frets }) => parseFrets(frets))), range.map(Number), lesson.id);
   });
-  assert.equal(found, 7);
+  assert.equal(found, 8);
 });
 
 test('landing spots are the home note, and every one in the box', () => {
   const STRINGS = ['low E', 'A', 'D', 'G', 'B', 'high e'];
   const spots = {};
-  inText(/(low E|A|D|G|B|high e) string fret (\d+)/g, (lesson, string, fret) => {
-    assert.equal(pitchAt(STRINGS.indexOf(string), Number(fret)), pitchClass(lesson.key), `${lesson.id} ${string} ${fret}`);
+  const home = (lesson) => pitchClass(parseChord(lesson.key).root);
+  inText(/(low E|A|D|G|B|high e) string (?:fret (\d+)|open)/g, (lesson, string, fret = '0') => {
+    assert.equal(pitchAt(STRINGS.indexOf(string), Number(fret)), home(lesson), `${lesson.id} ${string} ${fret}`);
     (spots[lesson.id] ??= []).push(`${string} ${fret}`);
   });
   for (const lesson of lessons.filter(({ steps }) => steps.some(({ text }) => text.includes('landing spots')))) {
-    const { windows: [[first, last]] } = neckModel({ pc: pitchClass(lesson.key), mode: 'major', pick: lesson.neck.box });
+    const { windows: [[first, last]] } = neckModel({ pc: home(lesson), mode: lesson.neck.show, pick: lesson.neck.box });
     const roots = STRINGS.flatMap((string, i) => Array.from({ length: last - first + 1 }, (_, n) => first + n)
-      .filter((fret) => pitchAt(i, fret) === pitchClass(lesson.key)).map((fret) => `${string} ${fret}`));
+      .filter((fret) => pitchAt(i, fret) === home(lesson)).map((fret) => `${string} ${fret}`));
     assert.deepEqual(spots[lesson.id], roots, lesson.id);
+    if (first === 0) continue; // open strings, so not one finger per fret
     const fingers = lesson.steps[0].text.match(/index on (\d+).*little finger on (\d+)/);
     assert.deepEqual([Number(fingers[1]), Number(fingers[2])], [first, last], lesson.id);
   }
-  assert.equal(Object.keys(spots).length, 7);
+  assert.equal(Object.keys(spots).length, 8);
 });
 
 test('the intro lists the chords of the key', () => {
-  const found = inText(/mostly use these chords: ([^.]+)\./g, (lesson, chords) => assert.equal(chords, chordFamily(lesson.key).join(', '), lesson.id));
-  assert.equal(found, 7);
+  const found = inText(/mostly use these chords: ([^.]+)\./g, (lesson, chords) => assert.equal(chords, keyChords(lesson.key).map(({ name }) => name).join(', '), lesson.id));
+  assert.equal(found, 8);
+});
+
+test('a minor key has its own chords, plus the major 5', () => {
+  const minor = (changes) => problems({ key: 'Em', neck: { show: 'chord', shape: 'Am' }, ...chord('Em', '022000', '023000'), ...changes });
+  assert.equal(minor({}), '');
+  assert.equal(minor(chord('B', 'x24442', 'x12341')), '');
+  assert.match(minor(chord('E', '022100', '023100')), /E is not in the key of Em/);
+  assert.match(problems(chord('Bm', 'x24432', 'x13421')), /Bm is not in the key of E/);
+  assert.match(minor({ neck: { show: 'chord', shape: 'A' } }), /neck\.shape should be one of Am, Em, Dm/);
+  assert.match(problems({ neck: { show: 'chord', shape: 'Am' } }), /neck\.shape should be one of C, A, G, E, D/);
 });

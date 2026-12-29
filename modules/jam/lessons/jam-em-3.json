@@ -1,0 +1,51 @@
+{
+  "id": "jam-em-3",
+  "title": "Key of Em: fills",
+  "key": "Em",
+  "intro": "E minor pentatonic Box 1 sits right on the open chords from session 1. It has the same five notes as G major pentatonic, but now E is home.",
+  "drill": {
+    "text": "Session 1's open chords: Em, C, D, Em. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["Em", "C", "D", "Em"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Open strings do half the work here. Use your middle finger on fret 2 and your ring finger on fret 3.",
+      "seconds": 30
+    },
+    {
+      "text": "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+      "seconds": 90,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Find the E notes, the squares on the neck: low E string open, D string fret 2 and high e string open. Those are your landing spots.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum Em for 4 beats, then play a fill of 3 or 4 notes that ends on an E. Do the same after C, because C has an E in it too. After D, end on a D instead: the open D, or fret 3 on the B string.",
+      "seconds": 120,
+      "band": {
+        "sound": "band",
+        "chords": ["Em", "Em", "C", "C", "D", "D"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Go round Em, C and D: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "band": {
+      "sound": "band",
+      "chords": ["Em", "Em", "C", "C", "D", "D"]
+    }
+  },
+  "done": "Five fills in a row land on E, or on D after a D chord, in time with the pulse at 60 BPM.",
+  "neck": {
+    "show": "minor",
+    "box": 1
+  }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chordFamily, chordNotes, keyName, scale } from './keys.js';
+import { chordFamily, chordNotes, keyChords, keyName, majorFive, scale } from './keys.js';
 
 const words = (text) => text.split(' ');
 
@@ -47,4 +47,15 @@ test('the notes in a chord', () => {
   assert.deepEqual(chordNotes('C♯m'), words('C♯ E G♯'));
   assert.deepEqual(chordNotes('B♭'), words('B♭ D F'));
   assert.throws(() => chordNotes('E7'), RangeError);
+});
+
+test('the six chords of a major or minor key, with their numbers', () => {
+  const chords = (key) => keyChords(key).map(({ number, name }) => `${number} ${name}`).join(', ');
+  assert.equal(chords('G'), '1 G, 2 Am, 3 Bm, 4 C, 5 D, 6 Em');
+  assert.equal(chords('Em'), '1 Em, 3 G, 4 Am, 5 Bm, 6 C, 7 D', 'a minor 2 is diminished, so it is left out');
+  assert.equal(chords('Dm'), '1 Dm, 3 F, 4 Gm, 5 Am, 6 B♭, 7 C');
+});
+
+test('the major 5 that pulls back to a minor key', () => {
+  assert.deepEqual(['Em', 'Am', 'Dm', 'C♯m'].map(majorFive), ['B', 'E', 'A', 'G♯']);
 });

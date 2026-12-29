@@ -11,7 +11,7 @@ import { tabBlock } from '../tools/tab.js';
 let label = 'note'; // what the dots say, kept from one chord and lesson to the next
 
 /**
- * `voicings` are the key's chords 1 to 6, for the buttons above the neck.
+ * `voicings` are the key's six chords, for the buttons above the neck.
  * `following` is whether the neck follows the band's chords, and `onFollowing` gets a new choice.
  * `onBacking` runs when another page may need another backing, with how soon to change: see Arranger.change.
  */
@@ -82,7 +82,7 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
     // Coloured like the neck: the home chord as a root, the lesson's others as chord notes.
     className: !voicing.taught ? '' : i === 0 ? 'home' : 'taught',
     onclick: () => update(() => follow.tap(voicing.name)),
-  }, el('span', { className: 'chord-number' }, String(i + 1)), voicing.name));
+  }, el('span', { className: 'chord-number' }, String(voicing.number)), voicing.name));
   const modeButtons = Object.entries({ follow: 'Follow', key: `Key of ${lesson.key}` }).map(([mode, text]) => el('button', {
     type: 'button',
     value: mode,

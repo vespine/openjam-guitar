@@ -20,9 +20,9 @@ export const INTERVALS = [
 const wrap = (n) => ((n % 12) + 12) % 12;
 
 export function pitchClass(name) {
-  const match = /^([A-G])(♯|♭)?$/.exec(name);
+  const match = /^([A-G])(♯♯?|♭♭?)?$/.exec(name);
   if (!match) throw new RangeError(`Not a note name: ${name}`);
-  const shift = { '♯': 1, '♭': -1 }[match[2]] ?? 0;
+  const shift = { '♯': 1, '♯♯': 2, '♭': -1, '♭♭': -2 }[match[2]] ?? 0;
   return wrap(LETTER_PITCH[LETTERS.indexOf(match[1])] + shift);
 }
 

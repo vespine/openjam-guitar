@@ -42,3 +42,9 @@ test('pitch in hertz, from the MIDI note number', () => {
   assert.equal(frequency(57), 220);
   assert.equal(frequency(64).toFixed(2), '329.63');
 });
+
+test('double sharps and flats can be read as well as written', () => {
+  assert.equal(noteAbove('D♯', 4), 'F♯♯');
+  assert.equal(pitchClass('F♯♯'), pitchClass('G'));
+  assert.equal(pitchClass('B♭♭'), pitchClass('A'));
+});

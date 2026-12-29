@@ -29,6 +29,18 @@ export function minorFamily(root) {
   return MINOR_FAMILY.map((quality, i) => scale(root, 'minor')[i] + quality);
 }
 
+/** The chords to play in a key, 'G' or 'Em': [{ number, name }]. A minor key's 2 is diminished, so it's left out. */
+export function keyChords(key) {
+  const { root, minor } = parseChord(key);
+  const family = minor ? minorFamily(root) : chordFamily(root);
+  return family.map((name, i) => ({ number: i + 1, name })).filter(({ name }) => !name.endsWith('°'));
+}
+
+/** The major chord on the 5 of a key. A minor key often borrows it, because it pulls harder back home. */
+export function majorFive(key) {
+  return scale(parseChord(key).root, 'major')[4];
+}
+
 /** Splits a major or minor chord name: 'C♯m' is { root: 'C♯', minor: true }. */
 export function parseChord(name) {
   const match = /^([A-G][♯♭]?)(m?)$/.exec(name);

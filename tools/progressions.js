@@ -1,7 +1,8 @@
 // The chords the band can play in a jam, one bar each.
 // A progression is { numbers, minor }. The numbers count up the key's scale: 4 is the chord on its fourth note.
+// 'V' is the major 5 that a minor key can borrow, next to its own minor 5.
 
-import { chordFamily, keyName, minorFamily, scale } from '../theory/keys.js';
+import { chordFamily, keyName, majorFive, minorFamily, scale } from '../theory/keys.js';
 
 export const PROGRESSIONS = [
   { id: 'rock', name: 'Rock', numbers: [1, 4, 5, 1], minor: false },
@@ -25,10 +26,10 @@ export const COMMON = [
 export const BARS = [4, 8, 12];
 
 /** The chords there are to choose from. A minor key's 2 is diminished, which the band doesn't play. */
-export const numbersFor = (minor) => (minor ? [1, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6, 7]);
+export const numbersFor = (minor) => (minor ? [1, 3, 4, 5, 'V', 6, 7] : [1, 2, 3, 4, 5, 6, 7]);
 
 /** A major key's own 7 is diminished too, so there it's the flat 7 that rock uses. */
-const numberName = (number, minor) => (number === 7 && !minor ? '♭7' : String(number));
+const numberName = (number, minor) => (number === 'V' ? '5' : number === 7 && !minor ? '♭7' : String(number));
 
 /** A progression in the key on a pitch class: { key, chords, numbers }, with the numbers as text. */
 export function progressionIn({ numbers, minor }, pc) {
@@ -36,7 +37,7 @@ export function progressionIn({ numbers, minor }, pc) {
   const family = minor ? minorFamily(root) : [...chordFamily(root), scale(root, 'minor')[6]];
   return {
     key: root + (minor ? 'm' : ''),
-    chords: numbers.map((number) => family[number - 1]),
+    chords: numbers.map((number) => (number === 'V' ? majorFive(root) : family[number - 1])),
     numbers: numbers.map((number) => numberName(number, minor)),
   };
 }
@@ -46,9 +47,10 @@ export function withBars({ numbers, minor }, bars) {
   return { numbers: Array.from({ length: bars }, (_, i) => numbers[i % numbers.length]), minor };
 }
 
-/** The same numbers in a major or minor key. Where there is no 2, a 4 does the same job. */
+/** The same numbers in a major or minor key. Where there is no 2, a 4 does the same job. A major key's 5 is major already. */
 export function withScale({ numbers }, minor) {
-  return { numbers: numbers.map((number) => (numbersFor(minor).includes(number) ? number : 4)), minor };
+  const swaps = { 2: 4, V: 5 };
+  return { numbers: numbers.map((number) => (numbersFor(minor).includes(number) ? number : swaps[number])), minor };
 }
 
 export function isProgression(value) {

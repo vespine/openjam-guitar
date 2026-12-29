@@ -14,6 +14,7 @@ import { COMMON, PROGRESSIONS, progressionIn } from '../../tools/progressions.js
 
 const START_BPM = 60;
 const CUSTOM = PROGRESSIONS.length; // your own comes after the others
+const MINOR = PROGRESSIONS.findIndex(({ minor }) => minor);
 
 let page;
 
@@ -23,6 +24,7 @@ export const leave = () => page?.band.stop();
 export async function render(section) {
   const settings = await loadPractice();
   page ??= jamPage(section, settings);
+  page.matchLesson();
   page.band.metronome.tune(settings);
   page.draw();
 }
@@ -82,8 +84,24 @@ function jamPage(section, settings) {
   // The first tap plays your progression, and the next one opens it.
   inputs[CUSTOM].addEventListener('click', () => { if (index === CUSTOM) edit(); });
 
+  let before = null; // your own pick, while a minor lesson has changed it
+  /** After a minor lesson, start with a minor progression. The next major lesson brings your pick back. */
+  function matchLesson() {
+    const { lessonMinor } = practice;
+    if (lessonMinor === null) return;
+    changePractice({ lessonMinor: null });
+    if (lessonMinor && !chosen().minor) {
+      before = index;
+      index = MINOR;
+    } else if (!lessonMinor && before !== null) {
+      index = before;
+      before = null;
+    }
+    inputs[index].checked = true;
+  }
   function play(picked) {
     index = picked;
+    before = null;
     save({ settings: { jamProgression: index, ...(custom && { jamCustom: custom }) } }).catch(console.error);
     // Major notes clash with a minor band, so show the ones that fit.
     if (chosen().minor && practice.mode !== 'minor') changePractice({ mode: 'minor', pick: 'all' });
@@ -128,5 +146,5 @@ function jamPage(section, settings) {
 
   section.replaceChildren(el('div', { className: 'jam' },
     el('div', { className: 'jam-head' }, title, picker, bars), parts.neck, parts.controls, parts.tab, band.panel));
-  return { band, draw };
+  return { band, draw, matchLesson };
 }

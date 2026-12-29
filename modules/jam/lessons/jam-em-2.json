@@ -1,0 +1,69 @@
+{
+  "id": "jam-em-2",
+  "title": "Key of Em: one zone",
+  "key": "Em",
+  "intro": "Chords one, four and five of E minor: Em, Am and Bm, all between frets 5 and 9. All three are minor, which gives a darker sound than last session.",
+  "drill": {
+    "text": "Last session's open chords: Em, C, G, D. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["Em", "C", "G", "D"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Learn the three shapes in the tab: Em is the Am shape at fret 7, Am is the Em shape at fret 5 and Bm is the Em shape at fret 7.",
+      "seconds": 60
+    },
+    {
+      "text": "Change between Em and Am, then Em and Bm, without strumming. From Am to Bm, slide the whole shape up two frets. Rest your hand if the barre gets tiring.",
+      "seconds": 60
+    },
+    {
+      "text": "Play i–iv–v–i in the zone: Em, Am, Bm, Em. Four beats each at 60 BPM. Your index finger stays between frets 5 and 7.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["Em", "Am", "Bm", "Em"]
+      }
+    },
+    {
+      "text": "Now stay at home for longer: Em, Em, Am, Bm. Four beats each at 60 BPM.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["Em", "Em", "Am", "Bm"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Play Em, Am, Bm, Em with your zone shapes, short and light on beats 2 and 4. Lift your fingers a little after each strum to cut it short.",
+    "band": {
+      "sound": "band",
+      "chords": ["Em", "Am", "Bm", "Em"]
+    }
+  },
+  "done": "i–iv–v–i loops 4 times at 60 BPM, all in the zone, without a gap.",
+  "chords": [
+    {
+      "name": "Em",
+      "frets": "x79987",
+      "fingers": "x13421"
+    },
+    {
+      "name": "Am",
+      "frets": "577555",
+      "fingers": "134111"
+    },
+    {
+      "name": "Bm",
+      "frets": "799777",
+      "fingers": "134111"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "Am"
+  }
+}

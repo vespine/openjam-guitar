@@ -49,9 +49,10 @@ export function shapeOf(frets, name) {
   return shapesOf(name).find((shape) => from(parseFrets(frets)) === from(shapeVoicing(shape, name).frets));
 }
 
-/** The ways to play a minor chord, fullest first: [{ name, frets, fingers }], written as in lesson files. */
-export function minorVoicings(name) {
-  return ['Em', 'Am', 'Dm'].map((shape) => {
+/** The ways to play a chord, fullest first: [{ name, frets, fingers }], written as in lesson files. Leaves out the G shape, a hard stretch. */
+export function voicingsOf(name) {
+  const shapes = parseChord(name).minor ? ['Em', 'Am', 'Dm'] : ['E', 'A', 'C', 'D'];
+  return shapes.map((shape) => {
     const { frets, fingers } = shapeVoicing(shape, name);
     return { name, frets: frets.join(frets.some((fret) => fret > 9) ? ' ' : ''), fingers };
   });

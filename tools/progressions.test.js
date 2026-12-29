@@ -65,7 +65,15 @@ test('the seventh chord of a major key is the flat one, and says so', () => {
 
 test('a minor key has no 2, which would be diminished', () => {
   assert.deepEqual(numbersFor(false), [1, 2, 3, 4, 5, 6, 7]);
-  assert.deepEqual(numbersFor(true), [1, 3, 4, 5, 6, 7]);
+  assert.deepEqual(numbersFor(true), [1, 3, 4, 5, 'V', 6, 7]);
+});
+
+test('a minor key can borrow the major 5', () => {
+  const pull = { numbers: [1, 4, 'V', 1], minor: true };
+  assert.ok(isProgression(pull));
+  assert.ok(!isProgression({ ...pull, minor: false }));
+  assert.deepEqual(progressionIn(pull, pitchClass('E')), { key: 'Em', chords: ['Em', 'Am', 'B', 'Em'], numbers: ['1', '4', '5', '1'] });
+  assert.deepEqual(withScale(pull, false).numbers, [1, 4, 5, 1]);
 });
 
 test('more bars repeat what is there, and fewer keep the start', () => {

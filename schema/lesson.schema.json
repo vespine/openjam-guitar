@@ -8,7 +8,7 @@
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the file name, without .json." },
     "title": { "type": "string", "minLength": 1 },
-    "key": { "type": "string", "pattern": "^[A-G][♯♭]?$", "description": "The major key. The metronome is tuned to it." },
+    "key": { "type": "string", "pattern": "^[A-G][♯♭]?m?$", "description": "The key, such as G, or Em for a minor one. The metronome is tuned to it." },
     "intro": { "type": "string", "minLength": 1, "description": "What this session is about, in a sentence or two." },
     "drill": {
       "type": "object",
@@ -97,7 +97,7 @@
       "additionalProperties": false,
       "properties": {
         "show": { "type": "string", "enum": ["chord", "major", "minor"] },
-        "shape": { "type": "string", "enum": ["C", "A", "G", "E", "D"], "description": "With chord: the CAGED shape to pick out." },
+        "shape": { "type": "string", "enum": ["C", "A", "G", "E", "D", "Am", "Em", "Dm"], "description": "With chord: the CAGED shape to pick out. Am, Em or Dm in a minor key." },
         "box": { "type": "integer", "minimum": 1, "maximum": 5, "description": "With major or minor: the pentatonic box to pick out." }
       }
     }

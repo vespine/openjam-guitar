@@ -8,7 +8,7 @@ and progress tracking. It starts with learning to jam in any key: chord families
 CAGED shapes and pentatonic fills. Lessons are plain data files, so anyone can add a
 module.
 
-> Status: early development. The app shell installs and works offline; the Jam in a key module works from start to finish: 28 lessons in seven keys.
+> Status: early development. The app shell installs and works offline; the Jam in a key module works from start to finish: 32 lessons in eight keys.
 
 ## What it will do
 

@@ -3,13 +3,12 @@ import { openBandSettings } from '../band-box.js';
 import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { lessonParts } from '../lesson-parts.js';
-import { keyVoicings, lessonPick, loadModules } from '../lessons.js';
+import { isMinor, keyVoicings, lessonPick, lessonPitch, loadModules } from '../lessons.js';
 import { openLogForm } from '../log-form.js';
 import { chosenSession, nextSession } from '../path.js';
 import { changePractice } from '../practice.js';
 import { getSessions, getSettings, save } from '../storage.js';
 import { takeTurn } from '../turns.js';
-import { pitchClass } from '../../theory/notes.js';
 import { SOUNDS } from '../../tools/arranger.js';
 import { metronomePanel } from '../../tools/metronome.js';
 import { timerPanel } from '../../tools/timer.js';
@@ -48,7 +47,7 @@ function practicePage({ section, settings, sessions, modules }) {
   const chosen = lessons.find((lesson) => lesson.id === chosenId);
   const session = chosen ? chosenSession(chosen, sessions) : nextSession(lessons, sessions);
   const { lesson } = session;
-  const key = pitchClass(lesson.key);
+  const key = lessonPitch(lesson);
 
   let drillBpm = null; // the tempo you finished the drill at
   let resumePulse = false;
@@ -65,6 +64,7 @@ function practicePage({ section, settings, sessions, modules }) {
     id: 'lesson',
     bpm: session.bpm,
     note: () => key,
+    key: () => lesson.key,
     onRunning: (on) => awake.set('pulse', on),
     backing: guided.backing,
     level: SOUNDS[settings.bandLevel],
@@ -131,7 +131,9 @@ function practicePage({ section, settings, sessions, modules }) {
   guided.draw();
 
   // The Jam tab starts from this lesson too.
-  changePractice({ pc: key, mode: lesson.neck.show, pick: lessonPick(lesson) });
+  const pick = lessonPick(lesson);
+  // Jam names a minor chord's shapes by their letter.
+  changePractice({ pc: key, mode: lesson.neck.show, pick: lesson.neck.shape ? pick[0] : pick, lessonMinor: isMinor(lesson) });
 
   return {
     lessonId: lesson.id,

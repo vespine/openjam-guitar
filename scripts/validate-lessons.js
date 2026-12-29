@@ -4,8 +4,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isVoicing, parseFrets } from '../theory/caged.js';
-import { chordFamily } from '../theory/keys.js';
+import { isVoicing, parseFrets, shapesOf } from '../theory/caged.js';
+import { keyChords, majorFive, parseChord } from '../theory/keys.js';
 import { hasChords } from '../tools/arranger.js';
 
 const FOCUS_SECONDS = 300;
@@ -66,7 +66,8 @@ export function canFinger(frets, fingers) {
 export function checkLesson(lesson) {
   const found = checkFields(lesson, LESSON);
   if (found.length) return found;
-  const family = chordFamily(lesson.key);
+  // A minor key can borrow the major 5.
+  const family = [...keyChords(lesson.key).map(({ name }) => name), ...(parseChord(lesson.key).minor ? [majorFive(lesson.key)] : [])];
   for (const { name, frets, fingers, altFingers = fingers } of lesson.chords ?? []) {
     if (!family.includes(name)) found.push(`${name} is not in the key of ${lesson.key}`);
     if (!isVoicing(parseFrets(frets), name)) found.push(`${name} ${frets} does not play ${name}`);
@@ -86,6 +87,7 @@ export function checkLesson(lesson) {
   const { show, shape, box } = lesson.neck;
   if (show === 'chord' && box) found.push('neck.box only goes with a pentatonic');
   if (show !== 'chord' && shape) found.push('neck.shape only goes with chord');
+  else if (shape && !shapesOf(lesson.key).includes(shape)) found.push(`neck.shape should be one of ${shapesOf(lesson.key).join(', ')}`);
   return found;
 }
 
