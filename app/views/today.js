@@ -13,7 +13,6 @@ import { pitchClass } from '../../theory/notes.js';
 import { SOUNDS } from '../../tools/arranger.js';
 import { metronomePanel } from '../../tools/metronome.js';
 import { timerPanel } from '../../tools/timer.js';
-import { isJamming } from './jam.js';
 
 let page;
 let chosenId = null; // a lesson picked in the Library, until it is logged
@@ -125,8 +124,8 @@ function practicePage({ section, settings, sessions, modules }) {
     head, timer.panel, guided.neck, guided.guide, guided.tab, pulse.panel));
   guided.draw();
 
-  // The Jam tab starts from this lesson too, unless you're in the middle of playing there.
-  if (!isJamming()) changePractice({ pc: key, mode: lesson.neck.show, pick: lessonPick(lesson) });
+  // The Jam tab starts from this lesson too.
+  changePractice({ pc: key, mode: lesson.neck.show, pick: lessonPick(lesson) });
 
   return {
     lessonId: lesson.id,

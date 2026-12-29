@@ -368,8 +368,8 @@ textarea {
   :root {
     --control: 50px;
     /* Whatever height is left after everything else on Today and Jam. */
-    --string-gap: clamp(44px, calc((100dvh - 571px) / 6), 76px);
-    --dot: 44px;
+    --string-gap: clamp(42px, calc((100dvh - 571px) / 6), 76px);
+    --dot: min(44px, calc(var(--string-gap) - 2px));
     --clock: 84px;
   }
   .bars { flex: 0 1 700px; height: 100%; }

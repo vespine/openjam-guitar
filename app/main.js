@@ -13,8 +13,12 @@ async function route() {
   for (const name of VIEWS) {
     const link = document.getElementById(`nav-${name}`);
     document.getElementById(`view-${name}`).hidden = name !== current;
-    if (name === current) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+    if (name === current) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+      views[name].leave?.();
+    }
   }
   scrollTo(0, 0);
   const section = document.getElementById(`view-${current}`);

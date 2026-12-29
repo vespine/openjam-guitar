@@ -15,7 +15,8 @@ const START_BPM = 60;
 
 let page;
 
-export const isJamming = () => page?.band.metronome.running ?? false;
+/** The band stops when you go to another view, where there'd be no button to stop it. */
+export const leave = () => page?.band.stop();
 
 export async function render(section) {
   const settings = await loadPractice();
