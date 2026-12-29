@@ -67,3 +67,9 @@ test('the key is kept, and an old saved tempo is dropped', () => {
   const settings = { weeklyTarget: 3, bpm: 92, pulseNote: 9 };
   assert.deepEqual(parseBackup(file({ settings })).settings, { weeklyTarget: 3, pulseNote: 9 });
 });
+
+test('your own progression is kept, and a damaged one refused', () => {
+  const settings = { jamProgression: 4, jamCustom: { numbers: [1, 6, 4, 5], minor: false } };
+  assert.deepEqual(parseBackup(file({ settings })).settings, settings);
+  assert.throws(() => parseBackup(file({ settings: { jamCustom: { numbers: [1, 9, 4, 5], minor: false } } })), /damaged/);
+});

@@ -7,7 +7,7 @@ import { keyName } from '../theory/keys.js';
 import { frequency } from '../theory/notes.js';
 import { Arranger, hasChords, quieter, SOUNDS } from './arranger.js';
 import { Band, bandNotes } from './band.js';
-import { progressionIn } from './progressions.js';
+import { PROGRESSIONS, progressionIn } from './progressions.js';
 import { openAudio, pulse, soundDelay } from './sound.js';
 
 const BEATS = 4;
@@ -118,7 +118,8 @@ export class Metronome {
     const { beats, next } = takeBeats(this.#next, { now: audio.currentTime, ahead: AHEAD, bpm: this.bpm });
     this.missed += next.beat - this.#next.beat - beats.length;
     this.#next = next;
-    this.#queue = this.#queue.filter(({ time }) => time > audio.currentTime);
+    // A beat isn't over until its light has come on, which waits for the sound to come out.
+    this.#queue = this.#queue.filter(({ time }) => time + soundDelay() > audio.currentTime);
     for (const { time, beat } of beats) {
       const part = this.#arranger.at(beat);
       const sound = quieter(part.sound, this.#level());
@@ -146,7 +147,7 @@ export function metronomePanel({ id, bpm, note, key = () => keyName(note(), 'maj
   const lights = Array.from({ length: BEATS }, () => el('span', { className: 'beat' }));
   const light = (beat) => lights.forEach((dot, i) => dot.classList.toggle('on', i === beat));
   let trying = false; // the settings box is open, so play everything whatever the lesson asks for
-  const wanted = () => (trying ? { sound: 'band', chords: backing().chords ?? progressionIn(0, note()).chords } : backing());
+  const wanted = () => (trying ? { sound: 'band', chords: backing().chords ?? progressionIn(PROGRESSIONS[0], note()).chords } : backing());
   const most = () => (trying ? 'band' : level);
   const sound = () => quieter(wanted().sound, most());
   const showChord = (part) => onChord(part?.upcoming && hasChords(most()) ? part : null);

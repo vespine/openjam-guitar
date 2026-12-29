@@ -1,7 +1,7 @@
 // The export file: building it, and checking one before anything is imported.
 
 import { SOUNDS } from '../tools/arranger.js';
-import { PROGRESSIONS } from '../tools/progressions.js';
+import { PROGRESSIONS, isProgression } from '../tools/progressions.js';
 import { arePresets, BAND_HIGHEST, PRESETS } from '../tools/band-settings.js';
 
 const APP = 'openjam-guitar';
@@ -13,7 +13,7 @@ const SETTINGS = {
   pulseNote: [0, 11],
   bandLevel: [0, SOUNDS.length - 1], // the most to hear in lessons
   jamLevel: [0, SOUNDS.length - 1],
-  jamProgression: [0, PROGRESSIONS.length - 1],
+  jamProgression: [0, PROGRESSIONS.length], // the last is your own
   neckFollow: [0, 1], // whether a lesson's neck follows the band's chords
   bandPreset: [0, PRESETS - 1],
   ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
@@ -43,7 +43,9 @@ export function parseBackup(text) {
   for (const name of Object.keys(SETTINGS)) {
     if (file.settings[name] !== undefined) settings[name] = file.settings[name];
   }
-  if (file.settings.bandPresets !== undefined) settings.bandPresets = file.settings.bandPresets;
+  for (const name of ['bandPresets', 'jamCustom']) {
+    if (file.settings[name] !== undefined) settings[name] = file.settings[name];
+  }
   return { sessions: file.sessions, settings };
 }
 
@@ -67,6 +69,9 @@ function isSession(s) {
 }
 
 function isSettings(s) {
-  return isObject(s) && (s.bandPresets === undefined || arePresets(s.bandPresets)) && Object.entries(SETTINGS).every(([name, [low, high]]) => (
+  return isObject(s)
+    && (s.bandPresets === undefined || arePresets(s.bandPresets))
+    && (s.jamCustom === undefined || isProgression(s.jamCustom))
+    && Object.entries(SETTINGS).every(([name, [low, high]]) => (
     s[name] === undefined || (Number.isInteger(s[name]) && s[name] >= low && s[name] <= high)));
 }

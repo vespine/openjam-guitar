@@ -5,13 +5,15 @@ import { openBandSettings } from '../band-box.js';
 import { choices } from '../choices.js';
 import { el } from '../dom.js';
 import { neckParts } from '../neck-parts.js';
+import { openProgressionBox } from '../progression-box.js';
 import { changePractice, loadPractice, practice } from '../practice.js';
 import { save } from '../storage.js';
 import { SOUNDS } from '../../tools/arranger.js';
 import { metronomePanel } from '../../tools/metronome.js';
-import { PROGRESSIONS, progressionIn } from '../../tools/progressions.js';
+import { COMMON, PROGRESSIONS, progressionIn } from '../../tools/progressions.js';
 
 const START_BPM = 60;
+const CUSTOM = PROGRESSIONS.length; // your own comes after the others
 
 let page;
 
@@ -26,8 +28,10 @@ export async function render(section) {
 }
 
 function jamPage(section, settings) {
-  let index = settings.jamProgression;
-  const progression = () => progressionIn(index, practice.pc);
+  let custom = settings.jamCustom ?? null;
+  let index = settings.jamProgression === CUSTOM && !custom ? 0 : settings.jamProgression;
+  const chosen = () => (index === CUSTOM ? custom : PROGRESSIONS[index]);
+  const progression = () => progressionIn(chosen(), practice.pc);
 
   const title = el('h2');
   const bars = el('ol', { className: 'bars', ariaLabel: 'The band plays' });
@@ -51,15 +55,38 @@ function jamPage(section, settings) {
 
   const picker = choices({
     legend: 'Progression', name: 'jam-progression', value: index,
-    options: PROGRESSIONS.map(({ name }, i) => [i, name]),
+    options: [...PROGRESSIONS.map(({ name }, i) => [i, name]), [CUSTOM, 'Custom']],
     onPick: (picked) => {
-      index = picked;
-      save({ settings: { jamProgression: index } }).catch(console.error);
-      // Major notes clash with a minor band, so show the ones that fit.
-      if (PROGRESSIONS[index].minor && practice.mode !== 'minor') changePractice({ mode: 'minor', pick: 'all' });
-      draw('bar');
+      if (picked === CUSTOM && !custom) edit();
+      else play(picked);
     },
   });
+  const inputs = [...picker.querySelectorAll('input')];
+  inputs[CUSTOM].ariaLabel = 'Custom: tap again to change it';
+  inputs[CUSTOM].nextSibling.classList.add('editable');
+  // The first tap plays your progression, and the next one opens it.
+  inputs[CUSTOM].addEventListener('click', () => { if (index === CUSTOM) edit(); });
+
+  function play(picked) {
+    index = picked;
+    save({ settings: { jamProgression: index, ...(custom && { jamCustom: custom }) } }).catch(console.error);
+    // Major notes clash with a minor band, so show the ones that fit.
+    if (chosen().minor && practice.mode !== 'minor') changePractice({ mode: 'minor', pick: 'all' });
+    draw('bar');
+  }
+  function edit() {
+    // Until there is one to play, the last pick stays on.
+    inputs[index].checked = true;
+    openProgressionBox({
+      progression: custom ?? COMMON[0],
+      pc: practice.pc,
+      onDone: (made) => {
+        custom = made;
+        inputs[CUSTOM].checked = true;
+        play(CUSTOM);
+      },
+    });
+  }
 
   let shown;
   /** Catches up with the key and progression, here and in the band. `when` is how soon the band changes: see Arranger.change. */
@@ -70,7 +97,7 @@ function jamPage(section, settings) {
       const playing = [...bars.children].findIndex((each) => each.classList.contains('playing'));
       title.textContent = `Jam in ${key.replace('m', ' minor')}`;
       bars.classList.toggle('long', chords.length > 4);
-      bars.replaceChildren(...chords.map((chord, i) => el('li', {}, el('span', { className: 'chord-number' }, String(numbers[i])), chord)));
+      bars.replaceChildren(...chords.map((chord, i) => el('li', {}, el('span', { className: 'chord-number' }, numbers[i]), chord)));
       // In a new key the band keeps its place. A new progression starts from the top.
       if (when === 'now') mark(playing);
       band.refresh(when);
