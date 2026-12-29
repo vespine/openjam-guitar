@@ -2,9 +2,9 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '549f0adfdab4';
+const VERSION = 'd17d76a5e0cf';
 const FILES = {
-  'app/app.css': 'sha256-M6eWigJmFhuHtt1yLuKqYbAnxVBHs6vfDdFqHM91dNs=',
+  'app/app.css': 'sha256-sIYDC0FPqAkiyPWJJEUfAoe62ZqAQfk9WmQBjcCqMeM=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
   'app/backup.js': 'sha256-CgCiH01MAd6oncUv/YC6VbHtgks+L+ES/m+u85WToi0=',
   'app/band-box.js': 'sha256-pbNDKdZCOTBHp6qHKHOQyEdJ/B6+JoA+y5AAuLf26k8=',
@@ -15,7 +15,7 @@ const FILES = {
   'app/lessons.js': 'sha256-u/vmWE+imyQhMIaXndF5pQUBWd4KlRULOKoM+owlZ3E=',
   'app/log-form.js': 'sha256-uxlz4rXvoi2gKg0b8hhtY7gniE2WZ13+lbEh9XiNwsY=',
   'app/main.js': 'sha256-WqfJfx9qmCWTEa9C4HCRhEzH9jEwLRQtg9NR+2tQPgI=',
-  'app/neck-parts.js': 'sha256-2nRz98Sb/KhQ6EMl/neqxsh9vNLCoV4FGSzXT71FcyU=',
+  'app/neck-parts.js': 'sha256-ENKsvJRbldKH5gkxQqfxhKMu13iyWy2YQkYstMsZf0o=',
   'app/path.js': 'sha256-doKFK8Utz7Hrn0y1JiebxLwHPEsmTI/q8fkoz0Cs9jw=',
   'app/practice.js': 'sha256-6rCYfha48gdjAWTegLk8P+A+JVmkK4KT+kT2uXTtWj0=',
   'app/progress-parts.js': 'sha256-mXTo0Hh7ost/9/mdVmQiZvp96sXmPpxlRwpPGzw8Q8M=',

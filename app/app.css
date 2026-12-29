@@ -225,6 +225,8 @@ button.mark[aria-pressed="true"] { color: var(--on-primary); }
 .key { gap: 4px 18px; margin-top: auto; padding-top: 10px; font-size: 16px; }
 .key-entry { display: inline-flex; align-items: center; gap: 8px; }
 .key .dot { width: 20px; height: 20px; }
+.tab-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin-bottom: 4px; }
+.panel .tab-head h3, .tab-head .key { margin: 0; padding: 0; }
 
 .tab-area { grid-area: tab; display: flex; flex-direction: column; container-type: inline-size; }
 .tab {
@@ -335,10 +337,12 @@ textarea {
 
 /* Tablet in portrait */
 @media (min-width: 900px) {
-  :root { --control: 52px; --string-gap: 58px; --dot: 46px; --dot-text: 19px; --clock: 120px; }
+  :root { --control: 52px; --string-gap: 53px; --dot: 46px; --dot-text: 19px; --clock: 120px; }
   main { padding-inline: 20px; }
-  .practice { grid-template: "head head" auto "timer timer" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
-  .jam { grid-template: "head head" auto "neck neck" auto "controls tab" auto "pulse pulse" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  /* Today and Jam share their rows and columns, so the neck, the panels and the player never move between them. */
+  .practice, .jam { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(71px, auto) 204px auto minmax(388px, auto) auto; }
+  .practice { grid-template-areas: "head head" "timer timer" "neck neck" "controls tab" "pulse pulse"; }
+  .jam { grid-template-areas: "head head" "head head" "neck neck" "controls tab" "pulse pulse"; }
   .jam h2 { font-size: 36px; }
   .bars:not(.long) li { font-size: 60px; }
   .timer-top { display: flex; justify-content: space-between; align-items: center; }
@@ -363,14 +367,14 @@ textarea {
 @media (min-width: 1100px) and (min-height: 640px) and (orientation: landscape) {
   :root {
     --control: 50px;
-    /* Whatever height is left after everything else on Today. */
-    --string-gap: clamp(44px, calc((100dvh - 570px) / 6), 76px);
+    /* Whatever height is left after everything else on Today and Jam. */
+    --string-gap: clamp(44px, calc((100dvh - 571px) / 6), 76px);
     --dot: 44px;
     --clock: 84px;
   }
-  .bars { flex: 0 1 700px; }
-  /* The same for Jam, which has no timer. */
-  #view-jam { --string-gap: clamp(44px, calc((100dvh - 546px) / 6), 84px); --dot: min(calc(var(--string-gap) - 8px), 56px); --dot-text: 21px; }
+  .bars { flex: 0 1 700px; height: 100%; }
+  /* Room for the longest title, "Jam in G♯ minor", so the buttons beside it stay put. */
+  .jam h2 { flex: 0 0 250px; white-space: nowrap; }
 
   body { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
   .dock {
@@ -390,8 +394,9 @@ textarea {
   main { grid-area: 1 / 2; padding: calc(12px + env(safe-area-inset-top)) 20px 12px 12px; }
 
   .practice, .jam { gap: 12px 16px; }
-  .practice { grid-template: "head timer timer" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
-  .jam { grid-template: "head head head" auto "neck neck neck" auto "controls tab pulse" 1fr / 570px minmax(0, 1fr) 296px; min-height: calc(100dvh - 24px); }
+  .practice, .jam { grid-template-columns: 570px minmax(0, 1fr) 296px; grid-template-rows: 152px auto 1fr; min-height: calc(100dvh - 24px); }
+  .practice { grid-template-areas: "head timer timer" "neck neck neck" "controls tab pulse"; }
+  .jam { grid-template-areas: "head head head" "neck neck neck" "controls tab pulse"; }
   .practice-head { align-self: center; }
   .practice-head h2 { font-size: 36px; }
   .practice-head .row { flex-wrap: nowrap; }
@@ -401,6 +406,7 @@ textarea {
   .lesson-list { position: sticky; top: 12px; height: calc(100dvh - 24px); overflow-y: auto; padding-right: 8px; }
   .lesson-list ol { grid-template-columns: 1fr; }
   #view-library { --string-gap: 48px; --dot: 40px; }
+  .controls { padding-block: 12px; gap: 8px; }
   .controls fieldset:last-child .row { flex-wrap: nowrap; }
   .controls fieldset:last-child .choice { flex: 1 1 auto; }
   .controls fieldset:last-child .choice span { display: flex; padding: 0 6px; }
@@ -414,4 +420,7 @@ textarea {
   .practice-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
   .practice-head .row { grid-area: 1 / 2 / 3; margin-top: 0; }
   .metronome { padding-block: 10px; }
+  /* Room for the longest caption, so the neck stays put. */
+  .practice .neck-head, .jam .neck-head { min-height: 64px; }
+  .practice .neck-head h3, .jam .neck-head h3 { font-size: 19px; }
 }

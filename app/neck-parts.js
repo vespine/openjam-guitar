@@ -59,9 +59,8 @@ export function neckParts({ onChange }) {
       }));
 
     tab.replaceChildren(
-      el('h3', {}, pick === 'all' ? 'Tab' : pickLabel(pick)),
-      model.tab ? tabBlock(model.tab) : el('p', { className: 'muted' }, `Pick a ${mode === 'chord' ? 'shape' : 'box'} to see its tab.`),
-      dotKey(mode));
+      el('div', { className: 'tab-head' }, el('h3', {}, pick === 'all' ? 'Tab' : pickLabel(pick)), dotKey(mode)),
+      model.tab ? tabBlock(model.tab) : el('p', { className: 'muted' }, `Pick a ${mode === 'chord' ? 'shape' : 'box'} to see its tab.`));
   }
 
   return { neck, controls, tab, draw };
