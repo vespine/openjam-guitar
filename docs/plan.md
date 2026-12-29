@@ -50,6 +50,19 @@ the order E, A, G, D, C, then F, B flat and minor keys.
 | v0.5 | Classical module: arpeggio studies, notation via alphaTab | A month of real use |
 | v0.6 | Open to everyone: contributor guide, schema docs, CI validator | |
 
+## Maybe later
+
+**MIDI out**, so the band can play through your own gear. An optional extra: the built-in band stays the default, because
+Safari and Firefox for Android have no Web MIDI, and Android's own synth doesn't seem to be open to web apps.
+
+1. Test first: a hidden page that lists the MIDI devices the tablet sees and plays a beat through one. Stop here if it's unreliable.
+2. "This tablet" or a MIDI device in the band settings, going back to the tablet if it's unplugged.
+3. Drums, bass and chords on separate channels. USB first; Bluetooth is looser, and Wi-Fi needs another app.
+4. Lights and Follow timed to the MIDI, which skips the tablet's sound delay (about 430 ms).
+5. Stop must never leave a note hanging.
+
+Smaller alternative: save a progression as a MIDI file.
+
 ## Decisions
 
 | Area | Choice |
