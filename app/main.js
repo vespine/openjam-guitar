@@ -20,7 +20,9 @@ async function route() {
       views[name].leave?.();
     }
   }
+  // On a tablet in landscape only `main` scrolls. Elsewhere it's the whole page.
   scrollTo(0, 0);
+  document.querySelector('main').scrollTop = 0;
   const section = document.getElementById(`view-${current}`);
   try {
     await views[current].render(section);

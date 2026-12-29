@@ -368,7 +368,7 @@ textarea {
   :root {
     --control: 50px;
     /* Whatever height is left after everything else on Today and Jam. */
-    --string-gap: clamp(42px, calc((100dvh - 571px) / 6), 76px);
+    --string-gap: clamp(42px, calc((100cqh - 547px) / 6), 76px);
     --dot: min(44px, calc(var(--string-gap) - 2px));
     --clock: 84px;
   }
@@ -376,13 +376,19 @@ textarea {
   /* Room for the longest title, "Jam in G♯ minor", so the buttons beside it stay put. */
   .jam h2 { flex: 0 0 250px; white-space: nowrap; }
 
-  body { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+  /* The app fills the space between the tablet's own bars. Only `main` scrolls, so the menu and the update notice stay on screen. */
+  html { overflow: hidden; }
+  body {
+    position: fixed;
+    inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    min-height: 0;
+    display: grid;
+    grid-template: minmax(0, 1fr) / 104px minmax(0, 1fr);
+  }
   .dock {
     grid-area: 1 / 1;
-    top: 0;
-    bottom: auto;
-    height: 100dvh;
-    padding: calc(12px + env(safe-area-inset-top)) 6px 12px 12px;
+    position: static;
+    padding: 12px 6px 12px 12px;
     border-top: 0;
     display: flex;
     flex-direction: column;
@@ -391,10 +397,11 @@ textarea {
   nav { order: -1; grid-template-columns: 1fr; }
   nav a { min-height: 76px; }
   #update { flex-direction: column; margin: 0; text-align: center; line-height: 1.2; }
-  main { grid-area: 1 / 2; padding: calc(12px + env(safe-area-inset-top)) 20px 12px 12px; }
+  /* `100cqh` is the height inside its padding. */
+  main { grid-area: 1 / 2; padding: 12px 20px 12px 12px; overflow-y: auto; overscroll-behavior: none; container-type: size; }
 
   .practice, .jam { gap: 12px 16px; }
-  .practice, .jam { grid-template-columns: 570px minmax(0, 1fr) 296px; grid-template-rows: 152px auto 1fr; min-height: calc(100dvh - 24px); }
+  .practice, .jam { grid-template-columns: 570px minmax(0, 1fr) 296px; grid-template-rows: 152px auto 1fr; min-height: 100cqh; }
   .practice { grid-template-areas: "head timer timer" "neck neck neck" "controls tab pulse"; }
   .jam { grid-template-areas: "head head head" "neck neck neck" "controls tab pulse"; }
   .practice-head { align-self: center; }
@@ -403,7 +410,7 @@ textarea {
   .progress { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* The list stays put on the left while the lesson scrolls. */
   .library { grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
-  .lesson-list { position: sticky; top: 12px; height: calc(100dvh - 24px); overflow-y: auto; padding-right: 8px; }
+  .lesson-list { position: sticky; top: 12px; height: 100cqh; overflow-y: auto; padding-right: 8px; }
   .lesson-list ol { grid-template-columns: 1fr; }
   #view-library { --string-gap: 48px; --dot: 40px; }
   .controls { padding-block: 12px; gap: 8px; }
