@@ -2,9 +2,9 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = 'b3063336cbef';
+const VERSION = '0208912155df';
 const FILES = {
-  'app/app.css': 'sha256-QcsgoGUmMLkDlBEnShOEYhOgwE8gSMWs2rDUvn5A9AA=',
+  'app/app.css': 'sha256-n/Acr1W8vQwFq4aclwXQAhA3+84vnXheGe20jd6UCm8=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
   'app/backup.js': 'sha256-y4zKfbUTc1bLgsEHdaEsoveFvFXSGr2VOhKq9EqY+rA=',
   'app/band-box.js': 'sha256-pbNDKdZCOTBHp6qHKHOQyEdJ/B6+JoA+y5AAuLf26k8=',
@@ -14,7 +14,7 @@ const FILES = {
   'app/dom.js': 'sha256-EQjd58vYQzMdofHD2gFBPX95zLb4AsBkFLN0D6SW4dI=',
   'app/follow.js': 'sha256-XsvN5IR2TA+4lxPFXzQhcgJsYuR9CQvQ1uCH/nLRMHQ=',
   'app/lesson-box.js': 'sha256-el2414RE0AfeAbpgwFv3Xop5UO4Tz+GZfteVUiQ7OH0=',
-  'app/lesson-parts.js': 'sha256-F9Zp1wdT4YftCYmaqkuHWEAO2iHsWBj/lLCA8wl2tPE=',
+  'app/lesson-parts.js': 'sha256-0o/FXWoxUMIvGrQi6yuInLKW1HQ6HqeMeq8elqnNwqo=',
   'app/lessons.js': 'sha256-gwsH5pFc8W604eERwX7SrGHekhyk4KPCfi0wljkCN8k=',
   'app/log-form.js': 'sha256-uxlz4rXvoi2gKg0b8hhtY7gniE2WZ13+lbEh9XiNwsY=',
   'app/main.js': 'sha256-nZNWwdGT5ejMV4Jk2oPCedj1v3EfZo6/+2lOV/Gj/+w=',
@@ -26,7 +26,7 @@ const FILES = {
   'app/progression-box.js': 'sha256-kc4QHgc9LnG/vomDxc44suzApV13baSJ1dCJyFmTlG0=',
   'app/router.js': 'sha256-MPMwH6ZwU8wnICKp/alY5JHoqryTb7WEXof+1dNcKw4=',
   'app/session-text.js': 'sha256-SCiX+hk9acNu+CqKFAZnRGg8Q64Nk2Z9q14OtGzuiZs=',
-  'app/steps.js': 'sha256-GhdXekD/LJxW/bQAbSdI2ODW3FDZJARv+xHBeHVAFCY=',
+  'app/steps.js': 'sha256-U/+jLdpuopPx1ZFeQIEvATaM/l3Bn6BDqn7E/IT6WPU=',
   'app/storage.js': 'sha256-RE5eurnACOg7wueHtD7m2CxE3SxAs2pRCBT4Z0dMMkk=',
   'app/themes.css': 'sha256-5R3eE9Kdk83nK6waYflpeU12QF/Kcc6csSkEyX32KzU=',
   'app/turns.js': 'sha256-5GPO9CZF4yWJxHS18liZMahWaQUAgKj9fxUIZo6t/wI=',
@@ -75,7 +75,7 @@ const FILES = {
   'modules/jam/lessons/jam-dm-3.json': 'sha256-KV+qdN2uKE0EoSHUOmJpwy6MJMjmFM32ici7iFyVVXQ=',
   'modules/jam/lessons/jam-dm-4.json': 'sha256-rqI8W7BbPc7YFaHhVdmVOhS9nk5KH8i7xso1EQuE3Ew=',
   'modules/jam/lessons/jam-e-1.json': 'sha256-dyWR6VdOUjsC4q7h1i4UjAGtxiWn4gzEqCRd3hjaEOA=',
-  'modules/jam/lessons/jam-e-2.json': 'sha256-GIUuulJWhebliIwPtKB9v5ZfvhBFfgv5fphC7rzMzsE=',
+  'modules/jam/lessons/jam-e-2.json': 'sha256-xRoPe6SvxhiqY27OJ8TO0Lmw0fV+NHrw1kAMpKUf1Ds=',
   'modules/jam/lessons/jam-e-3.json': 'sha256-lEDekySyugypqHhWnpVpiNLY+MreRylM3yFmQpIb7rw=',
   'modules/jam/lessons/jam-e-4.json': 'sha256-3sQkdhN607lkx+VHIATdnPEaF2q4G89B/4hVF/cCy0w=',
   'modules/jam/lessons/jam-em-1.json': 'sha256-EGJ0TN0Ib7FsnTPZ/xMYOOem5JfTRb/i/KYGrVGHBAE=',

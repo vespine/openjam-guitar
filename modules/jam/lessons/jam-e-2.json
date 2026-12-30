@@ -16,8 +16,8 @@
         }
       },
       {
-        "text": "Still open chords, but only the three thinnest strings: E, C♯m, A, B. In a band, the bass covers the low notes.",
-        "strum": "D-D-D-D-",
+        "text": "Open chords in a new order: E, C♯m, A, B. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
+        "strum": "L-H-L-H-",
         "seconds": 60,
         "band": {
           "sound": "bass",

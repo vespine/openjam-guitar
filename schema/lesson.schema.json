@@ -17,7 +17,7 @@
       "additionalProperties": false,
       "properties": {
         "text": { "type": "string", "minLength": 1 },
-        "strum": { "type": "string", "pattern": "^[DU-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing. Such as D-DU-UDU." },
+        "strum": { "type": "string", "pattern": "^[DULH-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing, L down on the thick (low) strings, H down on the thin (high) ones. Such as D-DU-UDU." },
         "startBpm": { "type": "integer", "minimum": 30, "maximum": 260 },
         "steps": {
           "type": "array",
@@ -30,7 +30,7 @@
             "additionalProperties": false,
             "properties": {
               "text": { "type": "string", "minLength": 1 },
-              "strum": { "type": "string", "pattern": "^[DU-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing. Such as D-DU-UDU." },
+              "strum": { "type": "string", "pattern": "^[DULH-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing, L down on the thick (low) strings, H down on the thin (high) ones. Such as D-DU-UDU." },
               "seconds": { "type": "integer", "minimum": 30, "maximum": 240 },
               "band": {
                 "type": "object",
@@ -68,7 +68,7 @@
         "additionalProperties": false,
         "properties": {
           "text": { "type": "string", "minLength": 1 },
-          "strum": { "type": "string", "pattern": "^[DU-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing. Such as D-DU-UDU." },
+          "strum": { "type": "string", "pattern": "^[DULH-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing, L down on the thick (low) strings, H down on the thin (high) ones. Such as D-DU-UDU." },
           "seconds": { "type": "integer", "minimum": 30, "maximum": 240 },
           "band": {
             "type": "object",
@@ -90,7 +90,7 @@
       "additionalProperties": false,
       "properties": {
         "text": { "type": "string", "minLength": 1 },
-        "strum": { "type": "string", "pattern": "^[DU-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing. Such as D-DU-UDU." },
+        "strum": { "type": "string", "pattern": "^[DULH-]{8}$", "description": "One bar, as 1 and 2 and 3 and 4 and: D down, U up, - nothing, L down on the thick (low) strings, H down on the thin (high) ones. Such as D-DU-UDU." },
         "band": {
           "type": "object",
           "description": "What the band plays. Without it, just the pulse.",

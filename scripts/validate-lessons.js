@@ -11,7 +11,7 @@ import { hasChords } from '../tools/arranger.js';
 
 const DRILL_SECONDS = 180;
 const FOCUS_SECONDS = 300;
-const STRUM = /^([D-][U-]){4}$/; // down on the beat, up in between
+const STRUM = /^([DLH-][U-]){4}$/; // down on the beat, up in between
 const readJson = (...path) => JSON.parse(readFileSync(join(...path), 'utf8'));
 const schema = (name) => readJson(import.meta.dirname, '../schema', `${name}.schema.json`);
 const LESSON = schema('lesson');
@@ -83,7 +83,7 @@ export function checkLesson(lesson) {
   if (steps && (text || drillBand || drillStrum)) found.push('drill with steps should not have its own text or band');
   for (const { band, strum } of [...drillSteps(lesson), ...lesson.steps, lesson.apply]) {
     if (strum && !STRUM.test(strum)) found.push(`strum ${strum} should go down on the beat and up in between`);
-    if (strum && !/[DU]/.test(strum)) found.push(`strum ${strum} has no strums`);
+    if (strum && /^-+$/.test(strum)) found.push(`strum ${strum} has no strums`);
     if (!band) continue;
     if (hasChords(band.sound) !== Boolean(band.chords)) found.push(`band with ${band.sound} should ${band.chords ? 'not ' : ''}have chords`);
     for (const name of band.chords ?? []) {

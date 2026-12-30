@@ -70,6 +70,8 @@ test('a drill has either one job or several that fill its 3 minutes', () => {
 test('strumming patterns go down on the beat and up in between', () => {
   const strum = (pattern) => problems({ apply: { text: 'Jam.', strum: pattern } });
   assert.equal(strum('D-DU-UDU'), '');
+  assert.equal(strum('L-H-L-HU'), '', 'thick (low) and thin (high) strings');
+  assert.match(strum('DL-U-UDU'), /should go down on the beat/);
   assert.match(strum('DDDU-UDU'), /strum DDDU-UDU should go down on the beat and up in between/);
   assert.match(strum('D-D'), /does not look right/);
   assert.match(strum('--------'), /strum -------- has no strums/);

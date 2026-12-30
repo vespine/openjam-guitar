@@ -178,7 +178,8 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
 /** One bar of a strumming pattern: arrows over the count. */
 export function strumRow(strum) {
   const beats = strumBeats(strum);
-  const spoken = beats.filter(([, way]) => way).map(([count, way]) => `${count} ${way}`).join(', ');
+  const words = { thick: 'down on the thick strings', thin: 'down on the thin strings' };
+  const spoken = beats.filter(([, way]) => way).map(([count, way]) => `${count} ${words[way] ?? way}`).join(', ');
   return el('div', { className: 'strum', role: 'img', ariaLabel: `Strum: ${spoken}` },
     ...beats.map(([count, way]) => el('span', { className: way ?? 'rest' },
       el('span', { className: 'arrow' }), count === 'and' ? '&' : count)));

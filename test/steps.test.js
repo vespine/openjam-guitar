@@ -27,4 +27,5 @@ test('a drill is one job for all 3 minutes, or several shorter ones', () => {
 test('a strumming pattern, beat by beat', () => {
   assert.deepEqual(strumBeats('D-DU-UDU'), [
     ['1', 'down'], ['and', null], ['2', 'down'], ['and', 'up'], ['3', null], ['and', 'up'], ['4', 'down'], ['and', 'up']]);
+  assert.deepEqual(strumBeats('L-H-----').slice(0, 3), [['1', 'thick'], ['and', null], ['2', 'thin']]);
 });

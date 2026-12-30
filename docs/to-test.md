@@ -20,7 +20,8 @@ Tap the lesson's name on Today and pick one. Start the 10-minute session, and ta
 
 ## New drills, in the four E lessons
 - [ ] ★ **Key of E: the chords.** The drill has a new job each minute. Is it less boring? Is a minute long enough for each?
-- [ ] Are the strumming arrows easy to read while you play?
+- [ ] Are the strumming arrows easy to read while you play? Do they stay put between steps?
+- [ ] **Key of E: one zone**, drill 2: thick strings, then thin. Is it clear which strings to hit?
 - [ ] **Jam in E** is now a short song with a verse and a chorus. Can you hear which one you're in?
 
 ## Session timer

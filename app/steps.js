@@ -21,9 +21,10 @@ export function pageAt(lesson, { part, elapsed }) {
   return part === 1 ? `step-${stepAt(lesson.steps, elapsed)}` : 'apply';
 }
 
-/** A strumming pattern such as 'D-DU-UDU' as [count, 'down', 'up' or null], two for each beat. */
+/** A strumming pattern such as 'D-DU-UDU' as [count, way], two for each beat. The way is 'down', 'up', 'thick' or 'thin'
+    for down on only those strings, or null. */
 export function strumBeats(strum) {
-  return [...strum].map((each, i) => [i % 2 ? 'and' : String(i / 2 + 1), { D: 'down', U: 'up' }[each] ?? null]);
+  return [...strum].map((each, i) => [i % 2 ? 'and' : String(i / 2 + 1), { D: 'down', U: 'up', L: 'thick', H: 'thin' }[each] ?? null]);
 }
 
 /** A length in words: '30 seconds', '1½ min'. */
