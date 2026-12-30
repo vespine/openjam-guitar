@@ -1,0 +1,99 @@
+// The notes on each string, to look up or play along the neck.
+
+import { awake } from '../awake.js';
+import { openBandSettings } from '../band-box.js';
+import { choices } from '../choices.js';
+import { el } from '../dom.js';
+import { dotKey } from '../neck-parts.js';
+import { getSettings, save } from '../storage.js';
+import { SOUNDS } from '../../tools/arranger.js';
+import { NOTES_SHOWN, fretboard, pickString, stringsModel } from '../../tools/fretboard.js';
+import { metronomePanel } from '../../tools/metronome.js';
+import { tabBlock } from '../../tools/tab.js';
+import { STRINGS, noteOf, pitchAt } from '../../theory/notes.js';
+
+const START_BPM = 60;
+const SHOWS = Object.keys(NOTES_SHOWN);
+
+let page;
+
+export const leave = () => page?.player.stop();
+
+export async function render(section) {
+  const settings = await getSettings();
+  page ??= notesPage(section, settings);
+  page.player.metronome.tune(settings);
+  page.draw();
+}
+
+function notesPage(section, settings) {
+  let strings = STRINGS.flatMap((_, string) => (settings.notesStrings & (1 << string) ? [string] : []));
+  let show = SHOWS[settings.notesShow];
+  const keep = (changes) => save({ settings: changes }).catch(console.error);
+
+  // Until there's a key, the pulse is tuned to the lowest string on show.
+  const home = () => pitchAt(strings[0], 0);
+  const player = metronomePanel({
+    id: 'notes',
+    bpm: START_BPM,
+    note: home,
+    key: () => noteOf(home()),
+    backing: () => ({ sound: 'drums' }),
+    level: SOUNDS[settings.notesLevel],
+    onLevel: (level) => keep({ notesLevel: SOUNDS.indexOf(level) }),
+    onChord: () => {},
+    onRunning: (on) => awake.set('notes', on),
+    onSettings: () => openBandSettings(player),
+  });
+
+  const pickButton = (value, ariaLabel, ...text) => el('button', {
+    type: 'button',
+    ariaLabel,
+    onclick: () => {
+      strings = pickString(strings, value);
+      keep({ notesStrings: strings.reduce((bits, string) => bits | (1 << string), 0) });
+      draw();
+    },
+  }, ...text);
+  const stringButtons = STRINGS.map((name, string) => pickButton(string, `String ${6 - string}, ${name}`,
+    el('span', { className: 'chord-number' }, String(6 - string)), name));
+  const allButton = pickButton('all', 'All strings', 'All');
+
+  const title = el('h3');
+  const boardArea = el('div');
+  const controls = el('div', { className: 'panel controls' });
+  const tab = el('div', { className: 'panel tab-area' });
+
+  function change(changes) {
+    ({ show = show } = changes);
+    keep({ notesShow: SHOWS.indexOf(show) });
+    draw();
+    controls.querySelector('[name="notes-show"]:checked').focus({ preventScroll: true });
+  }
+
+  function draw() {
+    const model = stringsModel({ strings, show });
+    stringButtons.forEach((button, string) => { button.ariaPressed = String(strings.includes(string)); });
+    allButton.ariaPressed = String(strings.length === STRINGS.length);
+    title.textContent = model.title;
+    boardArea.replaceChildren(fretboard(model));
+    controls.replaceChildren(choices({
+      legend: 'Show', name: 'notes-show', value: show,
+      options: SHOWS.map((value) => [value, NOTES_SHOWN[value]]),
+      onPick: (value) => change({ show: value }),
+    }));
+    tab.replaceChildren(
+      el('div', { className: 'tab-head' }, el('h3', {}, 'Tab'), dotKey(show === 'plain' ? { chord: 'Plain note' } : { chord: 'Plain note', extra: 'Sharp' })),
+      ...(model.tab
+        ? [tabBlock(model.tab), el('p', { className: 'muted' }, 'Play up to fret 12, then back down.')]
+        : [el('p', { className: 'muted' }, 'Pick one string to see its tab.')]));
+    player.refresh();
+  }
+
+  section.replaceChildren(el('div', { className: 'jam notes' },
+    el('div', { className: 'jam-head' }, el('h2', {}, 'Notes'),
+      el('div', { className: 'string-buttons', role: 'group', ariaLabel: 'Strings to show' }, ...stringButtons, allButton)),
+    el('div', { className: 'neck-area' }, el('div', { className: 'neck-head' }, title), boardArea),
+    controls, tab, player.panel));
+  return { player, draw };
+}

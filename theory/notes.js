@@ -26,6 +26,12 @@ export function pitchClass(name) {
   return wrap(LETTER_PITCH[LETTERS.indexOf(match[1])] + shift);
 }
 
+/** A note's name without a key: a plain letter, or a sharp. */
+export function noteOf(pc) {
+  const letter = LETTER_PITCH.indexOf(pc);
+  return letter < 0 ? `${LETTERS[LETTER_PITCH.indexOf(pc - 1)]}♯` : LETTERS[letter];
+}
+
 export function pitchAt(string, fret) {
   return wrap(OPEN[string] + fret);
 }

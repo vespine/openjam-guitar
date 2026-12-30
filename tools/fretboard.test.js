@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { neckModel, voicingModel } from './fretboard.js';
+import { pickString, stringsModel, neckModel, voicingModel } from './fretboard.js';
 import { pitchClass } from '../theory/notes.js';
 import { numbersFor, progressionIn } from './progressions.js';
 
@@ -144,4 +144,41 @@ test('every chord the band can play has somewhere to land in the pentatonic that
       }
     }
   }
+});
+
+const onString = (model, string) => model.cells[string].flatMap((cell, fret) => (cell ? [`${fret} ${cell.note}`] : [])).join(', ');
+
+test('the plain notes of a string, open to fret 15', () => {
+  const low = stringsModel({ strings: [0], show: 'plain' });
+  assert.equal(onString(low, 0), '0 E, 1 F, 3 G, 5 A, 7 B, 8 C, 10 D, 12 E, 13 F, 15 G');
+  assert.equal(onString(low, 1), '', 'the other strings are empty');
+  assert.equal(onString(stringsModel({ strings: [4], show: 'plain' }), 4), '0 B, 1 C, 3 D, 5 E, 6 F, 8 G, 10 A, 12 B, 13 C, 15 D');
+  assert.ok(low.cells[0].filter(Boolean).every(({ kind }) => kind === 'chord'));
+});
+
+test('all the notes of a string, with the sharps told apart', () => {
+  const { cells } = stringsModel({ strings: [1], show: 'all' });
+  assert.equal(cells[1].map(({ note }) => note).join(' '), 'A A♯ B C C♯ D D♯ E F F♯ G G♯ A A♯ B C');
+  assert.deepEqual([cells[1][0].kind, cells[1][1].kind], ['chord', 'extra']);
+});
+
+test('the strings are named, and one on its own has a tab up to fret 12', () => {
+  const model = (...strings) => stringsModel({ strings, show: 'plain' });
+  assert.equal(model(0).title, 'Low E string · plain notes');
+  assert.equal(model(5).title, 'High e string · plain notes');
+  assert.equal(model(0, 1).title, 'Low E and A strings · plain notes');
+  assert.equal(model(1, 2, 3).title, 'A, D and G strings · plain notes');
+  assert.equal(model(0, 1, 2, 3, 4, 5).title, 'All strings · plain notes');
+  assert.match(model(0).tab, /^E\|-0--1--3--5--7--8--10--12--\|$/m);
+  assert.equal(model(0, 1).tab, null);
+});
+
+test('tapping strings adds and removes them, but never leaves none', () => {
+  assert.deepEqual(pickString([0], 1), [0, 1]);
+  assert.deepEqual(pickString([1], 0), [0, 1], 'low to high');
+  assert.deepEqual(pickString([0, 1], 0), [1]);
+  assert.deepEqual(pickString([2], 2), [2]);
+  assert.deepEqual(pickString([2], 'all'), [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(pickString([0, 1, 2, 3, 4, 5], 3), [3], 'from all of them, just that one');
+  assert.deepEqual(pickString([0, 1, 2, 3, 4, 5], 'all'), [0]);
 });

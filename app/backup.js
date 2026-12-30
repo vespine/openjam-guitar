@@ -1,6 +1,7 @@
 // The export file: building it, and checking one before anything is imported.
 
 import { SOUNDS } from '../tools/arranger.js';
+import { NOTES_SHOWN } from '../tools/fretboard.js';
 import { PROGRESSIONS, isProgression } from '../tools/progressions.js';
 import { arePresets, BAND_HIGHEST, PRESETS } from '../tools/band-settings.js';
 
@@ -16,6 +17,9 @@ const SETTINGS = {
   jamProgression: [0, PROGRESSIONS.length], // the last is your own
   neckFollow: [0, 1], // whether a lesson's neck follows the band's chords
   jamFollow: [0, 1],
+  notesStrings: [1, 63], // one bit for each string, low E first
+  notesShow: [0, Object.keys(NOTES_SHOWN).length - 1],
+  notesLevel: [0, SOUNDS.length - 1],
   bandPreset: [0, PRESETS - 1],
   ...Object.fromEntries(Object.entries(BAND_HIGHEST).map(([key, highest]) => [key, [0, highest]])),
 };

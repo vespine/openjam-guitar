@@ -148,7 +148,7 @@ export function neckParts({ keyChord, following, onChange, onFollow }) {
       input.disabled = isShape && !shapeNamed(input.value);
     }
     tab.replaceChildren(
-      el('div', { className: 'tab-head' }, el('h3', {}, pick === 'all' ? 'Tab' : pickLabel(pick)), dotKey(mode)),
+      el('div', { className: 'tab-head' }, el('h3', {}, pick === 'all' ? 'Tab' : pickLabel(pick)), dotKey({ root: 'Root', chord: 'Chord note', ...(MODES[mode].extra.length && { extra: 'Extra note' }) })),
       model.tab ? tabBlock(model.tab) : el('p', { className: 'muted' }, `Pick a ${isChord ? 'shape' : 'box'} to see its tab.`));
   }
 
@@ -170,10 +170,8 @@ export function neckParts({ keyChord, following, onChange, onFollow }) {
   };
 }
 
-function dotKey(mode) {
-  const entry = (kind, text) => el('span', { className: 'key-entry' }, el('span', { className: `dot ${kind}` }), text);
-  return el('div', { className: 'row muted key' },
-    entry('root', 'Root'),
-    entry('chord', 'Chord note'),
-    ...(MODES[mode].extra.length ? [entry('extra', 'Extra note')] : []));
+/** What each kind of dot on the neck means, such as { root: 'Root' }. */
+export function dotKey(kinds) {
+  return el('div', { className: 'row muted key' }, ...Object.entries(kinds).map(([kind, text]) => (
+    el('span', { className: 'key-entry' }, el('span', { className: `dot ${kind}` }), text))));
 }

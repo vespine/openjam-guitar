@@ -4,7 +4,7 @@ import { el } from '../app/dom.js';
 import { BOXES, boxNotes, boxShape, boxWindows } from '../theory/boxes.js';
 import { SHAPES, chordShape, fretRange, parseFrets, shapeOf, shapeVoicing, shapeWindows, shapesOf } from '../theory/caged.js';
 import { chordNotes, keyName, parseChord } from '../theory/keys.js';
-import { INTERVALS, LAST_FRET, STRINGS, noteAbove, pitchAt, pitchClass } from '../theory/notes.js';
+import { INTERVALS, LAST_FRET, STRINGS, noteAbove, noteOf, pitchAt, pitchClass } from '../theory/notes.js';
 import { chordTab, scaleTab } from './tab.js';
 
 export const MODES = {
@@ -108,6 +108,39 @@ export function voicingModel({ name, frets, fingers }, pick = frets ? shapeOf(fr
   const windows = places.map((place) => fretRange(place.frets));
   const title = `${name} chord${pick === 'all' ? '' : ` · ${pickLabel(pick)}`}`;
   return { cells, marks, windows, pick, title, caption: title + (windows.length ? `, ${fretsText(windows)}` : ''), tab: places.length ? chordTab([[name, places[0].frets]]) : null };
+}
+
+/** What the strings can show. */
+export const NOTES_SHOWN = { plain: 'Plain notes', all: 'All notes' };
+const OCTAVE = 12;
+
+/** The neck with the notes of some strings on it, and nothing on the others. One string on its own has a tab, up to fret 12. */
+export function stringsModel({ strings, show }) {
+  const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
+    if (!strings.includes(string)) return null;
+    const note = noteOf(pitchAt(string, fret));
+    const plain = note.length === 1;
+    return plain || show === 'all' ? { note, kind: plain ? 'chord' : 'extra' } : null;
+  }));
+  const title = `${stringsText(strings)} · ${NOTES_SHOWN[show].toLowerCase()}`;
+  const frets = cells[strings[0]].flatMap((cell, fret) => (cell && fret <= OCTAVE ? [fret] : []));
+  const tab = strings.length === 1 ? scaleTab(frets.map((fret) => [strings[0], fret])) : null;
+  return { cells, marks: {}, windows: [], title, caption: title, tab };
+}
+
+function stringsText(strings) {
+  if (strings.length === STRINGS.length) return 'All strings';
+  const names = strings.map((string) => ({ 0: 'Low E', 5: 'High e' }[string] ?? STRINGS[string]));
+  return `${names.join(', ').replace(/, (?=[^,]*$)/, ' and ')} string${names.length > 1 ? 's' : ''}`;
+}
+
+/** The strings on show after tapping one, or 'all'. From all of them, a tap picks just that one. There's always at least one. */
+export function pickString(strings, tapped) {
+  const isAll = strings.length === STRINGS.length;
+  if (tapped === 'all') return isAll ? [0] : STRINGS.map((_, string) => string);
+  if (isAll) return [tapped];
+  if (!strings.includes(tapped)) return [...strings, tapped].sort((a, b) => a - b);
+  return strings.length > 1 ? strings.filter((string) => string !== tapped) : strings;
 }
 
 const fretsText = (windows) => `frets ${windows.map(([first, last]) => `${first} to ${last}`).join(' and ')}`;

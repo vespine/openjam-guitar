@@ -4,7 +4,7 @@ import { BAND_DEFAULTS } from '../tools/band-settings.js';
 
 const DB_NAME = 'openjam-guitar';
 const DB_VERSION = 1;
-const DEFAULT_SETTINGS = { weeklyTarget: 3, pulseNote: 4, bandLevel: 3, jamLevel: 3, jamProgression: 0, neckFollow: 1, jamFollow: 1, ...BAND_DEFAULTS };
+const DEFAULT_SETTINGS = { weeklyTarget: 3, pulseNote: 4, bandLevel: 3, jamLevel: 3, jamProgression: 0, neckFollow: 1, jamFollow: 1, notesStrings: 1, notesShow: 0, notesLevel: 0, ...BAND_DEFAULTS };
 
 let opening;
 

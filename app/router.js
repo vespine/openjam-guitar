@@ -1,4 +1,4 @@
-export const VIEWS = ['today', 'jam', 'log', 'library'];
+export const VIEWS = ['today', 'jam', 'notes', 'log', 'library'];
 
 export function viewFromHash(hash) {
   const name = hash.slice(1);
