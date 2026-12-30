@@ -132,8 +132,8 @@ function practicePage({ section, settings, sessions, modules }) {
 
   // The Jam tab starts from this lesson too.
   const pick = lessonPick(lesson);
-  // Jam names a minor chord's shapes by their letter.
-  changePractice({ pc: key, mode: lesson.neck.show, pick: lesson.neck.shape ? pick[0] : pick, lessonMinor: isMinor(lesson) });
+  // Jam and Notes start in the lesson's key. Jam names a minor chord's shapes by their letter.
+  changePractice({ pc: key, mode: lesson.neck.show, pick: lesson.neck.shape ? pick[0] : pick, minor: isMinor(lesson), lessonMinor: isMinor(lesson) });
 
   return {
     lessonId: lesson.id,

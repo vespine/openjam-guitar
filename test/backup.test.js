@@ -76,7 +76,7 @@ test('your own progression is kept, and a damaged one refused', () => {
 
 test('what the Notes tab shows is kept, but only if it makes sense', () => {
   const file = (settings) => JSON.stringify({ app: 'openjam-guitar', version: 1, sessions: [], settings });
-  const notes = { notesStrings: 63, notesShow: 1, notesLevel: 0 };
+  const notes = { notesStrings: 63, notesShow: 2, notesLevel: 0 };
   assert.deepEqual(parseBackup(file(notes)).settings, notes);
   for (const bad of [{ notesStrings: 0 }, { notesStrings: 64 }, { notesShow: 9 }, { notesLevel: -1 }]) assert.throws(() => parseBackup(file(bad)), /damaged/);
 });

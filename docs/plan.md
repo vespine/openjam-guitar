@@ -64,6 +64,10 @@ Safari and Firefox for Android have no Web MIDI, and Android's own synth doesn't
 
 Smaller alternative: save a progression as a MIDI file.
 
+**Notes quiz**, on the Notes tab, which so far shows the notes or a scale on any string. "Find C on the A string", then tap the
+fret; no listening. Nothing locked, a quick test to skip a string you know, a map of new, learning and known notes, and slow notes
+asked more often. Then playing along with a called note, and intervals. The string view should also help the fingerstyle lessons.
+
 ## Decisions
 
 | Area | Choice |

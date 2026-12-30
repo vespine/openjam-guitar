@@ -182,3 +182,26 @@ test('tapping strings adds and removes them, but never leaves none', () => {
   assert.deepEqual(pickString([0, 1, 2, 3, 4, 5], 3), [3], 'from all of them, just that one');
   assert.deepEqual(pickString([0, 1, 2, 3, 4, 5], 'all'), [0]);
 });
+
+test('a scale on one string, with the home note marked', () => {
+  const inKey = (string, key, minor = false) => stringsModel({ strings: [string], show: 'key', pc: pitchClass(key), minor });
+  const e = inKey(0, 'E');
+  assert.equal(onString(e, 0), '0 E, 2 F♯, 4 G♯, 5 A, 7 B, 9 C♯, 11 D♯, 12 E, 14 F♯');
+  assert.deepEqual(e.cells[0].flatMap((cell, fret) => (cell?.kind === 'root' ? [fret] : [])), [0, 12]);
+  assert.equal(e.title, 'Low E string · E major');
+  assert.match(e.tab, /^E\|-0--2--4--5--7--9--11--12--\|$/m);
+  assert.equal(onString(inKey(1, 'E', true), 1), '0 A, 2 B, 3 C, 5 D, 7 E, 9 F♯, 10 G, 12 A, 14 B, 15 C');
+});
+
+test('a key uses its own names: flats in F, sharps in C sharp minor', () => {
+  const names = (key, minor) => stringsModel({ strings: [2], show: 'key', pc: pitchClass(key), minor }).cells[2].filter(Boolean).slice(0, 7).map(({ note }) => note).join(' ');
+  assert.equal(names('F', false), 'D E F G A B♭ C');
+  assert.equal(names('C♯', true), 'D♯ E F♯ G♯ A B C♯');
+  assert.equal(stringsModel({ strings: [2], show: 'key', pc: 1, minor: true }).title, 'D string · C♯ minor');
+});
+
+test('the plain notes are the C major scale', () => {
+  const frets = (model) => model.cells.map((row) => row.map(Boolean));
+  const strings = [0, 1, 2, 3, 4, 5];
+  assert.deepEqual(frets(stringsModel({ strings, show: 'key', pc: 0, minor: false })), frets(stringsModel({ strings, show: 'plain' })));
+});

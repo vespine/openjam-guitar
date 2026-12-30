@@ -3,7 +3,7 @@
 import { el } from '../app/dom.js';
 import { BOXES, boxNotes, boxShape, boxWindows } from '../theory/boxes.js';
 import { SHAPES, chordShape, fretRange, parseFrets, shapeOf, shapeVoicing, shapeWindows, shapesOf } from '../theory/caged.js';
-import { chordNotes, keyName, parseChord } from '../theory/keys.js';
+import { chordNotes, keyName, parseChord, scale } from '../theory/keys.js';
 import { INTERVALS, LAST_FRET, STRINGS, noteAbove, noteOf, pitchAt, pitchClass } from '../theory/notes.js';
 import { chordTab, scaleTab } from './tab.js';
 
@@ -111,18 +111,25 @@ export function voicingModel({ name, frets, fingers }, pick = frets ? shapeOf(fr
 }
 
 /** What the strings can show. */
-export const NOTES_SHOWN = { plain: 'Plain notes', all: 'All notes' };
+export const NOTES_SHOWN = { plain: 'Plain notes', all: 'All notes', key: 'In key' };
 const OCTAVE = 12;
 
-/** The neck with the notes of some strings on it, and nothing on the others. One string on its own has a tab, up to fret 12. */
-export function stringsModel({ strings, show }) {
-  const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
-    if (!strings.includes(string)) return null;
-    const note = noteOf(pitchAt(string, fret));
+/** The neck with the notes of some strings on it, and nothing on the others. One string on its own has a tab, up to fret 12.
+ * With `show: 'key'` it's the scale of the key on a pitch class, with `pc` and `minor`. */
+export function stringsModel({ strings, show, pc, minor }) {
+  const mode = minor ? 'minor' : 'major';
+  const inKey = show === 'key' ? scale(keyName(pc, mode), mode) : null;
+  function cellFor(pitch) {
+    if (inKey) {
+      const note = inKey.find((each) => pitchClass(each) === pitch);
+      return note ? { note, kind: pitch === pc ? 'root' : 'chord' } : null;
+    }
+    const note = noteOf(pitch);
     const plain = note.length === 1;
     return plain || show === 'all' ? { note, kind: plain ? 'chord' : 'extra' } : null;
-  }));
-  const title = `${stringsText(strings)} · ${NOTES_SHOWN[show].toLowerCase()}`;
+  }
+  const cells = STRINGS.map((_, string) => FRETS.map((fret) => (strings.includes(string) ? cellFor(pitchAt(string, fret)) : null)));
+  const title = `${stringsText(strings)} · ${inKey ? `${inKey[0]} ${mode}` : NOTES_SHOWN[show].toLowerCase()}`;
   const frets = cells[strings[0]].flatMap((cell, fret) => (cell && fret <= OCTAVE ? [fret] : []));
   const tab = strings.length === 1 ? scaleTab(frets.map((fret) => [strings[0], fret])) : null;
   return { cells, marks: {}, windows: [], title, caption: title, tab };

@@ -1,9 +1,10 @@
-// What you're practising: the key and shape on the Jam tab. Today sets them to match its lesson.
+// What you're practising: the key on the Jam and Notes tabs, and the shape on Jam. Today sets them to match its lesson.
+// `minor` is whether the Notes tab's scale is minor.
 // `lessonMinor` is whether a new lesson is in a minor key, until Jam has seen it.
 
 import { getSettings, save } from './storage.js';
 
-export const practice = { pc: 4, mode: 'chord', pick: 'all', label: 'note', lessonMinor: null };
+export const practice = { pc: 4, mode: 'chord', pick: 'all', label: 'note', minor: false, lessonMinor: null };
 
 export async function loadPractice() {
   const settings = await getSettings();
