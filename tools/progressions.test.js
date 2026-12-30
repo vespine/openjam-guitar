@@ -14,7 +14,7 @@ test('rock and pop in E and G', () => {
 });
 
 test('a 12-bar blues in A', () => {
-  assert.equal(names('blues', 'A'), 'A A A A D D A A E D A E');
+  assert.equal(names('blues', 'A'), 'A7 A7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7');
 });
 
 test('the minor one is 1 6 7 1, all from the minor key', () => {
@@ -38,7 +38,7 @@ test('every progression can be played in all twelve keys', () => {
       assert.equal(chords.length % 4, 0);
       assert.equal(chords.length, numbers.length);
       for (const chord of chords) {
-        assert.match(chord, /^[A-G][♯♭]?m?$/);
+        assert.match(chord, /^[A-G][♯♭]?m?7?$/);
         assert.ok(bandNotes({ sound: 'band', chord, beat: 0 }).length);
       }
     });
@@ -52,9 +52,9 @@ test('the common ones in E', () => {
     'Emotional pop': 'C♯m A E B',
     Folk: 'E A E B',
     'Classic rock': 'E D A E',
-    'Jazz turnaround': 'F♯m B E E',
+    'Jazz turnaround': 'F♯m7 B7 E E',
     Canon: 'E B C♯m G♯m A E A B',
-    'Quick-change blues': 'E A E E A A E E B A E B',
+    'Quick-change blues': 'E7 A7 E7 E7 A7 A7 E7 E7 B7 A7 E7 B7',
     'Minor rock': 'Em D C D',
   });
 });
@@ -92,4 +92,20 @@ test('only progressions the band can play are accepted', () => {
   assert.ok(isProgression(good));
   for (const bad of [null, [], {}, { ...good, minor: 1 }, { ...good, numbers: [1, 2, 3] }, { ...good, numbers: [1, 8, 4, 5] },
     { ...good, numbers: [1, '6', 4, 5] }, { numbers: [2, 5, 1, 1], minor: true }]) assert.ok(!isProgression(bad), JSON.stringify(bad));
+});
+
+test('any bar can be a seventh', () => {
+  const mine = { numbers: [1, 4, 'V', 1], minor: true, sevenths: [false, true, true, false] };
+  assert.ok(isProgression(mine));
+  assert.deepEqual(progressionIn(mine, pitchClass('A')).chords, ['Am', 'Dm7', 'E7', 'Am']);
+  assert.deepEqual(progressionIn(mine, pitchClass('A')).numbers, ['1', '4', '5', '1']);
+  assert.deepEqual(withBars(mine, 8).sevenths, [false, true, true, false, false, true, true, false]);
+  assert.deepEqual(withScale(mine, false).sevenths, mine.sevenths);
+});
+
+test('a progression saved before there were sevenths still works', () => {
+  const old = { numbers: [1, 6, 4, 5], minor: false };
+  assert.ok(isProgression(old));
+  assert.deepEqual(progressionIn(old, pitchClass('E')).chords, ['E', 'C♯m', 'A', 'B']);
+  for (const sevenths of [[true], [1, 0, 0, 0], 'yes', null]) assert.ok(!isProgression({ ...old, sevenths }), JSON.stringify(sevenths));
 });

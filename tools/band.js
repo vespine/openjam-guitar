@@ -40,8 +40,9 @@ export function bandNotes({ sound, chord, beat }) {
   ][inBar]);
   if (sound === 'bass' || inBar !== 0) return notes;
 
-  for (const note of chordNotes(chord)) {
-    notes.push({ kind: 'chord', after: 0, level: 0.12, midi: atOrAbove(LOWEST_CHORD, pitchClass(note)), length: BEATS });
+  const played = chordNotes(chord);
+  for (const note of played) {
+    notes.push({ kind: 'chord', after: 0, level: 0.36 / played.length, midi: atOrAbove(LOWEST_CHORD, pitchClass(note)), length: BEATS });
   }
   return notes;
 }

@@ -1,14 +1,17 @@
 // The box for making your own progression.
 
 import { choices } from './choices.js';
+import { chordName } from './chord-name.js';
 import { el } from './dom.js';
 import { BARS, COMMON, numbersFor, progressionIn, withBars, withScale } from '../tools/progressions.js';
 
-const same = (a, b) => a.minor === b.minor && String(a.numbers) === String(b.numbers);
+const copy = ({ numbers, minor, sevenths = numbers.map(() => false) }) => ({ numbers: [...numbers], minor, sevenths: [...sevenths] });
+const same = (a, b) => JSON.stringify(copy(a)) === JSON.stringify(copy(b));
 
 /** Starts from a progression, in the key on a pitch class. `onDone` gets the new one, unless you cancel. */
 export function openProgressionBox({ progression, pc, onDone }) {
-  let mine = { numbers: [...progression.numbers], minor: progression.minor };
+  let mine = copy(progression);
+  let seventh = false; // whether the next chord is one
   let bar = 0; // the one the next chord goes in
 
   const bars = el('div', { className: 'edit-bars', role: 'group', ariaLabel: 'Bars' });
@@ -20,19 +23,20 @@ export function openProgressionBox({ progression, pc, onDone }) {
     el('span', { className: 'numbers' }, each.numbers.length > 4 ? `${each.numbers.length} bars` : progressionIn(each, pc).numbers.join(' '))));
 
   function change(progression) {
-    mine = { numbers: [...progression.numbers], minor: progression.minor };
+    mine = copy(progression);
     bar = 0;
     draw();
   }
 
   function put(number) {
     mine.numbers[bar] = number;
+    mine.sevenths[bar] = seventh;
     bar = (bar + 1) % mine.numbers.length;
     draw();
     [...chords.children][numbersFor(mine.minor).indexOf(number)].focus({ preventScroll: true });
   }
 
-  const label = (number, chord) => [el('span', { className: 'chord-number' }, number), chord];
+  const label = (number, chord) => [el('span', { className: 'chord-number' }, number), chordName(chord)];
 
   function draw() {
     const { chords: names, numbers } = progressionIn(mine, pc);
@@ -42,11 +46,16 @@ export function openProgressionBox({ progression, pc, onDone }) {
       ariaLabel: `Bar ${i + 1}: ${name}`,
       onclick: () => { bar = i; draw(); bars.children[i].focus({ preventScroll: true }); },
     }, ...label(numbers[i], name))));
-    const all = progressionIn({ numbers: numbersFor(mine.minor), minor: mine.minor }, pc);
+    const all = progressionIn({ numbers: numbersFor(mine.minor), minor: mine.minor, sevenths: numbersFor(mine.minor).map(() => seventh) }, pc);
     chords.replaceChildren(...all.chords.map((name, i) => el('button', {
       type: 'button',
       onclick: () => put(numbersFor(mine.minor)[i]),
-    }, ...label(all.numbers[i], name))));
+    }, ...label(all.numbers[i], name))), el('button', {
+      type: 'button',
+      ariaLabel: 'Sevenths',
+      ariaPressed: String(seventh),
+      onclick: () => { seventh = !seventh; draw(); chords.lastChild.focus({ preventScroll: true }); },
+    }, '+7'));
     pick(length, choices({
       legend: 'How many bars', name: 'custom-bars', value: mine.numbers.length, options: BARS.map((count) => [count, `${count} bars`]),
       onPick: (count) => { mine = withBars(mine, count); bar = Math.min(bar, count - 1); draw(); },

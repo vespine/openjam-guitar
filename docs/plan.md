@@ -46,7 +46,7 @@ notes with. Minor units use the minor 5, and add the major 5 in session 4.
 | --- | --- | --- |
 | v0.1 | Core + Jam in a key (E, A, G, D, C) | Installs offline on the tablet; E unit works end to end |
 | v0.2 | Backing tracks from a built-in synth: each lesson step says what the band plays (`band`), and the player picks the most to hear | A full jam session works with no internet |
-| v0.3 | F and B flat (done), Em, Am and Dm (done), then ear and key-finding | |
+| v0.3 | F and B flat (done), Em, Am and Dm (done). Ear and key-finding: see Maybe later | |
 | v0.4 | Listening: tuner and single-note checks (pitchy) | Note checks dependable on the tablet's mic |
 | v0.5 | Classical module: arpeggio studies, notation via alphaTab | A month of real use |
 | v0.6 | Open to everyone: contributor guide, schema docs, CI validator | |
@@ -67,6 +67,9 @@ Smaller alternative: save a progression as a MIDI file.
 **Notes quiz**, on the Notes tab, which so far shows the notes or a scale on any string. "Find C on the A string", then tap the
 fret; no listening. Nothing locked, a quick test to skip a string you know, a map of new, learning and known notes, and slow notes
 asked more often. Then playing along with a called note, and intervals. The string view should also help the fingerstyle lessons.
+
+**Ear trainer**: home or away, name the change, find the key. Important, but it may belong in a module or app of its own, or start as
+a beta trial. Not decided.
 
 ## Decisions
 

@@ -41,14 +41,14 @@ export function majorFive(key) {
   return scale(parseChord(key).root, 'major')[4];
 }
 
-/** Splits a major or minor chord name: 'C♯m' is { root: 'C♯', minor: true }. */
+/** Splits a chord name: 'C♯m7' is { root: 'C♯', minor: true, seventh: true }. A seventh adds the flat 7 to a major or minor chord. */
 export function parseChord(name) {
-  const match = /^([A-G][♯♭]?)(m?)$/.exec(name);
-  if (!match) throw new RangeError(`Not a major or minor chord: ${name}`);
-  return { root: match[1], minor: match[2] === 'm' };
+  const match = /^([A-G][♯♭]?)(m?)(7?)$/.exec(name);
+  if (!match) throw new RangeError(`Not a chord we know: ${name}`);
+  return { root: match[1], minor: match[2] === 'm', seventh: match[3] === '7' };
 }
 
 export function chordNotes(name) {
-  const { root, minor } = parseChord(name);
-  return [0, minor ? 3 : 4, 7].map((step) => noteAbove(root, step));
+  const { root, minor, seventh } = parseChord(name);
+  return [0, minor ? 3 : 4, 7, ...(seventh ? [10] : [])].map((step) => noteAbove(root, step));
 }

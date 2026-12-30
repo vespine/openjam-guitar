@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chordShape, isVoicing, nearestShape, openChord, parseFrets, shapeWindows, shapesOf } from './caged.js';
+import { chordShape, fretRange, isVoicing, nearestShape, openChord, parseFrets, shapesOf, shapeVoicing, shapeWindows } from './caged.js';
+import { canFinger } from '../scripts/validate-lessons.js';
 import { chordFamily, keyName } from './keys.js';
 import { pitchClass } from './notes.js';
 
@@ -105,4 +106,41 @@ test('the nearest shape to one of a chord\'s own shapes is that shape', () => {
       for (const window of shapeWindows(shape, name)) assert.equal(nearestShape(name, window), shape, `${name} ${shape}`);
     }
   }
+});
+
+test('open sevenths', () => {
+  const known = {
+    C7: 'x32310', A7: 'x02020', G7: '320001', E7: '020100', D7: 'xx0212', Am7: 'x02010', Em7: '020000', Dm7: 'xx0211',
+  };
+  for (const [name, frets] of Object.entries(known)) assert.equal(text(openChord(name)), frets, name);
+});
+
+test('seventh shapes moved up the neck', () => {
+  assert.equal(text(chordShape('E', 'A7')), '575655');
+  assert.equal(text(chordShape('A', 'B7')), 'x24242');
+  assert.equal(text(chordShape('E', 'Bm7')), '797777');
+  assert.equal(text(chordShape('C', 'D7')), 'x5453x', 'without the high e string, which no finger could reach');
+  assert.deepEqual([shapesOf('A7'), shapesOf('Am7')], [['C7', 'A7', 'G7', 'E7', 'D7'], ['Am7', 'Em7', 'Dm7']]);
+  assert.equal(nearestShape('A7', [5, 7]), 'E7');
+});
+
+test('every shape of every seventh, low and high, plays the right notes inside its window', () => {
+  for (let pc = 0; pc < 12; pc++) {
+    for (const name of [`${keyName(pc, 'major')}7`, `${keyName(pc, 'minor')}m7`]) {
+      for (const shape of shapesOf(name)) {
+        shapeWindows(shape, name).forEach((window, i) => {
+          const { frets, fingers } = shapeVoicing(shape, name, 12 * i);
+          assert.ok(isVoicing(frets, name), `${name} ${shape} ${frets}`);
+          assert.ok(canFinger(frets, fingers), `${name} ${shape} ${frets} ${fingers}`);
+          assert.deepEqual(fretRange(frets), window, `${name} ${shape}`);
+        });
+      }
+    }
+  }
+});
+
+test('a seventh may leave out its fifth, but never the note that makes it a seventh', () => {
+  assert.ok(isVoicing(parseFrets('x32310'), 'C7'));
+  assert.ok(!isVoicing(parseFrets('x32010'), 'C7'));
+  assert.ok(!isVoicing(parseFrets('x32310'), 'C'));
 });

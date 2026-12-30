@@ -81,8 +81,8 @@ export function neckModel({ pc, mode, pick, over = null }) {
  * `pick` is one of its shapes, or 'all'. It starts as the lesson's. The model says which is picked, and lit dots say their finger.
  */
 export function voicingModel({ name, frets, fingers }, pick = frets ? shapeOf(frets, name) : 'all') {
-  const { root, minor } = parseChord(name);
-  const { chord } = MODES[minor ? 'minor' : 'chord'];
+  const { root, minor, seventh } = parseChord(name);
+  const chord = [...MODES[minor ? 'minor' : 'chord'].chord, ...(seventh ? [10] : [])];
   const marks = {};
   for (const shape of shapesOf(name)) {
     for (const [first] of shapeWindows(shape, name)) marks[first] = shape;
@@ -91,7 +91,7 @@ export function voicingModel({ name, frets, fingers }, pick = frets ? shapeOf(fr
   // The lesson's own shape is only shown where the lesson plays it. The others show everywhere they fit.
   let places = [];
   if (frets && pick === shapeOf(frets, name)) places = [{ frets: parseFrets(frets), fingers }];
-  else if (pick !== 'all') places = shapeWindows(pick, name).map(([first], _, [[lowest]]) => shapeVoicing(pick, name, first - lowest));
+  else if (pick !== 'all') places = shapeWindows(pick, name).map((_, octave) => shapeVoicing(pick, name, 12 * octave));
 
   const cells = STRINGS.map((_, string) => FRETS.map((fret) => {
     const step = (pitchAt(string, fret) - pitchClass(root) + 12) % 12;

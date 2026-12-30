@@ -3,6 +3,7 @@
 import { awake } from '../awake.js';
 import { openBandSettings } from '../band-box.js';
 import { choices } from '../choices.js';
+import { chordName } from '../chord-name.js';
 import { el } from '../dom.js';
 import { neckParts } from '../neck-parts.js';
 import { openProgressionBox } from '../progression-box.js';
@@ -135,7 +136,7 @@ function jamPage(section, settings) {
         value: chord,
         ariaLabel: `Bar ${i + 1}: hold ${chord}`,
         onclick: () => parts.tap(chord),
-      }, el('span', { className: 'chord-number' }, numbers[i]), chord))));
+      }, el('span', { className: 'chord-number' }, numbers[i]), chordName(chord)))));
       parts.release();
       // In a new key the band keeps its place. A new progression starts from the top.
       if (when === 'now') mark(playing);

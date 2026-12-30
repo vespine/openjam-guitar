@@ -205,3 +205,12 @@ test('the plain notes are the C major scale', () => {
   const strings = [0, 1, 2, 3, 4, 5];
   assert.deepEqual(frets(stringsModel({ strings, show: 'key', pc: 0, minor: false })), frets(stringsModel({ strings, show: 'plain' })));
 });
+
+test('a seventh on the neck shows its flat 7', () => {
+  const e7 = voicingModel({ name: 'E7' }, 'E7');
+  assert.equal(e7.title, 'E7 chord · E7 shape');
+  assert.deepEqual([e7.cells[2][0].note, e7.cells[2][0].interval, e7.cells[2][0].faded], ['D', '♭7', false]);
+  assert.match(e7.tab, /^D\|-0/m);
+  assert.deepEqual(voicingModel({ name: 'C7' }, 'C7').windows, [[0, 3], [13, 15]]);
+  assert.equal(neckModel({ pc: pitchClass('E'), mode: 'minor', pick: 1, over: 'E7' }).title, 'E7 over Box 1 · land on E, B or D');
+});

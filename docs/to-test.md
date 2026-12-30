@@ -27,6 +27,11 @@ Open them from Library, then **Practise this**. Start the 10-minute session, and
 - [ ] Make your own progression, close the app and open it again. Is it still there?
 - [ ] Choose Minor and try both 5 chords, such as Bm and B in E minor.
 
+## Sevenths, in Jam
+- [ ] ★ **Blues in A** with the band. Does it sound more like blues now? Is the chord sound too thick with four notes?
+- [ ] Blues with **Minor pentatonic Box 1**: solo over it with Follow on.
+- [ ] In Custom, is **+7** clear? Tap it, then a chord.
+
 ## Notes
 - [ ] The A string in E minor with **Band** at 60. Does E at fret 7 sound like home?
 - [ ] Are the string buttons and the All button clear without explaining?

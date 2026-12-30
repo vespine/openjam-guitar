@@ -46,7 +46,10 @@ test('the notes in a chord', () => {
   assert.deepEqual(chordNotes('E'), words('E G♯ B'));
   assert.deepEqual(chordNotes('C♯m'), words('C♯ E G♯'));
   assert.deepEqual(chordNotes('B♭'), words('B♭ D F'));
-  assert.throws(() => chordNotes('E7'), RangeError);
+  assert.deepEqual(chordNotes('E7'), words('E G♯ B D'));
+  assert.deepEqual(chordNotes('Am7'), words('A C E G'));
+  assert.deepEqual(chordNotes('B♭7'), words('B♭ D F A♭'));
+  for (const bad of ['E9', 'Emaj7', 'E77', 'E7m']) assert.throws(() => chordNotes(bad), RangeError, bad);
 });
 
 test('the six chords of a major or minor key, with their numbers', () => {

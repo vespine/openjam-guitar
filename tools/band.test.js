@@ -38,3 +38,10 @@ test('in every key, bass and chords only play notes of the chord, in a range a t
     }
   }
 });
+
+test('the band plays all four notes of a seventh, no louder than a plain chord', () => {
+  const chords = (name) => bar('band', name).filter(({ kind }) => kind === 'chord');
+  assert.deepEqual(new Set(chords('E7').map(({ midi }) => midi % 12)), new Set(chordNotes('E7').map(pitchClass)));
+  const loud = (name) => chords(name).reduce((sum, { level }) => sum + level, 0);
+  assert.ok(Math.abs(loud('E7') - loud('E')) < 1e-9);
+});

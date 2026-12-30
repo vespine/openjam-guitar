@@ -337,6 +337,9 @@ textarea {
 .bars .chord-number { font: 500 18px/1 Barlow, sans-serif; }
 .bars .playing { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
+/* The 7 of a seventh. It mustn't make its line taller. */
+sup { font-size: 0.6em; line-height: 0; vertical-align: 0.5em; }
+
 /* Making your own */
 .editable { gap: 8px; }
 .editable::after { content: ""; width: 18px; height: 18px; background: currentColor; mask: url("../icons/edit.svg") center / contain no-repeat; }
@@ -353,7 +356,14 @@ textarea {
 .edit-common button { flex-direction: column; gap: 2px; min-height: 56px; padding: 4px; white-space: normal; line-height: 1.2; }
 .edit-common .numbers { font-size: 15px; opacity: 0.75; }
 .progression-box p { margin-bottom: 6px; }
-@media (max-width: 599px) { .edit-common { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .edit-common { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Room for "C♯m7". */
+  .bars li, .bars.long li { font-size: 22px; }
+  .bars button, .bars button[aria-pressed] { gap: 4px; }
+  .bars .chord-number { font-size: 16px; }
+  .progression-box .edit-bars button { gap: 4px; padding: 0; font-size: 20px; }
+}
 
 /* Phone, and anything too small for the tablet layouts: one column. */
 .practice, .jam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
