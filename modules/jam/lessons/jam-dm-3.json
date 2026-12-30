@@ -1,0 +1,51 @@
+{
+  "id": "jam-dm-3",
+  "title": "Key of Dm: fills",
+  "key": "Dm",
+  "intro": "D minor pentatonic Box 4 sits right on your chord zone. It has the same five notes as F major pentatonic, but now D is home.",
+  "drill": {
+    "text": "Last session's zone chords: Dm, Gm, Am, Dm. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["Dm", "Gm", "Am", "Dm"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Use one finger per fret: index on 5, middle on 6, ring on 7, little finger on 8.",
+      "seconds": 30
+    },
+    {
+      "text": "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+      "seconds": 90,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Find the D notes, the squares on the neck: A string fret 5 and G string fret 7. Those are your landing spots.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum Dm for 4 beats, then play a fill of 3 or 4 notes that ends on a D. Do the same after Gm, because Gm has a D in it too. After Am, end on an A instead: fret 5 on the low E string, or fret 7 on the D string.",
+      "seconds": 120,
+      "band": {
+        "sound": "band",
+        "chords": ["Dm", "Dm", "Gm", "Gm", "Am", "Am"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Go round Dm, Gm and Am: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "band": {
+      "sound": "band",
+      "chords": ["Dm", "Dm", "Gm", "Gm", "Am", "Am"]
+    }
+  },
+  "done": "Five fills in a row land on D, or on A after an Am chord, in time with the pulse at 60 BPM.",
+  "neck": {
+    "show": "minor",
+    "box": 4
+  }
+}

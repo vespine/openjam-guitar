@@ -37,8 +37,8 @@ Every lesson states finger placement, order, tempo and a clear "done when". Ever
 fourth session reviews an older lesson at a slightly higher tempo.
 
 Jam in a key: one key per unit, four sessions each (chords, one zone, fills, jam), in
-the order E, A, G, Em, D, C, F, B flat. Each minor key comes after the major key it shares its
-notes with; Am (after C) and Dm (after F) are still to write. Minor units use the minor 5, and add the major 5 in session 4.
+the order E, A, G, Em, D, C, Am, F, Dm, B flat. Each minor key comes after the major key it shares its
+notes with. Minor units use the minor 5, and add the major 5 in session 4.
 
 ## Roadmap
 
@@ -46,7 +46,7 @@ notes with; Am (after C) and Dm (after F) are still to write. Minor units use th
 | --- | --- | --- |
 | v0.1 | Core + Jam in a key (E, A, G, D, C) | Installs offline on the tablet; E unit works end to end |
 | v0.2 | Backing tracks from a built-in synth: each lesson step says what the band plays (`band`), and the player picks the most to hear | A full jam session works with no internet |
-| v0.3 | F and B flat (done), minor keys (Em done, then Am and Dm), ear and key-finding | |
+| v0.3 | F and B flat (done), Em, Am and Dm (done), then ear and key-finding | |
 | v0.4 | Listening: tuner and single-note checks (pitchy) | Note checks dependable on the tablet's mic |
 | v0.5 | Classical module: arpeggio studies, notation via alphaTab | A month of real use |
 | v0.6 | Open to everyone: contributor guide, schema docs, CI validator | |

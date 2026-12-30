@@ -58,12 +58,30 @@
       ]
     },
     {
+      "title": "Key of Am",
+      "lessons": [
+        "jam-am-1",
+        "jam-am-2",
+        "jam-am-3",
+        "jam-am-4"
+      ]
+    },
+    {
       "title": "Key of F",
       "lessons": [
         "jam-f-1",
         "jam-f-2",
         "jam-f-3",
         "jam-f-4"
+      ]
+    },
+    {
+      "title": "Key of Dm",
+      "lessons": [
+        "jam-dm-1",
+        "jam-dm-2",
+        "jam-dm-3",
+        "jam-dm-4"
       ]
     },
     {

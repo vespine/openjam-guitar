@@ -1,0 +1,36 @@
+# To test on the tablet
+
+Things only a person with a guitar can check. Tick them off, or note what was wrong.
+If you only do three, do the ones marked ★.
+
+## First
+- [ ] Tap **Reload** when "Update ready" appears. The notice is at the bottom left, under the menu.
+- [ ] Nothing scrolls on Today, Jam or Notes, and there's no empty strip at the bottom.
+
+## Lessons: how they feel
+Open them from Library, then **Practise this**. Start the 10-minute session, and tap **Log session** at the end.
+
+- [ ] ★ **Key of Em: one zone.** It's nearly all barre chords. Is it too tiring? Are the steps too long or too short?
+- [ ] ★ **Key of Am: fills.** Can you end a fill on A after Am and Dm, and on E after Em, at 60 BPM?
+- [ ] **Jam in Am.** Do your hands reach the fills from the chords in time? Is the change to E clear?
+- [ ] **Jam in Em.** You play barres first, then open chords for the fills. Is that switch annoying?
+- [ ] **Key of Dm: the chords.** Is Dm, C, B♭, C playable at 60 BPM, or does B♭ need a slower start?
+- [ ] **Key of Dm: fills.** Box 4 has only two D notes. Is that enough to land on?
+- [ ] Any lesson: did you have to read something twice? Which step?
+
+## Follow
+- [ ] ★ **Pop in E on Jam**, with Chord notes, the A shape and Fingers. Does the neck change early enough to play from, or would a beat ahead be better?
+- [ ] Hold a chord by tapping it, then tap **Follow** to catch up. Does that feel natural?
+- [ ] Stop the band a few times. No beat light or chord should stay lit.
+
+## Custom, in Jam
+- [ ] Make your own progression, close the app and open it again. Is it still there?
+- [ ] Choose Minor and try both 5 chords, such as Bm and B in E minor.
+
+## Notes
+- [ ] The A string in E minor with **Band** at 60. Does E at fret 7 sound like home?
+- [ ] Are the string buttons and the All button clear without explaining?
+
+## Sound
+- [ ] Ten minutes with the band on. Any clicks or crackles?
+- [ ] Do the beat lights match what you hear?

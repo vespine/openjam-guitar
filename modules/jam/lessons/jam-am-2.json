@@ -1,0 +1,69 @@
+{
+  "id": "jam-am-2",
+  "title": "Key of Am: one zone",
+  "key": "Am",
+  "intro": "Chords one, four and five of A minor: Am, Dm and Em, all between frets 5 and 9. All three are minor, which gives a darker sound than last session.",
+  "drill": {
+    "text": "Last session's chords: Am, F, C, G. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["Am", "F", "C", "G"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Learn the three shapes in the tab: Am is the Em shape at fret 5, Dm is the Am shape at fret 5 and Em is the Am shape at fret 7.",
+      "seconds": 60
+    },
+    {
+      "text": "Change between Am and Dm, then Am and Em, without strumming. From Dm to Em, slide the whole shape up two frets. Rest your hand if the barre gets tiring.",
+      "seconds": 60
+    },
+    {
+      "text": "Play i–iv–v–i in the zone: Am, Dm, Em, Am. Four beats each at 60 BPM. Your index finger stays between frets 5 and 7.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["Am", "Dm", "Em", "Am"]
+      }
+    },
+    {
+      "text": "Now stay at home for longer: Am, Am, Dm, Em. Four beats each at 60 BPM.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["Am", "Am", "Dm", "Em"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Play Am, Dm, Em, Am with your zone shapes, short and light on beats 2 and 4. Lift your fingers a little after each strum to cut it short.",
+    "band": {
+      "sound": "band",
+      "chords": ["Am", "Dm", "Em", "Am"]
+    }
+  },
+  "done": "i–iv–v–i loops 4 times at 60 BPM, all in the zone, without a gap.",
+  "chords": [
+    {
+      "name": "Am",
+      "frets": "577555",
+      "fingers": "134111"
+    },
+    {
+      "name": "Dm",
+      "frets": "x57765",
+      "fingers": "x13421"
+    },
+    {
+      "name": "Em",
+      "frets": "x79987",
+      "fingers": "x13421"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "Em"
+  }
+}

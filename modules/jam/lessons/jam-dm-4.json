@@ -1,0 +1,69 @@
+{
+  "id": "jam-dm-4",
+  "title": "Jam in Dm",
+  "key": "Dm",
+  "intro": "Put it all together with the band, plus one new chord. Swap Am for A and the pull back to Dm gets much stronger.",
+  "drill": {
+    "text": "D minor pentatonic Box 4, up and down, one note per beat.",
+    "startBpm": 70,
+    "band": {
+      "sound": "drums"
+    }
+  },
+  "steps": [
+    {
+      "text": "Play Am with your zone shape, then add your middle finger on fret 6 of the G string. That's A. Now play Dm, Gm, Am, Dm, then the same with A, and hear how much harder A pulls you home.",
+      "seconds": 60
+    },
+    {
+      "text": "Today's progression is Dm, Gm, A, Dm: four beats on each chord at 70 BPM. Play it with the zone shapes in the tab.",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["Dm", "Gm", "A", "Dm"]
+      }
+    },
+    {
+      "text": "Then swap: 4 bars of chords, 4 bars of fills from Box 4. The box is in the same place as your chords, so your hand hardly moves. End your fills on a D, or on an A over the A chord.",
+      "seconds": 150,
+      "band": {
+        "sound": "band",
+        "chords": ["Dm", "Gm", "A", "Dm"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Play it like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
+    "band": {
+      "sound": "band",
+      "chords": ["Dm", "Gm", "A", "Dm"]
+    }
+  },
+  "done": "You keep going for 2 minutes without stopping, even if you have to simplify.",
+  "chords": [
+    {
+      "name": "Dm",
+      "frets": "x57765",
+      "fingers": "x13421"
+    },
+    {
+      "name": "Gm",
+      "frets": "355333",
+      "fingers": "134111"
+    },
+    {
+      "name": "Am",
+      "frets": "577555",
+      "fingers": "134111"
+    },
+    {
+      "name": "A",
+      "frets": "577655",
+      "fingers": "134211"
+    }
+  ],
+  "neck": {
+    "show": "minor",
+    "box": 4
+  }
+}

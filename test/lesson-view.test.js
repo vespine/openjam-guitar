@@ -33,10 +33,10 @@ test('a lesson without its own chords uses the ones from the session before', ()
 });
 
 test('every chord button in every lesson shows a real, playable chord', () => {
-  for (const key of ['e', 'a', 'g', 'em', 'd', 'c', 'f', 'bb']) {
+  for (const key of ['e', 'a', 'g', 'em', 'd', 'c', 'am', 'f', 'dm', 'bb']) {
     for (const each of unit(key)) {
       const voicings = keyVoicings(each, unit(key));
-      const wanted = keyChords(each.key).map(({ number, name }) => (each.id === 'jam-em-4' && number === 5 ? majorFive(each.key) : name));
+      const wanted = keyChords(each.key).map(({ number, name }) => (/m-4$/.test(each.id) && number === 5 ? majorFive(each.key) : name));
       assert.deepEqual(voicings.map(({ name }) => name), wanted);
       assert.deepEqual(voicings.map(({ number }) => number), keyChords(each.key).map(({ number }) => number));
       for (const { name, frets, fingers } of voicings) {
@@ -74,4 +74,12 @@ test('a minor key has its own six chords, close to the lesson', () => {
 test('the neck of a minor key shows its own minor chord', () => {
   assert.match(lessonNeck(lesson('jam-em-2')).caption, /^Em chord · Am shape, frets 7 to 9$/);
   assert.match(lessonNeck(lesson('jam-em-3')).caption, /^E minor pentatonic · Box 1, frets 0 to 3/);
+});
+
+test('in Am and Dm the fills sit right on the chord zone', () => {
+  for (const [key, first, last] of [['am', 5, 8], ['dm', 5, 8]]) {
+    assert.deepEqual(lessonNeck(lesson(`jam-${key}-3`)).windows[0], [first, last]);
+    assert.deepEqual(fretsOf(key, 3), fretsOf(key, 2), 'so they use the zone chords');
+  }
+  assert.deepEqual([fretsOf('am', 4).E, fretsOf('dm', 4).A], ['x79997', '577655']);
 });

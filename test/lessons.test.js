@@ -113,14 +113,14 @@ test('"F is the A shape at fret 8" is true of the chord in the tab', () => {
     assert.deepEqual(parseFrets(frets), chordShape(shape, name), `${lesson.id} ${name}`);
     assert.equal(fretRange(parseFrets(frets))[0], Number(fret), `${lesson.id} ${name}`);
   });
-  assert.equal(found, 31);
+  assert.equal(found, 37);
 });
 
 test('"all between frets 5 and 10" covers exactly the chords in the tab', () => {
   const found = inText(/all between frets (\d+) and (\d+)/g, (lesson, ...range) => {
     assert.deepEqual(fretRange(lesson.chords.flatMap(({ frets }) => parseFrets(frets))), range.map(Number), lesson.id);
   });
-  assert.equal(found, 8);
+  assert.equal(found, 10);
 });
 
 test('landing spots are the home note, and every one in the box', () => {
@@ -140,12 +140,12 @@ test('landing spots are the home note, and every one in the box', () => {
     const fingers = lesson.steps[0].text.match(/index on (\d+).*little finger on (\d+)/);
     assert.deepEqual([Number(fingers[1]), Number(fingers[2])], [first, last], lesson.id);
   }
-  assert.equal(Object.keys(spots).length, 8);
+  assert.equal(Object.keys(spots).length, 10);
 });
 
 test('the intro lists the chords of the key', () => {
   const found = inText(/mostly use these chords: ([^.]+)\./g, (lesson, chords) => assert.equal(chords, keyChords(lesson.key).map(({ name }) => name).join(', '), lesson.id));
-  assert.equal(found, 8);
+  assert.equal(found, 10);
 });
 
 test('a minor key has its own chords, plus the major 5', () => {

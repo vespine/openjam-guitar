@@ -2,7 +2,7 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = 'ac8a3c7002e2';
+const VERSION = '9cebea81eae8';
 const FILES = {
   'app/app.css': 'sha256-lCmKwmVmUdHM3ReX3dBXF3ZHpz8C/uOmx6kAtKAUK80=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
@@ -52,6 +52,10 @@ const FILES = {
   'modules/jam/lessons/jam-a-2.json': 'sha256-0u6fs/03mejiTFqX5esFXgqpCPyJNT59ubm9ULpLZJs=',
   'modules/jam/lessons/jam-a-3.json': 'sha256-fddKwgpytmKSIACkODAX2SBUV9RXS0B+vRQtxAFpjWQ=',
   'modules/jam/lessons/jam-a-4.json': 'sha256-70APPtxFPwPHfNabrCxVLwMExjp+BzaBNolBagE2bv4=',
+  'modules/jam/lessons/jam-am-1.json': 'sha256-lBp9CwgIR3lOGtISDB3JjKzNCBLYhbPzsXxnEjhIv2g=',
+  'modules/jam/lessons/jam-am-2.json': 'sha256-LHT2T3M4JrngBj412/sBdMZFzIhdVqte7aesthpiNQc=',
+  'modules/jam/lessons/jam-am-3.json': 'sha256-dpV5tGPbRban870U/In7lgmDpVvf18uKjCC6s0YL7PQ=',
+  'modules/jam/lessons/jam-am-4.json': 'sha256-SXM5Tu8LOqurtht2fPZgw5N8DffhxlRy3LnWMQkr33U=',
   'modules/jam/lessons/jam-bb-1.json': 'sha256-aoF74942tmQKkUMKr++Hh/4zqq1GlVCZEhf9CPQqndY=',
   'modules/jam/lessons/jam-bb-2.json': 'sha256-h9I3EQj+OQLRXoLddTISwBOTvcH+TrHFYM+jHMxAWrY=',
   'modules/jam/lessons/jam-bb-3.json': 'sha256-b5gLLsBjloRgA8mlNDUzJjITsuRnIGjvLuPqDZmg+Ik=',
@@ -64,6 +68,10 @@ const FILES = {
   'modules/jam/lessons/jam-d-2.json': 'sha256-BQ16PQoyElDJ0yfdB2tjDoGFDlQQkkUPQcEanodWoy4=',
   'modules/jam/lessons/jam-d-3.json': 'sha256-d3qxxHOH7xA/MQbF4BQCTqoXFwrSLk1Wvolk4AYuPsQ=',
   'modules/jam/lessons/jam-d-4.json': 'sha256-nGjc8A3XbDLJawU+beaDsefOLqOZHPxfW76ZgclHjkA=',
+  'modules/jam/lessons/jam-dm-1.json': 'sha256-0cRiV1asqLqP8S/4Eg4nO8X1F6r4xQd4xBknUI4n9JM=',
+  'modules/jam/lessons/jam-dm-2.json': 'sha256-2gdKY0l6P23gJkY8v/vlgHNiVBd5sQyoJTJZSC9p2Ks=',
+  'modules/jam/lessons/jam-dm-3.json': 'sha256-KV+qdN2uKE0EoSHUOmJpwy6MJMjmFM32ici7iFyVVXQ=',
+  'modules/jam/lessons/jam-dm-4.json': 'sha256-rqI8W7BbPc7YFaHhVdmVOhS9nk5KH8i7xso1EQuE3Ew=',
   'modules/jam/lessons/jam-e-1.json': 'sha256-iPKbtPgO7fnuWf8CqtmDTQMxzX7DgaprsfAlEX8M2Kg=',
   'modules/jam/lessons/jam-e-2.json': 'sha256-qe3cMeQj7Kn+2fNa6ayEEg2jUsazOkzlkHfnLO3uPo8=',
   'modules/jam/lessons/jam-e-3.json': 'sha256-8v9PZa49iZ8zqXqf+reS+08SjRr/V7FONtr1DLz9XVw=',
@@ -80,7 +88,7 @@ const FILES = {
   'modules/jam/lessons/jam-g-2.json': 'sha256-vvIUby1VPcKJZBL3L+aDQdLRCb/DZ8quXT28gwvXorQ=',
   'modules/jam/lessons/jam-g-3.json': 'sha256-XcwhPX5EhEQlEd0PXvb/xNVo60iyGXXLK+hSLiks/4w=',
   'modules/jam/lessons/jam-g-4.json': 'sha256-ij5zqqy97iW216QZfd985UpRHDhw/zDvEkWEbSm2nTc=',
-  'modules/jam/module.json': 'sha256-uZwx69ZfDCZEaobWaKId9j6TD1DwgN0PhKuLjOS1tBI=',
+  'modules/jam/module.json': 'sha256-BF8scbtVCFj4s7h1AdSOlaZql2QSQXlEmx1jWJH9JG8=',
   'theory/boxes.js': 'sha256-JlHRhKdGiq5LIcgeCCZXDa3AbXocfvjwnqx/uxHDc9A=',
   'theory/caged.js': 'sha256-nVInIrixWQ/D6K+V/GN5v72KPcaBLY92rKpqZj8FmPk=',
   'theory/keys.js': 'sha256-B/cgZSC4up2Vr1dijS974e3yonZfOtbUFah5HGp8QAQ=',

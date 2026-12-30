@@ -1,0 +1,51 @@
+{
+  "id": "jam-am-3",
+  "title": "Key of Am: fills",
+  "key": "Am",
+  "intro": "A minor pentatonic Box 1 sits right on your chord zone. It's the box most rock and blues solos start from, and it has the same five notes as C major pentatonic.",
+  "drill": {
+    "text": "Last session's zone chords: Am, Dm, Em, Am. One strum per beat, four beats each.",
+    "startBpm": 60,
+    "band": {
+      "sound": "bass",
+      "chords": ["Am", "Dm", "Em", "Am"]
+    }
+  },
+  "steps": [
+    {
+      "text": "Use one finger per fret: index on 5, middle on 6, ring on 7, little finger on 8.",
+      "seconds": 30
+    },
+    {
+      "text": "Play the box in the tab up and then back down, one note per beat at 60 BPM, alternating down and up picks.",
+      "seconds": 90,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Find the A notes, the squares on the neck: low E string fret 5, D string fret 7 and high e string fret 5. Those are your landing spots.",
+      "seconds": 60
+    },
+    {
+      "text": "Strum Am for 4 beats, then play a fill of 3 or 4 notes that ends on an A. Do the same after Dm, because Dm has an A in it too. After Em, end on an E instead: fret 7 on the A string, or fret 5 on the B string.",
+      "seconds": 120,
+      "band": {
+        "sound": "band",
+        "chords": ["Am", "Am", "Dm", "Dm", "Em", "Em"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Go round Am, Dm and Em: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "band": {
+      "sound": "band",
+      "chords": ["Am", "Am", "Dm", "Dm", "Em", "Em"]
+    }
+  },
+  "done": "Five fills in a row land on A, or on E after an Em chord, in time with the pulse at 60 BPM.",
+  "neck": {
+    "show": "minor",
+    "box": 1
+  }
+}
