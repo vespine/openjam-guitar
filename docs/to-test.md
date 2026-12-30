@@ -18,6 +18,10 @@ Open them from Library, then **Practise this**. Start the 10-minute session, and
 - [ ] **Key of Dm: fills.** Box 4 has only two D notes. Is that enough to land on?
 - [ ] Any lesson: did you have to read something twice? Which step?
 
+## Session timer
+- [ ] ★ The band moves on at the next chord when a part ends. Does it still feel like the parts run into each other?
+- [ ] Tap or drag the timeline to go back 30 seconds. Easy to hit, and does the band carry on well?
+
 ## Follow
 - [ ] ★ **Pop in E on Jam**, with Chord notes, the A shape and Fingers. Does the neck change early enough to play from, or would a beat ahead be better?
 - [ ] Hold a chord by tapping it, then tap **Follow** to catch up. Does that feel natural?

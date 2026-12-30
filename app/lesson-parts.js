@@ -4,7 +4,7 @@ import { choices } from './choices.js';
 import { el } from './dom.js';
 import { Follow } from './follow.js';
 import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
-import { minutes, stepAt } from './steps.js';
+import { minutes, pageAt } from './steps.js';
 import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
@@ -39,18 +39,18 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   const backing = () => ({ sound: 'pulse', ...backings[page === 'intro' ? 'drill' : page], countIn: true });
 
   /** Shows one page of the instructions: 'intro', 'drill', 'step-0'... or 'apply'. */
-  function show(id, when = 'bar') {
+  function show(id) {
     onTimer = true;
     draw(id);
-    onBacking(when);
+    onBacking('bar');
   }
 
-  /** Moves on to the step for this many seconds into Focus. */
-  function followTimer(elapsed) {
-    const step = `step-${stepAt(lesson.steps, elapsed)}`;
-    if (!onTimer || step === page) return;
-    draw(step);
-    onBacking('loop');
+  /** Shows the page for a moment in the session. */
+  const goTo = (moment) => show(pageAt(lesson.steps, moment));
+
+  /** Moves on to the next step when it's time, unless you've picked one yourself. */
+  function followTimer(moment) {
+    if (onTimer && pageAt(lesson.steps, moment) !== page) goTo(moment);
   }
 
   function draw(id) {
@@ -166,7 +166,7 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   }
 
   draw('intro');
-  return { neck, guide, tab, show, follow: followTimer, backing, mark, draw: drawNeck };
+  return { neck, guide, tab, show, goTo, follow: followTimer, backing, mark, draw: drawNeck };
 }
 
 export function fingerings({ chords }) {

@@ -136,9 +136,13 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .timer-top { display: grid; justify-items: center; gap: 8px; }
 .part-name { font: 700 28px/1.1 var(--display); }
 .clock { font: 700 var(--clock)/1 var(--display); font-variant-numeric: tabular-nums; }
-.parts { display: flex; gap: 8px; font-size: 16px; }
+/* The timeline: tap or drag to go to another moment. The padding makes it easier to hit without taking more room. */
+.parts { display: flex; gap: 8px; margin: -10px 0; padding: 10px 0; font-size: 16px; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .parts > div { flex-basis: 0; }
 .bar { height: 12px; margin-bottom: 4px; border-radius: 6px; background: var(--line); overflow: hidden; }
+/* One in each part. Only the one you're in shows. */
+.track { position: relative; }
+.handle { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--panel); transform: translate(-50%, -50%); }
 .bar-fill { display: block; height: 100%; background: var(--primary); }
 
 /* Metronome */

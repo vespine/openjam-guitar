@@ -50,7 +50,7 @@ function practicePage({ section, settings, sessions, modules }) {
   const key = lessonPitch(lesson);
 
   let drillBpm = null; // the tempo you finished the drill at
-  let resumePulse = false;
+  let resumePulse = true; // whether the pulse was on before a pause
 
   const { unit } = places.find((place) => place.lesson === lesson);
   const guided = lessonParts({
@@ -75,7 +75,7 @@ function practicePage({ section, settings, sessions, modules }) {
   });
   pulse.metronome.tune(settings);
   const timer = timerPanel({
-    onChange: (now, before, byHand) => {
+    onChange: (now, before) => {
       awake.set('timer', now.status === 'running');
       if (now.status === 'running' && before.status !== 'running') {
         takeTurn(quiet);
@@ -88,15 +88,15 @@ function practicePage({ section, settings, sessions, modules }) {
       if (before.part === 0 && now.part > 0) drillBpm = pulse.metronome.bpm;
       if (now.status === 'ready') {
         drillBpm = null;
+        resumePulse = true;
         guided.show('intro');
       } else if (now.part !== before.part || before.status === 'ready') {
-        guided.show(['drill', 'step-0', 'apply'][now.part], byHand ? 'bar' : 'loop');
+        guided.goTo(now);
       }
       if (now.status === 'done' && before.status !== 'done') log();
     },
-    onTick: ({ part, elapsed }) => {
-      if (part === 1) guided.follow(elapsed);
-    },
+    onTick: guided.follow,
+    onSeek: guided.goTo,
   });
 
   const log = () => openLogForm({

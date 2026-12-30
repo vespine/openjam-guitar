@@ -69,3 +69,44 @@ test('it finishes, and starting again begins a new session', () => {
 test('clock text rounds up, so 0:00 means finished', () => {
   assert.deepEqual([180, 59.2, 0.1, 0].map(clock), ['3:00', '1:00', '0:01', '0:00']);
 });
+
+test('you can go back or forward to any moment, and it carries on from there', () => {
+  const { timer, wait } = setup();
+  timer.start();
+  wait(200);
+  timer.seek(170);
+  assert.deepEqual([timer.state().part, timer.state().remaining, timer.state().status], [0, 10, 'running']);
+  wait(15);
+  assert.deepEqual([timer.state().part, timer.state().elapsed], [1, 5]);
+  timer.seek(490);
+  assert.deepEqual([timer.state().part, timer.state().elapsed], [2, 10]);
+});
+
+test('going somewhere while paused, or before starting, waits there', () => {
+  const { timer, wait } = setup();
+  timer.seek(240);
+  wait(50);
+  assert.deepEqual([timer.state().status, timer.state().part, timer.state().elapsed], ['paused', 1, 60]);
+  timer.start();
+  wait(5);
+  assert.equal(timer.state().elapsed, 65);
+});
+
+test('going to the very end leaves a few seconds, so it never finishes a session by accident', () => {
+  const { timer, wait } = setup();
+  timer.start();
+  timer.seek(9999);
+  assert.deepEqual([timer.state().status, timer.state().remaining], ['running', 5]);
+  timer.seek(-20);
+  assert.deepEqual([timer.state().part, timer.state().elapsed], [0, 0]);
+  wait(700);
+  assert.equal(timer.state().status, 'done');
+  timer.seek(500);
+  wait(10);
+  assert.deepEqual([timer.state().status, timer.state().elapsed], ['paused', 20], 'back from the end, it waits for you');
+});
+
+test('it can say what a moment looks like without going there', () => {
+  const { timer } = setup();
+  assert.deepEqual([timer.state(200).part, timer.state(200).elapsed, timer.state().elapsed], [1, 20, 0]);
+});

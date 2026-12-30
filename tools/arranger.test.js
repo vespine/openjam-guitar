@@ -40,34 +40,35 @@ test('it says which bar of the loop it is, as a chord can come round twice', () 
   assert.deepEqual([0, 4, 12, 15, 16].map((beat) => arranger.at(beat).bar), [0, 1, 3, 3, 0]);
 });
 
-test('new chords wait for the loop to finish, then a bar of drums', () => {
-  const arranger = started(rock);
-  bars(arranger, 0, 9);
-  arranger.change(pop, 'loop');
-  assert.equal(bars(arranger, 9, 40), 'B E drums E B C♯m A');
-});
-
-test('after a tap, new chords only wait for the bar', () => {
+test('a new part starts on the next bar, not at the end of the loop, with a bar of drums before its chords', () => {
   const arranger = started(rock);
   bars(arranger, 0, 9);
   arranger.change(pop, 'bar');
-  assert.equal(bars(arranger, 9, 24), 'drums E B');
+  assert.equal(arranger.at(11).chord, 'A', 'the chord it was on is finished first');
+  assert.equal(bars(arranger, 12, 28), 'drums E B C♯m');
+});
+
+test('a part without chords also starts on the next bar', () => {
+  const arranger = started(rock);
+  bars(arranger, 0, 9);
+  arranger.change({ sound: 'drums' }, 'bar');
+  assert.equal(bars(arranger, 12, 20), 'drums drums');
 });
 
 test('the same chords carry straight on', () => {
   const arranger = started(rock);
   bars(arranger, 0, 9);
-  arranger.change({ ...rock, countIn: false }, 'loop');
+  arranger.change({ ...rock, countIn: false }, 'bar');
   assert.equal(bars(arranger, 9, 28), 'B E E A');
 });
 
-test('drums and pulse have no loop to finish, and need no count-in', () => {
+test('drums and pulse need no count-in', () => {
   const arranger = started(pulse);
   bars(arranger, 0, 6);
-  arranger.change({ sound: 'drums' }, 'loop');
+  arranger.change({ sound: 'drums' }, 'bar');
   assert.equal(arranger.at(7).sound, 'pulse');
   assert.equal(bars(arranger, 8, 12), 'drums');
-  arranger.change(rock, 'loop');
+  arranger.change(rock, 'bar');
   assert.equal(bars(arranger, 12, 24), 'drums E A');
 });
 

@@ -24,7 +24,7 @@ export class Arranger {
     this.#from = backing.chords && backing.countIn ? BEATS : 0;
   }
 
-  /** `when` is 'now' (the next beat), 'bar' or 'loop': once the chords have gone all the way round. */
+  /** `when` is 'now' (the next beat) or 'bar' (the next chord). */
   change(backing, when) {
     this.#next = { backing, when };
   }
@@ -45,10 +45,6 @@ export class Arranger {
   }
 
   #isTime(beat) {
-    const { when } = this.#next;
-    if (when === 'now') return true;
-    const loop = when === 'loop' && this.#now.chords ? this.#now.chords.length * BEATS : BEATS;
-    // During the bar of drums there is no loop to finish yet.
-    return beat < this.#from ? beat % BEATS === 0 : (beat - this.#from) % loop === 0;
+    return this.#next.when === 'now' || beat % BEATS === 0;
   }
 }
