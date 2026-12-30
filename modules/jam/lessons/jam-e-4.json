@@ -2,21 +2,42 @@
   "id": "jam-e-4",
   "title": "Jam in E",
   "key": "E",
-  "intro": "Put it all together: chords, zone and fills over one progression, with the band behind you.",
+  "intro": "Put it all together: chords, zone and fills over a verse and a chorus, with the band behind you.",
   "drill": {
-    "text": "E major pentatonic Box 5, up and down, one note per beat.",
     "startBpm": 70,
-    "band": {
-      "sound": "drums"
-    }
+    "steps": [
+      {
+        "text": "E major pentatonic Box 5, up and down, one note per beat.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Same box in groups of three: notes 1, 2, 3, then 2, 3, 4, then 3, 4, 5, and so on up. Come back down the same way.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Play four notes, then rest for four beats. Finish on an E, and start somewhere new each time.",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["E", "A", "B", "E"]
+        }
+      }
+    ]
   },
   "steps": [
     {
-      "text": "Today's progression is E, A, B, E: four beats on each chord at 70 BPM. Prefer E, B, C♯m, A? Choose Drums by the tempo, and the chords are up to you.",
+      "text": "Today is a short song at 70 BPM. The verse is E, A, B, E and the chorus is E, B, C♯m, A, four beats on each chord.",
       "seconds": 30
     },
     {
-      "text": "First, strum it with open chords until it feels easy.",
+      "text": "Verse: E, A, B, E with open chords, until the rhythm feels easy.",
+      "strum": "D-DU-UDU",
       "seconds": 60,
       "band": {
         "sound": "band",
@@ -24,27 +45,28 @@
       }
     },
     {
-      "text": "Next, play it with the zone shapes in the tab.",
+      "text": "Chorus: E, B, C♯m, A with the zone shapes in the tab. Short strums on 2 and 4.",
+      "strum": "--D---D-",
       "seconds": 90,
       "band": {
         "sound": "band",
-        "chords": ["E", "A", "B", "E"]
+        "chords": ["E", "B", "C♯m", "A"]
       }
     },
     {
-      "text": "Then swap: 4 bars of chords, 4 bars of fills from Box 5. End each fill on an E.",
+      "text": "Both together: strum the verse, then play fills from Box 5 over the chorus. End each fill on an E.",
       "seconds": 120,
       "band": {
         "sound": "band",
-        "chords": ["E", "A", "B", "E"]
+        "chords": ["E", "A", "B", "E", "E", "B", "C♯m", "A"]
       }
     }
   ],
   "apply": {
-    "text": "Play it like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
+    "text": "Play the whole song like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
     "band": {
       "sound": "band",
-      "chords": ["E", "A", "B", "E"]
+      "chords": ["E", "A", "B", "E", "E", "B", "C♯m", "A"]
     }
   },
   "done": "You keep going for 2 minutes without stopping, even if you have to simplify.",

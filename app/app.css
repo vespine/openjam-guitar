@@ -266,7 +266,6 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
 .finger-key { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 20px; }
 .finger-key dt { font-weight: 600; }
 .finger-key dd { margin: 0; }
-.steps-label { margin-left: 6px; }
 .lesson-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; }
 .lesson-head p { grid-column: 1 / -1; }
 
@@ -274,7 +273,17 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
 .guide { grid-area: controls; display: grid; align-content: start; gap: 10px; }
 .guide legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .guide-text { font-size: 22px; line-height: 1.35; }
-.guide .choice span { min-width: 44px; padding: 0 12px; }
+.guide .choice span { min-width: 44px; padding: 0 7px; }
+.guide fieldset .row { gap: 8px 6px; }
+.strum-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.strum-note .muted { flex: 1 1 170px; line-height: 1.3; }
+/* A strumming pattern: an arrow for each strum, over the count. */
+.strum { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: min(320px, 100%); line-height: 1.2; text-align: center; font-weight: 600; }
+.strum > span { display: grid; justify-items: center; gap: 2px; }
+.strum .rest { color: var(--text-muted); font-weight: 400; }
+.arrow { width: 16px; height: 26px; background: var(--primary); clip-path: polygon(38% 0, 62% 0, 62% 55%, 100% 55%, 50% 100%, 0 55%, 38% 55%); }
+.up .arrow { background: var(--text); transform: rotate(180deg); }
+.rest .arrow { height: 26px; background: linear-gradient(var(--text-muted), var(--text-muted)) center / 6px 2px no-repeat; clip-path: none; }
 .practice-head .row { margin-top: 8px; }
 
 /* The lesson's name, which opens the list. The margins keep the text where a plain title would be. */

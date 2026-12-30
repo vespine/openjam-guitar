@@ -6,9 +6,12 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isVoicing, parseFrets, shapesOf } from '../theory/caged.js';
 import { keyChords, majorFive, parseChord } from '../theory/keys.js';
+import { drillSteps } from '../app/steps.js';
 import { hasChords } from '../tools/arranger.js';
 
+const DRILL_SECONDS = 180;
 const FOCUS_SECONDS = 300;
+const STRUM = /^([D-][U-]){4}$/; // down on the beat, up in between
 const readJson = (...path) => JSON.parse(readFileSync(join(...path), 'utf8'));
 const schema = (name) => readJson(import.meta.dirname, '../schema', `${name}.schema.json`);
 const LESSON = schema('lesson');
@@ -75,15 +78,21 @@ export function checkLesson(lesson) {
       if (!canFinger(parseFrets(frets), each)) found.push(`${name} ${frets} can't be played with fingers ${each}`);
     }
   }
-  for (const { band } of [lesson.drill, ...lesson.steps, lesson.apply]) {
+  const { steps, text, band: drillBand, strum: drillStrum } = lesson.drill;
+  if (!steps && !text) found.push('drill needs text or steps');
+  if (steps && (text || drillBand || drillStrum)) found.push('drill with steps should not have its own text or band');
+  for (const { band, strum } of [...drillSteps(lesson), ...lesson.steps, lesson.apply]) {
+    if (strum && !STRUM.test(strum)) found.push(`strum ${strum} should go down on the beat and up in between`);
+    if (strum && !/[DU]/.test(strum)) found.push(`strum ${strum} has no strums`);
     if (!band) continue;
     if (hasChords(band.sound) !== Boolean(band.chords)) found.push(`band with ${band.sound} should ${band.chords ? 'not ' : ''}have chords`);
     for (const name of band.chords ?? []) {
       if (!family.includes(name)) found.push(`the band plays ${name}, which is not in the key of ${lesson.key}`);
     }
   }
-  const seconds = lesson.steps.reduce((sum, step) => sum + step.seconds, 0);
-  if (seconds !== FOCUS_SECONDS) found.push(`steps take ${seconds} seconds, but Focus is ${FOCUS_SECONDS}`);
+  const total = (list) => list.reduce((sum, step) => sum + step.seconds, 0);
+  if (total(lesson.steps) !== FOCUS_SECONDS) found.push(`steps take ${total(lesson.steps)} seconds, but Focus is ${FOCUS_SECONDS}`);
+  if (total(drillSteps(lesson)) !== DRILL_SECONDS) found.push(`drill steps take ${total(drillSteps(lesson))} seconds, but Drill is ${DRILL_SECONDS}`);
   const { show, shape, box } = lesson.neck;
   if (show === 'chord' && box) found.push('neck.box only goes with a pentatonic');
   if (show !== 'chord' && shape) found.push('neck.shape only goes with chord');

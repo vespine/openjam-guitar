@@ -4,7 +4,7 @@ import { choices } from './choices.js';
 import { el } from './dom.js';
 import { Follow } from './follow.js';
 import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
-import { minutes, pageAt } from './steps.js';
+import { drillSteps, minutes, pageAt, strumBeats } from './steps.js';
 import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
@@ -19,26 +19,32 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   const guide = el('div', { className: 'panel guide' });
   const tab = el('div', { className: 'panel tab-area lesson-tab' }, tabBlock(lessonTab(lesson)), ...fingerings(lesson));
 
+  const drill = drillSteps(lesson);
+  const stepNote = (steps, i) => `Step ${i + 1} of ${steps.length} · about ${minutes(steps[i].seconds)}`;
+  // Every page of the instructions. `name` says which part a bare number belongs to.
   const pages = [
-    ['intro', 'Intro', lesson.intro],
-    ['drill', 'Drill', lesson.drill.text, `Play it at ${bpm} BPM.`],
-    ...lesson.steps.map(({ text, seconds }, i) => [
-      `step-${i}`, String(i + 1), text, `Step ${i + 1} of ${lesson.steps.length} · about ${minutes(seconds)}`]),
-    ['apply', 'Apply', lesson.apply.text, `Done when: ${lesson.done}`],
+    { id: 'intro', label: 'Intro', text: lesson.intro },
+    ...drill.map((step, i) => ({
+      ...step,
+      id: `drill-${i}`,
+      label: drill.length === 1 ? 'Drill' : i ? String(i + 1) : 'Drill 1',
+      name: drill.length === 1 ? 'Drill' : `Drill ${i + 1}`,
+      note: [...(drill.length === 1 ? [] : [stepNote(drill, i)]), ...(i ? [] : [`Play it at ${bpm} BPM.`])].join(' · '),
+    })),
+    ...lesson.steps.map((step, i) => ({
+      ...step, id: `step-${i}`, label: i ? String(i + 1) : 'Focus 1', name: `Focus ${i + 1}`, note: stepNote(lesson.steps, i),
+    })),
+    { ...lesson.apply, id: 'apply', label: 'Apply', note: `Done when: ${lesson.done}` },
   ];
 
   let page; // the one on show
   let onTimer = true; // steps move on with the timer, until you pick one yourself
 
-  const backings = {
-    drill: lesson.drill.band,
-    ...Object.fromEntries(lesson.steps.map(({ band }, i) => [`step-${i}`, band])),
-    apply: lesson.apply.band,
-  };
+  const pageOf = (id) => pages.find((each) => each.id === id);
   /** What the band plays on this page. The session starts from the intro, so there it's the drill's. */
-  const backing = () => ({ sound: 'pulse', ...backings[page === 'intro' ? 'drill' : page], countIn: true });
+  const backing = () => ({ sound: 'pulse', ...pageOf(page === 'intro' ? 'drill-0' : page).band, countIn: true });
 
-  /** Shows one page of the instructions: 'intro', 'drill', 'step-0'... or 'apply'. */
+  /** Shows one page of the instructions: 'intro', 'drill-0'..., 'step-0'... or 'apply'. */
   function show(id) {
     onTimer = true;
     draw(id);
@@ -46,19 +52,19 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   }
 
   /** Shows the page for a moment in the session. */
-  const goTo = (moment) => show(pageAt(lesson.steps, moment));
+  const goTo = (moment) => show(pageAt(lesson, moment));
 
   /** Moves on to the next step when it's time, unless you've picked one yourself. */
   function followTimer(moment) {
-    if (onTimer && pageAt(lesson.steps, moment) !== page) goTo(moment);
+    if (onTimer && pageAt(lesson, moment) !== page) goTo(moment);
   }
 
   function draw(id) {
     page = id;
-    const [, , text, note] = pages.find(([id]) => id === page);
+    const { text, note, strum } = pageOf(page);
     const buttons = choices({
       legend: 'Part of the lesson', name: 'guide', value: page,
-      options: pages.map(([value, name]) => [value, name]),
+      options: pages.map(({ id, label }) => [id, label]),
       onPick: (picked) => {
         onTimer = false;
         draw(picked);
@@ -66,11 +72,11 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
         guide.querySelector('input:checked').focus({ preventScroll: true });
       },
     });
-    buttons.querySelector('[value="step-0"]').parentElement.before(el('span', { className: 'muted steps-label' }, 'Focus'));
+    buttons.querySelectorAll('input').forEach((input, i) => { input.ariaLabel = pages[i].name ?? pages[i].label; });
     guide.replaceChildren(
       buttons,
       el('p', { className: 'guide-text' }, text),
-      ...(note ? [el('p', { className: 'muted' }, note)] : []));
+      el('div', { className: 'strum-note' }, ...(strum ? [strumRow(strum)] : []), ...(note ? [el('p', { className: 'muted' }, note)] : [])));
   }
 
   const follow = new Follow(following);
@@ -167,6 +173,15 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
 
   draw('intro');
   return { neck, guide, tab, show, goTo, follow: followTimer, backing, mark, draw: drawNeck };
+}
+
+/** One bar of a strumming pattern: arrows over the count. */
+export function strumRow(strum) {
+  const beats = strumBeats(strum);
+  const spoken = beats.filter(([, way]) => way).map(([count, way]) => `${count} ${way}`).join(', ');
+  return el('div', { className: 'strum', role: 'img', ariaLabel: `Strum: ${spoken}` },
+    ...beats.map(([count, way]) => el('span', { className: way ?? 'rest' },
+      el('span', { className: 'arrow' }), count === 'and' ? '&' : count)));
 }
 
 export function fingerings({ chords }) {

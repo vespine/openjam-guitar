@@ -6,6 +6,7 @@ import { chordShape, fretRange, parseFrets } from '../theory/caged.js';
 import { keyChords, parseChord } from '../theory/keys.js';
 import { pitchAt, pitchClass } from '../theory/notes.js';
 import { neckModel } from '../tools/fretboard.js';
+import { drillSteps } from '../app/steps.js';
 import { checkLesson, checkModules } from '../scripts/validate-lessons.js';
 
 const root = join(import.meta.dirname, '..');
@@ -56,6 +57,24 @@ test('steps that do not fill the 5 minutes of Focus are caught', () => {
   assert.match(problems({ steps: [{ text: 'a', seconds: 60 }, { text: 'b', seconds: 60 }] }), /steps take 120 seconds, but Focus is 300/);
 });
 
+test('a drill has either one job or several that fill its 3 minutes', () => {
+  const drill = (fields) => problems({ drill: { startBpm: 60, ...fields } });
+  const steps = [{ text: 'Pick.', seconds: 60 }, { text: 'Strum.', seconds: 120, band: { sound: 'drums' } }];
+  assert.equal(drill({ steps }), '');
+  assert.match(drill({}), /drill needs text or steps/);
+  assert.match(drill({ steps, text: 'Both.' }), /drill with steps should not have its own text or band/);
+  assert.match(drill({ steps: steps.toReversed().slice(1).concat(steps[0]) }), /drill steps take 120 seconds, but Drill is 180/);
+  assert.match(drill({ steps: [steps[0], { ...steps[1], band: { sound: 'band', chords: ['C'] } }] }), /plays C, which is not in the key/);
+});
+
+test('strumming patterns go down on the beat and up in between', () => {
+  const strum = (pattern) => problems({ apply: { text: 'Jam.', strum: pattern } });
+  assert.equal(strum('D-DU-UDU'), '');
+  assert.match(strum('DDDU-UDU'), /strum DDDU-UDU should go down on the beat and up in between/);
+  assert.match(strum('D-D'), /does not look right/);
+  assert.match(strum('--------'), /strum -------- has no strums/);
+});
+
 test('an impossible alternative fingering is caught', () => {
   const a = { name: 'A', frets: 'x02220', fingers: 'x02340' };
   assert.equal(problems({ chords: [{ ...a, altFingers: 'x01230' }] }), '');
@@ -86,7 +105,7 @@ test('the band only plays chords of the key, and only when its sound has chords'
 
 test("wherever a lesson's text names a progression, the band plays it", () => {
   for (const lesson of lessons) {
-    for (const { text, band } of [lesson.drill, ...lesson.steps, lesson.apply]) {
+    for (const { text, band } of [...drillSteps(lesson), ...lesson.steps, lesson.apply]) {
       const named = text.match(/(?:[A-G][♯♭]?m?, ){3}[A-G][♯♭]?m?(?![\w♯♭])/);
       if (named && band) assert.equal(band.chords.join(', '), named[0], `${lesson.id}: ${text}`);
     }
@@ -97,7 +116,7 @@ test("wherever a lesson's text names a progression, the band plays it", () => {
 const inText = (pattern, use) => {
   let found = 0;
   for (const lesson of lessons) {
-    for (const text of [lesson.intro, ...lesson.steps.map((step) => step.text)]) {
+    for (const text of [lesson.intro, ...drillSteps(lesson).map((step) => step.text), ...lesson.steps.map((step) => step.text)]) {
       for (const match of text.matchAll(pattern)) {
         use(lesson, ...match.slice(1));
         found++;

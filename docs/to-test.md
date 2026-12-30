@@ -18,6 +18,11 @@ Tap the lesson's name on Today and pick one. Start the 10-minute session, and ta
 - [ ] **Key of Dm: fills.** Box 4 has only two D notes. Is that enough to land on?
 - [ ] Any lesson: did you have to read something twice? Which step?
 
+## New drills, in the four E lessons
+- [ ] ★ **Key of E: the chords.** The drill has a new job each minute. Is it less boring? Is a minute long enough for each?
+- [ ] Are the strumming arrows easy to read while you play?
+- [ ] **Jam in E** is now a short song with a verse and a chorus. Can you hear which one you're in?
+
 ## Session timer
 - [ ] Pick lessons from the name on Today. Is the list quick to use?
 - [ ] ★ The band moves on at the next chord when a part ends. Does it still feel like the parts run into each other?

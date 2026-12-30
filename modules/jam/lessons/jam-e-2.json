@@ -4,12 +4,36 @@
   "key": "E",
   "intro": "The same four chords, all between frets 4 and 9. No jumping around the neck, and a higher sound than open chords.",
   "drill": {
-    "text": "Last session's open chords: E, B, C♯m, A. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["E", "B", "C♯m", "A"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's open chords: E, B, C♯m, A. Use the rhythm you learned.",
+        "strum": "D-DU-UDU",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["E", "B", "C♯m", "A"]
+        }
+      },
+      {
+        "text": "Still open chords, but only the three thinnest strings: E, C♯m, A, B. In a band, the bass covers the low notes.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["E", "C♯m", "A", "B"]
+        }
+      },
+      {
+        "text": "Strum once per bar: E, B, C♯m, A. Move early, so your fingers are down before the next beat 1.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["E", "B", "C♯m", "A"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now I–V–vi–IV: E, B, C♯m, A. Four beats each at 60 BPM.",
+      "text": "Now I–V–vi–IV: E, B, C♯m, A. Strum on 2 and 4, and loosen your grip after each strum so it stops short.",
+      "strum": "--D---D-",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play E, A, B, E with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the open chords, so both parts fit together.",
+    "text": "Play E, A, B, E with your zone shapes, in any rhythm you like. Imagine a friend strumming the open chords, so both parts fit together.",
     "band": {
       "sound": "band",
       "chords": ["E", "A", "B", "E"]
