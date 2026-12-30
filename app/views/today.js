@@ -2,10 +2,11 @@ import { awake } from '../awake.js';
 import { openBandSettings } from '../band-box.js';
 import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
+import { openLessonBox } from '../lesson-box.js';
 import { lessonParts } from '../lesson-parts.js';
 import { isMinor, keyVoicings, lessonPick, lessonPitch, loadModules } from '../lessons.js';
 import { openLogForm } from '../log-form.js';
-import { chosenSession, nextSession } from '../path.js';
+import { chosenSession, isFinished, nextSession } from '../path.js';
 import { changePractice } from '../practice.js';
 import { getSessions, getSettings, save } from '../storage.js';
 import { takeTurn } from '../turns.js';
@@ -14,7 +15,7 @@ import { metronomePanel } from '../../tools/metronome.js';
 import { timerPanel } from '../../tools/timer.js';
 
 let page;
-let chosenId = null; // a lesson picked in the Library, until it is logged
+let chosenId = null; // a lesson picked by hand, until it is logged
 
 export function chooseLesson(id) {
   chosenId = id;
@@ -109,6 +110,12 @@ function practicePage({ section, settings, sessions, modules }) {
       render(section);
     },
   });
+  const chooseAnother = () => openLessonBox({
+    modules,
+    current: lesson.id,
+    finished: new Set(lessons.filter((each) => isFinished(each, sessions)).map(({ id }) => id)),
+    onPick: ({ id }) => { chosenId = id; render(section).catch(console.error); },
+  });
   /** When a jam starts: a running session is paused, so it can carry on later. */
   function quiet() {
     timer.pause();
@@ -122,7 +129,7 @@ function practicePage({ section, settings, sessions, modules }) {
   const week = countThisWeek(sessions);
   const head = el('div', { className: 'practice-head' },
     el('p', { className: 'muted' }, session.review ? 'Review, a little faster this time' : places.find((place) => place.lesson === lesson).text),
-    el('h2', {}, lesson.title),
+    el('h2', {}, el('button', { type: 'button', className: 'lesson-name', onclick: chooseAnother }, lesson.title)),
     el('div', { className: 'row' },
       el('button', { type: 'button', onclick: log }, 'Log session'),
       el('span', { className: 'muted' }, `${week} of ${settings.weeklyTarget} this week`)));

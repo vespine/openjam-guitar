@@ -8,7 +8,7 @@ If you only do three, do the ones marked ★.
 - [ ] Nothing scrolls on Today, Jam or Notes, and there's no empty strip at the bottom.
 
 ## Lessons: how they feel
-Open them from Library, then **Practise this**. Start the 10-minute session, and tap **Log session** at the end.
+Tap the lesson's name on Today and pick one. Start the 10-minute session, and tap **Log session** at the end.
 
 - [ ] ★ **Key of Em: one zone.** It's nearly all barre chords. Is it too tiring? Are the steps too long or too short?
 - [ ] ★ **Key of Am: fills.** Can you end a fill on A after Am and Dm, and on E after Em, at 60 BPM?
@@ -19,6 +19,7 @@ Open them from Library, then **Practise this**. Start the 10-minute session, and
 - [ ] Any lesson: did you have to read something twice? Which step?
 
 ## Session timer
+- [ ] Pick lessons from the name on Today. Is the list quick to use?
 - [ ] ★ The band moves on at the next chord when a part ends. Does it still feel like the parts run into each other?
 - [ ] Tap or drag the timeline to go back 30 seconds. Easy to hit, and does the band carry on well?
 

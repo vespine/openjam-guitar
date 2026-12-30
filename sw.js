@@ -2,9 +2,9 @@
 
 // The block below is written by `node scripts/update-sw.js`. Don't edit it by hand.
 // <generated>
-const VERSION = '5e8194405cda';
+const VERSION = '61113b790995';
 const FILES = {
-  'app/app.css': 'sha256-NAUf0mtqMduc8BcpQzBdnWhoGfhngZcCFlCwmpMKiFc=',
+  'app/app.css': 'sha256-k22vTgnKGP99GHmLD2vdeDPxnI+r/9Q0lvTPvfICd1c=',
   'app/awake.js': 'sha256-v8MHJtX9Y2rM1ZaaP1BLQ6AT0BlB0a9K0j8RVNrRObs=',
   'app/backup.js': 'sha256-y4zKfbUTc1bLgsEHdaEsoveFvFXSGr2VOhKq9EqY+rA=',
   'app/band-box.js': 'sha256-pbNDKdZCOTBHp6qHKHOQyEdJ/B6+JoA+y5AAuLf26k8=',
@@ -13,6 +13,7 @@ const FILES = {
   'app/dates.js': 'sha256-IwP+UL7afedFoXNyhMzgFeUhyZb9cd73uGGKstEGlpM=',
   'app/dom.js': 'sha256-EQjd58vYQzMdofHD2gFBPX95zLb4AsBkFLN0D6SW4dI=',
   'app/follow.js': 'sha256-XsvN5IR2TA+4lxPFXzQhcgJsYuR9CQvQ1uCH/nLRMHQ=',
+  'app/lesson-box.js': 'sha256-el2414RE0AfeAbpgwFv3Xop5UO4Tz+GZfteVUiQ7OH0=',
   'app/lesson-parts.js': 'sha256-0LIhM/M7fWefBAA3/wYl3xrCafF3OjNiPtj6Qa7y09I=',
   'app/lessons.js': 'sha256-gwsH5pFc8W604eERwX7SrGHekhyk4KPCfi0wljkCN8k=',
   'app/log-form.js': 'sha256-uxlz4rXvoi2gKg0b8hhtY7gniE2WZ13+lbEh9XiNwsY=',
@@ -34,7 +35,7 @@ const FILES = {
   'app/views/library.js': 'sha256-xRIt1rv98PXSn6HDpa6XExJYlXWNTFU0qOaTIG/61Hk=',
   'app/views/log.js': 'sha256-WO8n8qoG+SsQH623jjs42tJ3UH08EeT8jsvCK5N3uUA=',
   'app/views/notes.js': 'sha256-6lojkJizD2TOKliFyWtJvcv42QVh9WAJnfm70xGPZt8=',
-  'app/views/today.js': 'sha256-1Ov9QRYdNToef/E1oQ6QQypPE35XbLTPtLBEpQdd+n8=',
+  'app/views/today.js': 'sha256-B+VlRe07UB8tZhAzo2hfZF2V4WrSjZXuxkSHRpXUSY0=',
   'fonts/barlow-400.woff2': 'sha256-7No97OzqaRjRk4esidqgSPrTRcu7QqvbyKFRpr3PXjo=',
   'fonts/barlow-500.woff2': 'sha256-K7UvtPwG9yu0IH0O85YVMK4n+5zdvaVYHXCxS6ROPU4=',
   'fonts/barlow-600.woff2': 'sha256-h76iPqqutp7SpodzTNtU6N03+avQKxlQHXRKIOFU53o=',

@@ -277,6 +277,20 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
 .guide .choice span { min-width: 44px; padding: 0 12px; }
 .practice-head .row { margin-top: 8px; }
 
+/* The lesson's name, which opens the list. The margins keep the text where a plain title would be. */
+.lesson-name { gap: 10px; min-height: 44px; margin: -4px 0 -4px -10px; padding: 0 10px; border-color: transparent; background: none; font: inherit; text-align: left; white-space: normal; }
+.lesson-name::after { content: ""; flex: none; width: 11px; height: 11px; margin: -6px 4px 0; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.lesson-box { width: min(1160px, calc(100vw - 32px)); padding: 20px 24px; }
+.lesson-box[open] { display: flex; max-height: calc(100dvh - 24px); }
+.lesson-box form { flex: 1; min-width: 0; grid-template-rows: auto minmax(0, 1fr); }
+.lesson-rows { display: grid; gap: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.lesson-rows h4 { margin: 0; }
+.lesson-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lesson-box .lesson-row button { justify-content: space-between; gap: 8px; padding: 4px 12px; white-space: normal; text-align: left; line-height: 1.2; }
+.lesson-box .lesson-row button[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+@media (min-width: 1100px) { .lesson-rows section { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; } }
+@media (max-width: 899px) { .lesson-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Logging a session */
 dialog {
   width: min(640px, calc(100vw - 32px));
