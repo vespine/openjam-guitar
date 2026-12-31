@@ -4,12 +4,36 @@
   "key": "F",
   "intro": "The same four chords, all between frets 5 and 10. No jumping around the neck, and a higher sound than last session's chords.",
   "drill": {
-    "text": "Last session's low chords: F, C, Dm, B♭. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["F", "C", "Dm", "B♭"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's low chords: F, C, Dm, B♭. Use the rhythm you learned.",
+        "strum": "-U-U-U-U",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["F", "C", "Dm", "B♭"]
+        }
+      },
+      {
+        "text": "Same chords in a new order: Dm, B♭, F, C. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
+        "strum": "L-H-L-H-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["Dm", "B♭", "F", "C"]
+        }
+      },
+      {
+        "text": "Strum once per bar: F, C, Dm, B♭. Move early, so your fingers are down before the next beat 1.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["F", "C", "Dm", "B♭"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now I–V–vi–IV: F, C, Dm, B♭. Four beats each at 60 BPM.",
+      "text": "Now I–V–vi–IV: F, C, Dm, B♭. Strum on 2 and 4, and loosen your grip after each strum so it stops short.",
+      "strum": "--D---D-",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play F, B♭, C, F with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the low chords, so both parts fit together.",
+    "text": "Play F, B♭, C, F with your zone shapes, in any rhythm you like. Imagine a friend strumming the low chords, so both parts fit together.",
     "band": {
       "sound": "band",
       "chords": ["F", "B♭", "C", "F"]

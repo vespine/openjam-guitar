@@ -4,18 +4,36 @@
   "key": "B♭",
   "intro": "Songs in B♭ mostly use these chords: B♭, Cm, Dm, E♭, F, Gm. Four of them do most of the work: B♭ is one (I), E♭ is four (IV), F is five (V) and Gm is six (vi).",
   "drill": {
-    "text": "B♭, E♭, F, B♭: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["B♭", "E♭", "F", "B♭"]
-    }
+    "steps": [
+      {
+        "text": "Finger each chord in the tab and pick it one string at a time until every note rings. B♭ and F are barre chords at fret 1, and Gm is one at fret 3. E♭ uses only the four thinnest strings.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "B♭, E♭, F, B♭: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["B♭", "E♭", "F", "B♭"]
+        }
+      },
+      {
+        "text": "Same chords, funk style: silent on 1 and 3, then down and up. Loosen your grip to stop the strings in between.",
+        "strum": "--DU--DU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["B♭", "E♭", "F", "B♭"]
+        }
+      }
+    ]
   },
   "steps": [
-    {
-      "text": "Finger each chord in the tab and pick it one string at a time until every note rings. B♭ and F are barre chords at fret 1, and Gm is one at fret 3. E♭ uses only the four thinnest strings.",
-      "seconds": 60
-    },
     {
       "text": "Strum each chord four times, saying its number out loud: one, four, five, six.",
       "seconds": 60,
@@ -24,19 +42,30 @@
       }
     },
     {
-      "text": "Rock progression, I–IV–V–I: B♭, E♭, F, B♭. Four beats each at 60 BPM, changing on beat 1.",
-      "seconds": 90,
-      "band": {
-        "sound": "band",
-        "chords": ["B♭", "E♭", "F", "B♭"]
-      }
-    },
-    {
       "text": "Pop progression, I–V–vi–IV: B♭, F, Gm, E♭. Four beats each at 60 BPM. You'll know it from hundreds of songs.",
+      "strum": "D-D-D-D-",
       "seconds": 90,
       "band": {
         "sound": "band",
         "chords": ["B♭", "F", "Gm", "E♭"]
+      }
+    },
+    {
+      "text": "Now slow down: one strum on beat 1, ringing for the whole bar. Listen for any string that's missing.",
+      "strum": "D-------",
+      "seconds": 60,
+      "band": {
+        "sound": "band",
+        "chords": ["B♭", "F", "Gm", "E♭"]
+      }
+    },
+    {
+      "text": "A new order, I–IV–vi–V: B♭, E♭, Gm, F. Bring back the rhythm from the drill.",
+      "strum": "--DU--DU",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["B♭", "E♭", "Gm", "F"]
       }
     }
   ],
@@ -46,7 +75,7 @@
       "sound": "drums"
     }
   },
-  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "done": "B♭, E♭, F, B♭ and B♭, F, Gm, E♭ each loop 4 times at 60 BPM without a gap.",
   "chords": [
     {
       "name": "B♭",

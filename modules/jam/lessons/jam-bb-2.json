@@ -4,12 +4,36 @@
   "key": "B♭",
   "intro": "The same four chords, all between frets 5 and 10. No jumping around the neck, and a higher sound than last session's chords.",
   "drill": {
-    "text": "Last session's low chords: B♭, F, Gm, E♭. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["B♭", "F", "Gm", "E♭"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's low chords: B♭, F, Gm, E♭. Use the rhythm you learned.",
+        "strum": "--DU--DU",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["B♭", "F", "Gm", "E♭"]
+        }
+      },
+      {
+        "text": "New order: B♭, E♭, Gm, F. Strum only the three thinnest strings and make each one ring. They tell you if a chord is major or minor.",
+        "strum": "H-H-H-H-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["B♭", "E♭", "Gm", "F"]
+        }
+      },
+      {
+        "text": "Strum once per bar: B♭, F, Gm, E♭. Move early, so your fingers are down before the next beat 1.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["B♭", "F", "Gm", "E♭"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now I–V–vi–IV: B♭, F, Gm, E♭. Four beats each at 60 BPM.",
+      "text": "Now I–V–vi–IV: B♭, F, Gm, E♭. Use this key's rhythm, and keep it light.",
+      "strum": "--DU--DU",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play B♭, E♭, F, B♭ with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the low chords, so both parts fit together.",
+    "text": "Play B♭, E♭, F, B♭ with your zone shapes, in any rhythm you like. Imagine a friend strumming the low chords, so both parts fit together.",
     "band": {
       "sound": "band",
       "chords": ["B♭", "E♭", "F", "B♭"]

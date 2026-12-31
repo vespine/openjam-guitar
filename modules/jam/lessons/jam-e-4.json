@@ -25,7 +25,7 @@
         "seconds": 60,
         "band": {
           "sound": "band",
-          "chords": ["E", "A", "B", "E"]
+          "chords": ["E", "A"]
         }
       }
     ]

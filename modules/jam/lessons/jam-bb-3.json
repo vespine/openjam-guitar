@@ -4,12 +4,36 @@
   "key": "B♭",
   "intro": "B♭ major pentatonic Box 2 sits right on your chord zone, so the notes are already under your fingers. They work over all four chords.",
   "drill": {
-    "text": "Last session's zone chords: B♭, E♭, F, B♭. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["B♭", "E♭", "F", "B♭"]
-    }
+    "steps": [
+      {
+        "text": "Last session's zone chords: B♭, E♭, F, B♭. One strum per beat, four beats each.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["B♭", "E♭", "F", "B♭"]
+        }
+      },
+      {
+        "text": "Same chords, with this key's rhythm from the first session. Keep your hand moving where there's no arrow.",
+        "strum": "--DU--DU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["B♭", "E♭", "F", "B♭"]
+        }
+      },
+      {
+        "text": "Strum beat 1, then pick any single string of the chord on beats 2, 3 and 4. That's already a small fill.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["B♭", "E♭", "F", "B♭"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -37,7 +61,7 @@
     }
   ],
   "apply": {
-    "text": "Go round B♭, E♭ and F: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "text": "Question and answer: play a short fill that stops anywhere, then answer it with one that ends on a B♭. Leave gaps; a short fill sounds better than a busy one.",
     "band": {
       "sound": "band",
       "chords": ["B♭", "B♭", "E♭", "E♭", "F", "F"]

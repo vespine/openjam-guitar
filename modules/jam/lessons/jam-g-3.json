@@ -4,12 +4,36 @@
   "key": "G",
   "intro": "G major pentatonic Box 2 sits right on your chord zone, so the notes are already under your fingers. They work over all four chords.",
   "drill": {
-    "text": "Last session's zone chords: G, C, D, G. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["G", "C", "D", "G"]
-    }
+    "steps": [
+      {
+        "text": "Last session's zone chords: G, C, D, G. One strum per beat, four beats each.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["G", "C", "D", "G"]
+        }
+      },
+      {
+        "text": "Same chords, with this key's rhythm from the first session. Keep your hand moving where there's no arrow.",
+        "strum": "L-DUL-DU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["G", "C", "D", "G"]
+        }
+      },
+      {
+        "text": "Strum beat 1, then count 2, 3, 4 while it rings. Those gaps are where your fills will go.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["G", "C", "D", "G"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -37,7 +61,7 @@
     }
   ],
   "apply": {
-    "text": "Go round G, C and D: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "text": "Question and answer: play a short fill that stops anywhere, then answer it with one that ends on a G. Leave gaps; a short fill sounds better than a busy one.",
     "band": {
       "sound": "band",
       "chords": ["G", "G", "C", "C", "D", "D"]

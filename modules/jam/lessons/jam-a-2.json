@@ -4,12 +4,36 @@
   "key": "A",
   "intro": "The same four chords, all between frets 4 and 9. No jumping around the neck, and a higher sound than open chords.",
   "drill": {
-    "text": "Last session's open chords: A, E, F♯m, D. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["A", "E", "F♯m", "D"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's open chords: A, E, F♯m, D. Use the rhythm you learned.",
+        "strum": "D-DUD-DU",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["A", "E", "F♯m", "D"]
+        }
+      },
+      {
+        "text": "New order: F♯m, D, A, E. Strum only the three thinnest strings and make each one ring. They tell you if a chord is major or minor.",
+        "strum": "H-H-H-H-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["F♯m", "D", "A", "E"]
+        }
+      },
+      {
+        "text": "Eight light strums per bar: A, E, F♯m, D. Keep your wrist loose; staying relaxed is what makes you fast.",
+        "strum": "DUDUDUDU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["A", "E", "F♯m", "D"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now I–V–vi–IV: A, E, F♯m, D. Four beats each at 60 BPM.",
+      "text": "Now I–V–vi–IV: A, E, F♯m, D. Strum on 2 and 4, and loosen your grip after each strum so it stops short.",
+      "strum": "--D---D-",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play A, D, E, A with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the open chords, so both parts fit together.",
+    "text": "Play A, D, E, A with your zone shapes, in any rhythm you like. Imagine a friend strumming the open chords, so both parts fit together.",
     "band": {
       "sound": "band",
       "chords": ["A", "D", "E", "A"]

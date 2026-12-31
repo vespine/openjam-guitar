@@ -2,21 +2,42 @@
   "id": "jam-g-4",
   "title": "Jam in G",
   "key": "G",
-  "intro": "Put it all together: chords, zone and fills over one progression, with the band behind you.",
+  "intro": "Put it all together: chords, zone and fills over a verse and a chorus, with the band behind you.",
   "drill": {
-    "text": "G major pentatonic Box 2, up and down, one note per beat.",
     "startBpm": 70,
-    "band": {
-      "sound": "drums"
-    }
+    "steps": [
+      {
+        "text": "G major pentatonic Box 2, up and down, one note per beat.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Same box in groups of three: notes 1, 2, 3, then 2, 3, 4, then 3, 4, 5, and so on up. Come back down the same way.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Play four notes, then rest for four beats. Finish on a G, and start somewhere new each time.",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["G", "C"]
+        }
+      }
+    ]
   },
   "steps": [
     {
-      "text": "Today's progression is G, C, D, G: four beats on each chord at 70 BPM. Prefer G, D, Em, C? Choose Drums by the tempo, and the chords are up to you.",
+      "text": "Today is a short song at 70 BPM. The verse is G, C, D, G and the chorus is G, D, Em, C, four beats on each chord.",
       "seconds": 30
     },
     {
-      "text": "First, strum it with open chords until it feels easy.",
+      "text": "Verse: G, C, D, G with open chords, until the rhythm feels easy.",
+      "strum": "L-DUL-DU",
       "seconds": 60,
       "band": {
         "sound": "band",
@@ -24,27 +45,28 @@
       }
     },
     {
-      "text": "Next, play it with the zone shapes in the tab.",
+      "text": "Chorus: G, D, Em, C with the zone shapes in the tab. Strum every beat, stronger than the verse.",
+      "strum": "D-D-D-D-",
       "seconds": 90,
       "band": {
         "sound": "band",
-        "chords": ["G", "C", "D", "G"]
+        "chords": ["G", "D", "Em", "C"]
       }
     },
     {
-      "text": "Then swap: 4 bars of chords, 4 bars of fills from Box 2. End each fill on a G.",
+      "text": "Both together: play fills from Box 2 over the verse, then strum the chorus. End each fill on a G.",
       "seconds": 120,
       "band": {
         "sound": "band",
-        "chords": ["G", "C", "D", "G"]
+        "chords": ["G", "C", "D", "G", "G", "D", "Em", "C"]
       }
     }
   ],
   "apply": {
-    "text": "Play it like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
+    "text": "Play the whole song like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
     "band": {
       "sound": "band",
-      "chords": ["G", "C", "D", "G"]
+      "chords": ["G", "C", "D", "G", "G", "D", "Em", "C"]
     }
   },
   "done": "You keep going for 2 minutes without stopping, even if you have to simplify.",

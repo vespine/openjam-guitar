@@ -4,12 +4,36 @@
   "key": "D",
   "intro": "The same four chords, all between frets 2 and 7. No jumping around the neck, and a higher sound than open chords.",
   "drill": {
-    "text": "Last session's open chords: D, A, Bm, G. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["D", "A", "Bm", "G"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's open chords: D, A, Bm, G. Use the rhythm you learned.",
+        "strum": "D---DUDU",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["D", "A", "Bm", "G"]
+        }
+      },
+      {
+        "text": "New order: D, G, D, A. Strum only the three thinnest strings and make each one ring. They tell you if a chord is major or minor.",
+        "strum": "H-H-H-H-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["D", "G", "D", "A"]
+        }
+      },
+      {
+        "text": "Strum once per bar: D, A, Bm, G. Move early, so your fingers are down before the next beat 1.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["D", "A", "Bm", "G"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now I–V–vi–IV: D, A, Bm, G. Four beats each at 60 BPM.",
+      "text": "Now I–V–vi–IV: D, A, Bm, G. Use this key's rhythm, and keep it light.",
+      "strum": "D---DUDU",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play D, G, A, D with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the open chords, so both parts fit together.",
+    "text": "Play D, G, A, D with your zone shapes, in any rhythm you like. Imagine a friend strumming the open chords, so both parts fit together.",
     "band": {
       "sound": "band",
       "chords": ["D", "G", "A", "D"]

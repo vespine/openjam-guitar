@@ -18,7 +18,8 @@ Tap the lesson's name on Today and pick one. Start the 10-minute session, and ta
 - [ ] **Key of Dm: fills.** Box 4 has only two D notes. Is that enough to land on?
 - [ ] Any lesson: did you have to read something twice? Which step?
 
-## New drills, in the four E lessons
+## New drills, in every key
+- [ ] ★ Each key has its own rhythm in drill 3. Try two or three: driving in A, country in G, reggae in F, funk in B♭. Do they feel right to play, and which are too hard at 60?
 - [ ] ★ **Key of E: the chords.** The drill has a new job each minute. Is it less boring? Is a minute long enough for each?
 - [ ] Are the strumming arrows easy to read while you play? Do they stay put between steps?
 - [ ] **Key of E: one zone**, drill 2: thick strings, then thin. Is it clear which strings to hit?

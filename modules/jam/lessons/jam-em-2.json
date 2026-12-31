@@ -4,12 +4,36 @@
   "key": "Em",
   "intro": "Chords one, four and five of E minor: Em, Am and Bm, all between frets 5 and 9. All three are minor, which gives a darker sound than last session.",
   "drill": {
-    "text": "Last session's open chords: Em, C, G, D. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["Em", "C", "G", "D"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's open chords: Em, C, G, D. Use the rhythm you learned.",
+        "strum": "D-DUDUDU",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["Em", "C", "G", "D"]
+        }
+      },
+      {
+        "text": "Same chords in a new order: Em, C, D, Em. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
+        "strum": "L-H-L-H-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["Em", "C", "D", "Em"]
+        }
+      },
+      {
+        "text": "Eight light strums per bar: Em, C, G, D. Keep your wrist loose; staying relaxed is what makes you fast.",
+        "strum": "DUDUDUDU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["Em", "C", "G", "D"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now stay at home for longer: Em, Em, Am, Bm. Four beats each at 60 BPM.",
+      "text": "Now stay at home for longer: Em, Em, Am, Bm. Strum on 2 and 4, and loosen your grip after each strum so it stops short.",
+      "strum": "--D---D-",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play Em, Am, Bm, Em with your zone shapes, short and light on beats 2 and 4. Lift your fingers a little after each strum to cut it short.",
+    "text": "Play Em, Am, Bm, Em with your zone shapes, in any rhythm you like. Lift your fingers a little after a strum to cut it short.",
     "band": {
       "sound": "band",
       "chords": ["Em", "Am", "Bm", "Em"]

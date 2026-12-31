@@ -4,12 +4,36 @@
   "key": "G",
   "intro": "The same four chords, all between frets 2 and 7. No jumping around the neck, and a higher sound than open chords.",
   "drill": {
-    "text": "Last session's open chords: G, D, Em, C. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["G", "D", "Em", "C"]
-    }
+    "steps": [
+      {
+        "text": "Warm up with last session's open chords: G, D, Em, C. Use the rhythm you learned.",
+        "strum": "L-DUL-DU",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["G", "D", "Em", "C"]
+        }
+      },
+      {
+        "text": "Same chords in a new order: G, C, Em, D. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
+        "strum": "L-H-L-H-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["G", "C", "Em", "D"]
+        }
+      },
+      {
+        "text": "Strum once per bar: G, D, Em, C. Move early, so your fingers are down before the next beat 1.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["G", "D", "Em", "C"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -29,7 +53,8 @@
       }
     },
     {
-      "text": "Now I–V–vi–IV: G, D, Em, C. Four beats each at 60 BPM.",
+      "text": "Now I–V–vi–IV: G, D, Em, C. Use this key's rhythm, and keep it light.",
+      "strum": "L-DUL-DU",
       "seconds": 90,
       "band": {
         "sound": "band",
@@ -38,7 +63,7 @@
     }
   ],
   "apply": {
-    "text": "Play G, C, D, G with your zone shapes, short and light on beats 2 and 4. Imagine a friend strumming the open chords, so both parts fit together.",
+    "text": "Play G, C, D, G with your zone shapes, in any rhythm you like. Imagine a friend strumming the open chords, so both parts fit together.",
     "band": {
       "sound": "band",
       "chords": ["G", "C", "D", "G"]

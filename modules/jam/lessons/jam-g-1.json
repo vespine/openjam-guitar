@@ -4,18 +4,36 @@
   "key": "G",
   "intro": "Songs in G mostly use these chords: G, Am, Bm, C, D, Em. Four of them do most of the work: G is one (I), C is four (IV), D is five (V) and Em is six (vi).",
   "drill": {
-    "text": "G, C, D, G: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["G", "C", "D", "G"]
-    }
+    "steps": [
+      {
+        "text": "Finger each chord in the tab and pick it one string at a time until every note rings. All four are open chords, so listen for strings your fingers mute by accident.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "G, C, D, G: one strum per beat, four beats on each chord, changing on beat 1. Slow down if there's a gap.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["G", "C", "D", "G"]
+        }
+      },
+      {
+        "text": "Same chords, country style: only the thick strings on 1 and 3, then a strum down and up across them all.",
+        "strum": "L-DUL-DU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["G", "C", "D", "G"]
+        }
+      }
+    ]
   },
   "steps": [
-    {
-      "text": "Finger each chord in the tab and pick it one string at a time until every note rings. All four are open chords, so listen for strings your fingers mute by accident.",
-      "seconds": 60
-    },
     {
       "text": "Strum each chord four times, saying its number out loud: one, four, five, six.",
       "seconds": 60,
@@ -24,19 +42,30 @@
       }
     },
     {
-      "text": "Rock progression, I–IV–V–I: G, C, D, G. Four beats each at 60 BPM, changing on beat 1.",
-      "seconds": 90,
-      "band": {
-        "sound": "band",
-        "chords": ["G", "C", "D", "G"]
-      }
-    },
-    {
       "text": "Pop progression, I–V–vi–IV: G, D, Em, C. Four beats each at 60 BPM. You'll know it from hundreds of songs.",
+      "strum": "D-D-D-D-",
       "seconds": 90,
       "band": {
         "sound": "band",
         "chords": ["G", "D", "Em", "C"]
+      }
+    },
+    {
+      "text": "Now leave gaps: strum on beats 2 and 4 only. In between, rest your strumming hand on the strings to stop them.",
+      "strum": "--D---D-",
+      "seconds": 60,
+      "band": {
+        "sound": "band",
+        "chords": ["G", "D", "Em", "C"]
+      }
+    },
+    {
+      "text": "A new order, I–IV–vi–V: G, C, Em, D. Bring back the rhythm from the drill.",
+      "strum": "L-DUL-DU",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["G", "C", "Em", "D"]
       }
     }
   ],
@@ -46,7 +75,7 @@
       "sound": "drums"
     }
   },
-  "done": "Both progressions loop 4 times at 60 BPM without a gap.",
+  "done": "G, C, D, G and G, D, Em, C each loop 4 times at 60 BPM without a gap.",
   "chords": [
     {
       "name": "G",

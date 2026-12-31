@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chordShape, fretRange, parseFrets } from '../theory/caged.js';
-import { keyChords, parseChord } from '../theory/keys.js';
+import { chordNotes, keyChords, parseChord } from '../theory/keys.js';
 import { pitchAt, pitchClass } from '../theory/notes.js';
 import { neckModel } from '../tools/fretboard.js';
 import { drillSteps } from '../app/steps.js';
@@ -177,4 +177,20 @@ test('a minor key has its own chords, plus the major 5', () => {
   assert.match(problems(chord('Bm', 'x24432', 'x13421')), /Bm is not in the key of E/);
   assert.match(minor({ neck: { show: 'chord', shape: 'A' } }), /neck\.shape should be one of Am, Em, Dm/);
   assert.match(problems({ neck: { show: 'chord', shape: 'Am' } }), /neck\.shape should be one of C, A, G, E, D/);
+});
+
+test('where a drill uses only the thin strings, they have the note that makes each chord major or minor', () => {
+  let found = 0;
+  for (const lesson of lessons) {
+    for (const { band } of drillSteps(lesson).filter(({ strum }) => strum === 'H-H-H-H-')) {
+      const { chords } = lessons.find(({ id }) => id === lesson.id.replace(/\d$/, '1')); // last session's
+      for (const name of band.chords) {
+        const frets = parseFrets(chords.find((chord) => chord.name === name).frets).slice(3);
+        const played = new Set(frets.map((fret, i) => pitchAt(i + 3, fret)));
+        assert.ok(played.has(pitchClass(chordNotes(name)[1])), `${lesson.id} ${name}`);
+        found++;
+      }
+    }
+  }
+  assert.equal(found, 20);
 });

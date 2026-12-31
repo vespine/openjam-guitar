@@ -4,11 +4,31 @@
   "key": "Am",
   "intro": "Put it all together with the band, plus one new chord. Swap Em for E and the pull back to Am gets much stronger.",
   "drill": {
-    "text": "A minor pentatonic Box 1, up and down, one note per beat.",
     "startBpm": 70,
-    "band": {
-      "sound": "drums"
-    }
+    "steps": [
+      {
+        "text": "A minor pentatonic Box 1, up and down, one note per beat.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Same box in groups of three: notes 1, 2, 3, then 2, 3, 4, then 3, 4, 5, and so on up. Come back down the same way.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Play four notes, then rest for four beats. Finish on an A, and start somewhere new each time.",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["Am", "Dm"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -17,6 +37,7 @@
     },
     {
       "text": "Today's progression is Am, Dm, E, Am: four beats on each chord at 70 BPM. Play it with the zone shapes in the tab.",
+      "strum": "D--UD-DU",
       "seconds": 90,
       "band": {
         "sound": "band",

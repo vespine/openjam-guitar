@@ -4,12 +4,36 @@
   "key": "Em",
   "intro": "E minor pentatonic Box 1 sits right on the open chords from session 1. It has the same five notes as G major pentatonic, but now E is home.",
   "drill": {
-    "text": "Session 1's open chords: Em, C, D, Em. One strum per beat, four beats each.",
     "startBpm": 60,
-    "band": {
-      "sound": "bass",
-      "chords": ["Em", "C", "D", "Em"]
-    }
+    "steps": [
+      {
+        "text": "Session 1's open chords: Em, C, D, Em. One strum per beat, four beats each.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["Em", "C", "D", "Em"]
+        }
+      },
+      {
+        "text": "Same chords, with this key's rhythm from the first session. Keep your hand moving where there's no arrow.",
+        "strum": "D-DUDUDU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["Em", "C", "D", "Em"]
+        }
+      },
+      {
+        "text": "Strum beat 1, then count 2, 3, 4 while it rings. Those gaps are where your fills will go.",
+        "strum": "D-------",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["Em", "C", "D", "Em"]
+        }
+      }
+    ]
   },
   "steps": [
     {
@@ -37,7 +61,7 @@
     }
   ],
   "apply": {
-    "text": "Go round Em, C and D: 4 beats of each chord, then 4 beats of fill. Leave gaps; a short fill sounds better than a busy one.",
+    "text": "Question and answer: a short fill that stops anywhere, then one that lands on the chord's best note, from Focus 4. Leave gaps.",
     "band": {
       "sound": "band",
       "chords": ["Em", "Em", "C", "C", "D", "D"]
