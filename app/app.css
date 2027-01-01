@@ -255,6 +255,10 @@ h4 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-muted); }
 .lesson-list button[aria-current] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
 .lesson { scroll-margin-top: 12px; outline: none; }
 .lesson, .lesson-columns, .lesson-columns > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+/* Every tab of a lesson in one place, as big as the biggest, with one on show. */
+.tab-pages { display: grid; flex: 1; }
+.tab-page { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; }
+.tab-page.away { visibility: hidden; }
 .lesson .neck-area, .lesson .tab-area { grid-area: auto; }
 .lesson .neck-area h3 { margin-bottom: 8px; }
 .minutes { margin-left: 10px; font: 400 17px/1 Barlow, system-ui, sans-serif; }
@@ -421,7 +425,7 @@ sup { font-size: 0.6em; line-height: 0; vertical-align: 0.5em; }
   .controls .choice span { padding: 0 12px; }
   .neck-head h3 { font-size: 26px; }
   /* Chord tabs are narrow, so the fingers fit beside them. */
-  .lesson-tab:has(.fingerings) { flex-direction: row; gap: 20px; }
+  .tab-page:has(.fingerings) { flex-direction: row; gap: 20px; }
   .lesson-tab .tab { flex: none; }
   .lesson-tab .fingerings { font-size: 17px; line-height: 1.4; }
   button.mark { margin: 4px 3px 0; }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chordShape, fretRange, isVoicing, nearestShape, openChord, parseFrets, shapesOf, shapeVoicing, shapeWindows } from './caged.js';
+import { chordShape, fretRange, isVoicing, nearestShape, openChord, parseFrets, shapeOf, shapesOf, shapeVoicing, shapeWindows } from './caged.js';
 import { canFinger } from '../scripts/validate-lessons.js';
 import { chordFamily, keyName } from './keys.js';
 import { pitchClass } from './notes.js';
@@ -143,4 +143,11 @@ test('a seventh may leave out its fifth, but never the note that makes it a seve
   assert.ok(isVoicing(parseFrets('x32310'), 'C7'));
   assert.ok(!isVoicing(parseFrets('x32010'), 'C7'));
   assert.ok(!isVoicing(parseFrets('x32310'), 'C'));
+});
+
+test('a shape with some strings left out is still that shape', () => {
+  assert.equal(shapeOf('x3201x', 'C'), 'C');
+  assert.equal(shapeOf('x8756x', 'F'), 'C');
+  assert.equal(shapeOf('x3555x', 'C'), 'A');
+  assert.equal(shapeOf('x 10 9 7 8 x', 'G'), 'C');
 });

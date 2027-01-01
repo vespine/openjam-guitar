@@ -3,21 +3,21 @@
 import { choices } from './choices.js';
 import { el } from './dom.js';
 import { Follow } from './follow.js';
-import { lessonNeck, lessonPick, lessonTab } from './lessons.js';
+import { keyVoicings, lessonNeck, lessonTab, partNeck } from './lessons.js';
 import { drillSteps, minutes, pageAt, strumBeats } from './steps.js';
-import { centreOn, focusMark, fretboard, voicingModel } from '../tools/fretboard.js';
+import { parseChord } from '../theory/keys.js';
+import { centreOn, focusMark, fretboard, shapesModel, voicingModel } from '../tools/fretboard.js';
 import { tabBlock } from '../tools/tab.js';
 
 let label = 'note'; // what the dots say, kept from one chord and lesson to the next
 
 /**
- * `voicings` are the key's six chords, for the buttons above the neck.
+ * `unitLessons` are the lessons of its unit: the chords can come from an earlier one.
  * `following` is whether the neck follows the band's chords, and `onFollowing` gets a new choice.
  * `onBacking` runs when another page may need another backing, with how soon to change: see Arranger.change.
  */
-export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onBacking }) {
+export function lessonParts({ lesson, bpm, unitLessons, following, onFollowing, onBacking }) {
   const guide = el('div', { className: 'panel guide' });
-  const tab = el('div', { className: 'panel tab-area lesson-tab' }, tabBlock(lessonTab(lesson)), ...fingerings(lesson));
 
   const drill = drillSteps(lesson);
   const stepNote = (steps, i) => `Step ${i + 1} of ${steps.length} · about ${minutes(steps[i].seconds)}`;
@@ -37,7 +37,20 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
     { ...lesson.apply, id: 'apply', label: 'Apply', note: `Done when: ${lesson.done}` },
   ];
 
+  // Parts with the same neck share it. Every tab stays on the page, so its box never changes size.
+  const views = new Map();
+  for (const each of pages) {
+    const name = JSON.stringify(each.neck ?? null);
+    if (!views.has(name)) {
+      const view = partNeck(lesson, each.neck, unitLessons);
+      views.set(name, { ...view, voicings: keyVoicings(view.from, unitLessons), tab: el('div', { className: 'tab-page' }, ...tabOf(view)) });
+    }
+    each.view = views.get(name);
+  }
+  const tab = el('div', { className: 'panel tab-area lesson-tab' }, el('div', { className: 'tab-pages' }, ...[...views.values()].map((view) => view.tab)));
+
   let page; // the one on show
+  let view = pages[0].view; // its neck and chords
   let onTimer = true; // steps move on with the timer, until you pick one yourself
 
   const pageOf = (id) => pages.find((each) => each.id === id);
@@ -62,6 +75,7 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   function draw(id) {
     page = id;
     const { text, note, strum } = pageOf(page);
+    see(pageOf(page).view);
     const buttons = choices({
       legend: 'Part of the lesson', name: 'guide', value: page,
       options: pages.map(({ id, label }) => [id, label]),
@@ -80,13 +94,12 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   }
 
   const follow = new Follow(following);
-  let keyPick = lessonPick(lesson); // the shape or box on the lesson's own neck
+  let keyPick = view.pick; // the shape or box on the lesson's own neck
   let chordPick; // another shape of the chord on show, or undefined for the lesson's
 
-  const chordButtons = voicings.map((voicing, i) => el('button', {
+  // Every view has the same six chords, played in different places.
+  const chordButtons = view.voicings.map((voicing) => el('button', {
     type: 'button',
-    // Coloured like the neck: the home chord as a root, the lesson's others as chord notes.
-    className: !voicing.taught ? '' : i === 0 ? 'home' : 'taught',
     onclick: () => update(() => follow.tap(voicing.name)),
   }, el('span', { className: 'chord-number' }, String(voicing.number)), voicing.name));
   const modeButtons = Object.entries({ follow: 'Follow', key: `Key of ${lesson.key}` }).map(([mode, text]) => el('button', {
@@ -111,6 +124,16 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
         el('div', { className: 'row chord-buttons', role: 'group', ariaLabel: 'Hold a chord' }, ...chordButtons))),
     boardArea);
 
+  /** Shows the neck and tab of a part. If they're the ones on show already, it leaves them as they are. */
+  function see(next) {
+    for (const { tab } of views.values()) tab.classList.toggle('away', tab !== next.tab);
+    if (next === view) return;
+    view = next;
+    keyPick = view.pick;
+    chordPick = undefined;
+    drawNeck();
+  }
+
   /** Changes what the neck follows. Another chord starts in the lesson's shape. */
   function update(change) {
     const before = follow.shown;
@@ -122,7 +145,7 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   /** Marks the chord the band is on and the one after it, or neither, and moves the neck if it's following. */
   function mark(playing) {
     chordButtons.forEach((button, i) => {
-      const { name } = voicings[i];
+      const { name } = view.voicings[i];
       button.classList.toggle('playing', name === playing?.chord);
       button.classList.toggle('upcoming', name === playing?.upcoming && name !== playing.chord);
     });
@@ -136,19 +159,23 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
   }
 
   function drawNeck() {
-    const chord = voicings.find(({ name }) => name === follow.shown);
+    const chord = view.voicings.find(({ name }) => name === follow.shown);
     // In a lesson about a pentatonic, a chord shows which notes to land on. "Fingers" still shows how to play it.
-    const overBox = lesson.neck.show !== 'chord' && label !== 'finger';
+    const overBox = view.show !== 'chord' && label !== 'finger';
     const showChord = chord && !overBox;
-    const model = showChord ? voicingModel(chord, chordPick) : lessonNeck(lesson, { pick: keyPick, over: chord?.name });
-    const pick = showChord ? model.pick : keyPick;
+    // A part about some shapes shows those of each chord. They are major shapes.
+    const shapes = showChord && view.own && view.show === 'chord' && chordPick === undefined && !parseChord(chord.name).minor ? view.pick : null;
+    const model = shapes ? shapesModel({ name: chord.name, shapes })
+      : showChord ? voicingModel(chord, chordPick)
+        : lessonNeck(view.from, { show: view.show, pick: keyPick, over: chord?.name });
+    const pick = shapes ?? (showChord ? model.pick : keyPick);
     // Only a chord has fingers. Without one, show notes, but remember the choice for the next chord.
     const shown = !chord && label === 'finger' ? 'note' : label;
     const board = fretboard(model, {
       label: shown,
       pick,
       onMark: (name, fret) => {
-        const picked = name === pick ? 'all' : name;
+        const picked = name === pick ? 'all' : name; // from several, a tap picks just that one
         if (showChord) {
           // Hold still while you look at another shape.
           follow.hold();
@@ -161,7 +188,13 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
       },
     });
     title.textContent = model.title;
-    chordButtons.forEach((button, i) => { button.ariaPressed = String(voicings[i] === chord); });
+    chordButtons.forEach((button, i) => {
+      const { taught } = view.voicings[i];
+      button.ariaPressed = String(view.voicings[i] === chord);
+      // Coloured like the neck: the home chord as a root, the lesson's others as chord notes.
+      button.classList.toggle('home', Boolean(taught) && i === 0);
+      button.classList.toggle('taught', Boolean(taught) && i > 0);
+    });
     for (const button of modeButtons) button.ariaPressed = String(button.value === follow.mode);
     for (const input of labels.querySelectorAll('input')) {
       input.checked = input.value === shown;
@@ -173,6 +206,11 @@ export function lessonParts({ lesson, bpm, voicings, following, onFollowing, onB
 
   draw('intro');
   return { neck, guide, tab, show, goTo, follow: followTimer, backing, mark, draw: drawNeck };
+}
+
+/** The tab for a part's neck: its shapes or boxes, or else the chords of its lesson. */
+function tabOf({ from, show, pick, own }) {
+  return own ? [tabBlock(lessonNeck(from, { show, pick }).tab)] : [tabBlock(lessonTab(from)), ...fingerings(from)];
 }
 
 /** One bar of a strumming pattern: arrows over the count. */

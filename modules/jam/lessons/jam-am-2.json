@@ -10,6 +10,9 @@
         "text": "Warm up with last session's low chords: Am, F, C, G. Use the rhythm you learned.",
         "strum": "D--UD-DU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-am-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["Am", "F", "C", "G"]
@@ -19,6 +22,9 @@
         "text": "New order: Am, F, G, Am. Strum only the three thinnest strings and make each one ring. They tell you if a chord is major or minor.",
         "strum": "H-H-H-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-am-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["Am", "F", "G", "Am"]
@@ -28,6 +34,9 @@
         "text": "Strum once per bar: Am, F, C, G. Move early, so your fingers are down before the next beat 1.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-am-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["Am", "F", "C", "G"]

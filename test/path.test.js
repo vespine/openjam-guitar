@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chosenSession, nextSession } from '../app/path.js';
+import { chosenSession, lastModuleFirst, nextSession } from '../app/path.js';
 
 const lessons = ['e1', 'e2', 'e3', 'e4', 'a1', 'a2'].map((id) => ({ id, drill: { startBpm: 60 } }));
 
@@ -67,4 +67,13 @@ test('a lesson chosen in the Library is a review if you have done it before', ()
   assert.equal(chosenSession(lessons[0], history('e1')).review, true);
   assert.equal(chosenSession(lessons[1], history('e1')).review, false);
   assert.equal(chosenSession(lessons[0], history('e1+')).review, false);
+});
+
+test('the next lesson comes from the module you played last, but a review does not change that', () => {
+  const lists = [['a1', 'a2'], ['n1', 'n2']].map((ids) => ids.map((id) => ({ id })));
+  const order = (sessions) => lastModuleFirst(lists, sessions).map(({ id }) => id).join(' ');
+  assert.equal(order([]), 'a1 a2 n1 n2');
+  assert.equal(order([{ ts: 1, lesson: 'a1' }, { ts: 2, lesson: 'n1' }]), 'n1 n2 a1 a2');
+  assert.equal(order([{ ts: 2, lesson: 'n1' }, { ts: 1, lesson: 'a1' }]), 'n1 n2 a1 a2');
+  assert.equal(order([{ ts: 1, lesson: 'n1' }, { ts: 2, lesson: 'a1', review: true }]), 'n1 n2 a1 a2');
 });

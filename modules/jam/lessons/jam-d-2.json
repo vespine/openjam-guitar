@@ -10,6 +10,9 @@
         "text": "Warm up with last session's open chords: D, A, Bm, G. Use the rhythm you learned.",
         "strum": "D---DUDU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-d-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["D", "A", "Bm", "G"]
@@ -19,6 +22,9 @@
         "text": "New order: D, G, D, A. Strum only the three thinnest strings and make each one ring. They tell you if a chord is major or minor.",
         "strum": "H-H-H-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-d-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["D", "G", "D", "A"]
@@ -28,6 +34,9 @@
         "text": "Strum once per bar: D, A, Bm, G. Move early, so your fingers are down before the next beat 1.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-d-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["D", "A", "Bm", "G"]

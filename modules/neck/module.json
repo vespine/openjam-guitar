@@ -1,0 +1,11 @@
+{
+  "id": "neck",
+  "title": "Across the neck",
+  "summary": "Play one chord all over the neck. Link its CAGED shapes and the scale boxes around them, so you're never stuck in one place.",
+  "units": [
+    {
+      "title": "C and A shapes, in C",
+      "lessons": ["neck-c-1", "neck-c-2", "neck-c-3", "neck-c-4"]
+    }
+  ]
+}

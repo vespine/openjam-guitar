@@ -21,6 +21,13 @@ export function nextSession(lessons, sessions) {
   return plan(unfinished ?? finished[0], played, !unfinished);
 }
 
+/** The lessons in path order, starting with the list played last. `lists` has the lessons of each module. A review doesn't count. */
+export function lastModuleFirst(lists, sessions) {
+  const last = inOrder(sessions).findLast(({ lesson, review }) => !review && lists.flat().some(({ id }) => id === lesson));
+  const current = lists.find((list) => list.some(({ id }) => id === last?.lesson));
+  return [...(current ?? []), ...lists.filter((list) => list !== current).flat()];
+}
+
 /** The same for a lesson picked by hand. */
 export function chosenSession(lesson, sessions) {
   const played = inOrder(sessions);

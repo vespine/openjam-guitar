@@ -1,0 +1,120 @@
+{
+  "id": "neck-c-4",
+  "title": "C to A jam",
+  "key": "C",
+  "intro": "Put it together: two shapes, one long scale and the band. The trick is to pick the shape that's closest.",
+  "drill": {
+    "startBpm": 70,
+    "steps": [
+      {
+        "text": "Both boxes as one scale: three notes on each string, up and down, one note per beat.",
+        "seconds": 60,
+        "neck": {
+          "show": "major",
+          "boxes": [
+            4,
+            5
+          ]
+        },
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "C with the A shape at fret 3, then F and G with the C shape. Your index finger only goes from fret 3 to 5 to 7. Pick each chord slowly.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "C, F, G, C with those shapes, one strum per beat. Start moving on beat 4.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["C", "F", "G", "C"]
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "text": "Today is a short song at 70 BPM. The verse is C, F, G, C and the chorus is F, G, C, C, four beats on each chord.",
+      "seconds": 30
+    },
+    {
+      "text": "Verse: C, F, G, C with the closest shapes, until the rhythm feels easy.",
+      "strum": "D-DU-UDU",
+      "seconds": 60,
+      "band": {
+        "sound": "band",
+        "chords": ["C", "F", "G", "C"]
+      }
+    },
+    {
+      "text": "Chorus: F, G, C, C with only the A shape, high up the neck. Short strums on 2 and 4, then a big slide back down for C.",
+      "strum": "--D---D-",
+      "seconds": 90,
+      "neck": {
+        "lesson": "neck-c-2"
+      },
+      "band": {
+        "sound": "band",
+        "chords": ["F", "G", "C", "C"]
+      }
+    },
+    {
+      "text": "Both together: strum the verse, then play fills over the chorus, from one box into the other. End each fill on a C, or on a G over the G chord.",
+      "seconds": 120,
+      "neck": {
+        "show": "major",
+        "boxes": [
+          4,
+          5
+        ]
+      },
+      "band": {
+        "sound": "band",
+        "chords": ["C", "F", "G", "C", "F", "G", "C", "C"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Play the whole song like a gig: 2 minutes without stopping. If you get lost, play only beat 1 of each bar until you're back.",
+    "neck": {
+      "show": "major",
+      "boxes": [
+        4,
+        5
+      ]
+    },
+    "band": {
+      "sound": "band",
+      "chords": ["C", "F", "G", "C", "F", "G", "C", "C"]
+    }
+  },
+  "done": "The song goes round 3 times at 70 BPM without a gap.",
+  "chords": [
+    {
+      "name": "C",
+      "frets": "x35553",
+      "fingers": "x12341",
+      "altFingers": "x13331"
+    },
+    {
+      "name": "F",
+      "frets": "x8756x",
+      "fingers": "x4312x"
+    },
+    {
+      "name": "G",
+      "frets": "x 10 9 7 8 x",
+      "fingers": "x4312x"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "A"
+  }
+}

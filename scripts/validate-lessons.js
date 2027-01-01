@@ -66,6 +66,25 @@ export function canFinger(frets, fingers) {
     finger === other ? fret === otherFret : finger > other || fret <= otherFret)));
 }
 
+const partsOf = (lesson) => [...drillSteps(lesson), ...lesson.steps, lesson.apply];
+
+function checkPartNeck({ show, shapes, boxes, lesson }, key) {
+  if (Boolean(lesson) === Boolean(show || shapes || boxes)) return ["a part's neck needs either a lesson or something to show"];
+  if (lesson) return [];
+  const [wanted, other] = show === 'chord' ? ['shapes', boxes] : ['boxes', shapes];
+  if (other || !(shapes ?? boxes) || !show) return [`a part's neck with ${show} needs ${wanted}`];
+  const known = shapesOf(key);
+  return shapes?.every((shape) => known.includes(shape)) === false ? [`neck.shapes should be from ${known.join(', ')}`] : [];
+}
+
+/** The chords of another lesson only work if it comes first, in the same unit and key. */
+export function checkBorrowed(lesson, unitLessons) {
+  const earlier = unitLessons.slice(0, unitLessons.findIndex(({ id }) => id === lesson.id));
+  return partsOf(lesson).flatMap(({ neck }) => (neck?.lesson ? [neck.lesson] : []))
+    .filter((id) => !earlier.some((each) => each.id === id && each.chords && each.key === lesson.key))
+    .map((id) => `neck.lesson ${id} is not an earlier lesson with chords in this unit and key`);
+}
+
 export function checkLesson(lesson) {
   const found = checkFields(lesson, LESSON);
   if (found.length) return found;
@@ -81,7 +100,8 @@ export function checkLesson(lesson) {
   const { steps, text, band: drillBand, strum: drillStrum } = lesson.drill;
   if (!steps && !text) found.push('drill needs text or steps');
   if (steps && (text || drillBand || drillStrum)) found.push('drill with steps should not have its own text or band');
-  for (const { band, strum } of [...drillSteps(lesson), ...lesson.steps, lesson.apply]) {
+  for (const { band, strum, neck } of partsOf(lesson)) {
+    if (neck) found.push(...checkPartNeck(neck, lesson.key));
     if (strum && !STRUM.test(strum)) found.push(`strum ${strum} should go down on the beat and up in between`);
     if (strum && /^-+$/.test(strum)) found.push(`strum ${strum} has no strums`);
     if (!band) continue;
@@ -123,6 +143,10 @@ export function checkModules(root) {
       const lesson = readJson(root, 'modules', id, 'lessons', `${file}.json`);
       const inLesson = checkLesson(lesson);
       if (lesson.id !== file) inLesson.push(`id should be ${file}`);
+      const unit = module.units.find((each) => each.lessons.includes(file));
+      if (unit && !inLesson.length) {
+        inLesson.push(...checkBorrowed(lesson, unit.lessons.filter((name) => files.includes(name)).map((name) => readJson(root, 'modules', id, 'lessons', `${name}.json`))));
+      }
       found.push(...inLesson.map((problem) => `${id}/lessons/${file}.json: ${problem}`));
     }
   }

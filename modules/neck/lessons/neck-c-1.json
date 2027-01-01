@@ -1,0 +1,99 @@
+{
+  "id": "neck-c-1",
+  "title": "The C shape",
+  "key": "C",
+  "intro": "Every major chord has five shapes along the neck, named after open chords: C, A, G, E and D. Learn to link them and you're never stuck in one place. First, the C shape.",
+  "drill": {
+    "startBpm": 60,
+    "steps": [
+      {
+        "text": "Play open C a new way: little finger on the A string, ring on the D string, middle on the B string. Pick each string until they all ring.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Strum C with those fingers, one strum per beat. Your index finger stays free, because it gets a job soon.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "band": {
+          "sound": "bass",
+          "chords": ["C"]
+        }
+      },
+      {
+        "text": "Same chord, new rhythm. Now and then, lift your fingers just off the strings and land them all together again.",
+        "strum": "D-DU-UDU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["C"]
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "text": "Slide the whole shape up five frets and put your index finger on the G string at fret 5. That's F. Leave out both E strings and pick the middle four.",
+      "seconds": 90,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Two frets higher, it's G. Slide between F and G without lifting your fingers off the strings.",
+      "seconds": 60,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "C, F, G, C: one strum per bar. Use the rest of the bar to slide to the next one.",
+      "strum": "D-------",
+      "seconds": 60,
+      "band": {
+        "sound": "bass",
+        "chords": ["C", "F", "G", "C"]
+      }
+    },
+    {
+      "text": "Now C, F, G, F, twice per bar. Let your little finger lead: on the A string it goes to frets 3, 8, 10 and 8.",
+      "strum": "D---D---",
+      "seconds": 90,
+      "band": {
+        "sound": "band",
+        "chords": ["C", "F", "G", "F"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Make up your own song from C, F and G, all with this one shape. Say each chord's name as you land on it.",
+    "band": {
+      "sound": "drums"
+    }
+  },
+  "done": "C, F, G, C loops 4 times at 60 BPM, and all four middle strings ring.",
+  "chords": [
+    {
+      "name": "C",
+      "frets": "x32010",
+      "fingers": "x32010",
+      "altFingers": "x43020"
+    },
+    {
+      "name": "F",
+      "frets": "x8756x",
+      "fingers": "x4312x"
+    },
+    {
+      "name": "G",
+      "frets": "x 10 9 7 8 x",
+      "fingers": "x4312x"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "C"
+  }
+}

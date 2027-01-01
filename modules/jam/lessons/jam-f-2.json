@@ -10,6 +10,9 @@
         "text": "Warm up with last session's low chords: F, C, Dm, B♭. Use the rhythm you learned.",
         "strum": "-U-U-U-U",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-f-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["F", "C", "Dm", "B♭"]
@@ -19,6 +22,9 @@
         "text": "Same chords in a new order: Dm, B♭, F, C. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
         "strum": "L-H-L-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-f-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["Dm", "B♭", "F", "C"]
@@ -28,6 +34,9 @@
         "text": "Strum once per bar: F, C, Dm, B♭. Move early, so your fingers are down before the next beat 1.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-f-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["F", "C", "Dm", "B♭"]

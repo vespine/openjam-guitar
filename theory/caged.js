@@ -55,10 +55,11 @@ export function shapeVoicing(shape, name, up = 0) {
   return { frets, fingers: frets.includes(0) ? open : moved };
 }
 
-/** Which of a chord's shapes these frets are, wherever they are on the neck. */
+/** Which of a chord's shapes these frets are, wherever they are on the neck. Some of its strings can be left out. */
 export function shapeOf(frets, name) {
-  const from = (list) => String(list.map((fret) => (fret === x ? x : fret - fretRange(list)[0])));
-  return shapesOf(name).find((shape) => from(parseFrets(frets)) === from(shapeVoicing(shape, name).frets));
+  const played = parseFrets(frets);
+  const isPart = (whole) => played.every((fret, string) => fret === x || fret === whole[string]);
+  return shapesOf(name).find((shape) => [0, 12].some((up) => isPart(shapeVoicing(shape, name, up).frets)));
 }
 
 /** The ways to play a chord, fullest first: [{ name, frets, fingers }], written as in lesson files. Leaves out the G shape, a hard stretch. */

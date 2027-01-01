@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pickString, stringsModel, neckModel, voicingModel } from './fretboard.js';
+import { pickString, stringsModel, neckModel, shapesModel, voicingModel } from './fretboard.js';
 import { pitchClass } from '../theory/notes.js';
 import { numbersFor, progressionIn } from './progressions.js';
 
@@ -213,4 +213,34 @@ test('a seventh on the neck shows its flat 7', () => {
   assert.match(e7.tab, /^D\|-0/m);
   assert.deepEqual(voicingModel({ name: 'C7' }, 'C7').windows, [[0, 3], [13, 15]]);
   assert.equal(neckModel({ pc: pitchClass('E'), mode: 'minor', pick: 1, over: 'E7' }).title, 'E7 over Box 1 · land on E, B or D');
+});
+
+test('two shapes of a chord side by side, each at its lowest place', () => {
+  const c = shapesModel({ name: 'C', shapes: ['C', 'A'] });
+  assert.equal(c.title, 'C chord · C and A shapes');
+  assert.deepEqual(c.windows, [[0, 3], [3, 5]]);
+  const lit = c.cells.map((string) => string.flatMap((cell, fret) => (cell && !cell.faded ? [fret] : [])));
+  assert.deepEqual(lit, [[], [3], [2, 5], [0, 5], [1, 5], [0, 3]]);
+  assert.equal(c.cells[1][3].finger, undefined, 'two shapes use different fingers for it');
+  assert.deepEqual(shapesModel({ name: 'F', shapes: ['C', 'A'] }).windows, [[5, 8], [8, 10]]);
+});
+
+test('one shape on its own says which fingers to use', () => {
+  const a = shapesModel({ name: 'C', shapes: ['A'] });
+  assert.equal(a.title, 'C chord · A shape');
+  assert.deepEqual([a.cells[1][3].finger, a.cells[2][5].finger], ['1', '2']);
+});
+
+test('the tab of two shapes names each one', () => {
+  assert.equal(shapesModel({ name: 'C', shapes: ['C', 'A'] }).tab.split('\n')[0], '   C shape  A shape');
+});
+
+test('two boxes joined: three notes on every string', () => {
+  const both = neckModel({ pc: pitchClass('C'), mode: 'major', pick: [4, 5] });
+  assert.equal(both.title, 'C major pentatonic · Boxes 4 and 5');
+  assert.deepEqual(both.windows, [[0, 3], [2, 5]]);
+  const lit = both.cells.map((string) => string.flatMap((cell, fret) => (cell && !cell.faded ? [fret] : [])));
+  assert.deepEqual(lit, [[0, 3, 5], [0, 3, 5], [0, 2, 5], [0, 2, 5], [1, 3, 5], [0, 3, 5]]);
+  assert.match(both.tab, /^E\|-0-3-5-/m);
+  assert.equal(neckModel({ pc: pitchClass('C'), mode: 'major', pick: [4, 5], over: 'F' }).title, 'F over Boxes 4 and 5 · land on A or C');
 });

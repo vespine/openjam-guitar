@@ -4,9 +4,9 @@ import { countThisWeek, dayOf } from '../dates.js';
 import { el } from '../dom.js';
 import { openLessonBox } from '../lesson-box.js';
 import { lessonParts } from '../lesson-parts.js';
-import { isMinor, keyVoicings, lessonPick, lessonPitch, loadModules } from '../lessons.js';
+import { isMinor, lessonPick, lessonPitch, loadModules } from '../lessons.js';
 import { openLogForm } from '../log-form.js';
-import { chosenSession, isFinished, nextSession } from '../path.js';
+import { chosenSession, isFinished, lastModuleFirst, nextSession } from '../path.js';
 import { changePractice } from '../practice.js';
 import { getSessions, getSettings, save } from '../storage.js';
 import { takeTurn } from '../turns.js';
@@ -46,7 +46,7 @@ function practicePage({ section, settings, sessions, modules }) {
     { lesson, unit, text: `${module.title} · session ${i + 1} of ${unit.lessons.length}` }))));
   const lessons = places.map((place) => place.lesson);
   const chosen = lessons.find((lesson) => lesson.id === chosenId);
-  const session = chosen ? chosenSession(chosen, sessions) : nextSession(lessons, sessions);
+  const session = chosen ? chosenSession(chosen, sessions) : nextSession(lastModuleFirst(modules.map(({ units }) => units.flatMap((unit) => unit.lessons)), sessions), sessions);
   const { lesson } = session;
   const key = lessonPitch(lesson);
 
@@ -56,7 +56,7 @@ function practicePage({ section, settings, sessions, modules }) {
   const { unit } = places.find((place) => place.lesson === lesson);
   const guided = lessonParts({
     ...session,
-    voicings: keyVoicings(lesson, unit.lessons),
+    unitLessons: unit.lessons,
     following: settings.neckFollow === 1,
     onFollowing: (on) => save({ settings: { neckFollow: Number(on) } }).catch(console.error),
     onBacking: (when) => pulse.refresh(when),

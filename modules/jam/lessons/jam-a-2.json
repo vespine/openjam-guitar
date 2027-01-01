@@ -10,6 +10,9 @@
         "text": "Warm up with last session's open chords: A, E, F♯m, D. Use the rhythm you learned.",
         "strum": "D-DUD-DU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-a-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["A", "E", "F♯m", "D"]
@@ -19,6 +22,9 @@
         "text": "New order: F♯m, D, A, E. Strum only the three thinnest strings and make each one ring. They tell you if a chord is major or minor.",
         "strum": "H-H-H-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-a-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["F♯m", "D", "A", "E"]
@@ -28,6 +34,9 @@
         "text": "Eight light strums per bar: A, E, F♯m, D. Keep your wrist loose; staying relaxed is what makes you fast.",
         "strum": "DUDUDUDU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-a-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["A", "E", "F♯m", "D"]

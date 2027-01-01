@@ -3,7 +3,7 @@
 import { fretRange, parseFrets, voicingsOf } from '../theory/caged.js';
 import { keyChords, majorFive, parseChord } from '../theory/keys.js';
 import { pitchClass } from '../theory/notes.js';
-import { neckModel, voicingModel } from '../tools/fretboard.js';
+import { neckModel, shapesModel, voicingModel } from '../tools/fretboard.js';
 import { chordTab } from '../tools/tab.js';
 
 async function read(path) {
@@ -41,10 +41,21 @@ export const lessonPick = ({ neck }) => neck.shape ?? neck.box ?? 'all';
 export const lessonPitch = ({ key }) => pitchClass(parseChord(key).root);
 export const isMinor = ({ key }) => parseChord(key).minor;
 
-/** The lesson's neck, with another shape or box picked, or a chord to play over, if given. */
-export function lessonNeck(lesson, { pick = lessonPick(lesson), over } = {}) {
-  if (lesson.neck.show === 'chord' && isMinor(lesson)) return voicingModel({ name: lesson.key }, pick);
-  return neckModel({ pc: lessonPitch(lesson), mode: lesson.neck.show, pick, over });
+/** The lesson's neck, with something else to show, another shape or box picked (or a list of them), or a chord to play over, if given. */
+export function lessonNeck(lesson, { show = lesson.neck.show, pick = lessonPick(lesson), over } = {}) {
+  if (show === 'chord' && Array.isArray(pick)) return shapesModel({ name: lesson.key, shapes: pick });
+  if (show === 'chord' && isMinor(lesson)) return voicingModel({ name: lesson.key }, pick);
+  return neckModel({ pc: lessonPitch(lesson), mode: show, pick, over });
+}
+
+/**
+ * What the neck and tab show during one part of a lesson: { from, show, pick, own }. `neck` is the part's own, if it has one.
+ * `from` is the lesson whose chords it uses: this one or an earlier one in its unit. `own` is whether the part picked shapes or boxes.
+ */
+export function partNeck(lesson, neck, unitLessons) {
+  const from = neck?.lesson ? unitLessons.find(({ id }) => id === neck.lesson) : lesson;
+  const pick = neck?.shapes ?? neck?.boxes;
+  return { from, show: neck?.show ?? from.neck.show, pick: pick ?? lessonPick(from), own: Boolean(pick) };
 }
 
 /**

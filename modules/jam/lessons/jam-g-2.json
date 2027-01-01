@@ -10,6 +10,9 @@
         "text": "Warm up with last session's open chords: G, D, Em, C. Use the rhythm you learned.",
         "strum": "L-DUL-DU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-g-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["G", "D", "Em", "C"]
@@ -19,6 +22,9 @@
         "text": "Same chords in a new order: G, C, Em, D. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
         "strum": "L-H-L-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-g-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["G", "C", "Em", "D"]
@@ -28,6 +34,9 @@
         "text": "Strum once per bar: G, D, Em, C. Move early, so your fingers are down before the next beat 1.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-g-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["G", "D", "Em", "C"]

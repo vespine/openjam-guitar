@@ -17,10 +17,16 @@ const FRETS = Array.from({ length: LAST_FRET + 1 }, (_, fret) => fret);
 
 /** What can be picked in a mode: CAGED shapes for chords, box numbers for pentatonics. */
 export const picksFor = (mode) => (mode === 'chord' ? SHAPES : BOXES);
-export const pickLabel = (pick) => (typeof pick === 'number' ? `Box ${pick}` : `${pick} shape`);
+/** One shape or box in words, or a list of them. */
+export function pickLabel(pick) {
+  const picks = [pick].flat();
+  const names = picks.join(', ').replace(/, (?=[^,]*$)/, ' and ');
+  const more = picks.length > 1;
+  return typeof picks[0] === 'number' ? `Box${more ? 'es' : ''} ${names}` : `${names} shape${more ? 's' : ''}`;
+}
 
 /**
- * Everything needed to draw the neck. `pick` is a shape, a box number or 'all'.
+ * Everything needed to draw the neck. `pick` is a shape, a box number or 'all'. It can also be a list of boxes, each then at its lowest place.
  * `title` is the caption without its frets.
  * `over` is a chord to play a pentatonic over: its notes then stand out instead of the key's own chord.
  */
@@ -35,7 +41,7 @@ export function neckModel({ pc, mode, pick, over = null }) {
   }
 
   const landing = over ? chordNotes(over) : [];
-  const windows = pick === 'all' ? [] : windowsOf(pick);
+  const windows = pick === 'all' ? [] : Array.isArray(pick) ? pick.map((box) => windowsOf(box)[0]) : windowsOf(pick);
   const shape = mode === 'chord' && pick !== 'all' ? chordShape(pick, root) : null;
   // A shape lights only the notes it plays; a box lights every note between its frets.
   const isLit = (string, fret) => windows.some(([first, last]) => (
@@ -61,6 +67,11 @@ export function neckModel({ pc, mode, pick, over = null }) {
     caption = `${title}, ${fretsText(windows)}`;
     if (mode === 'chord') {
       tab = chordTab([[root, chordShape(pick, root)]]);
+    } else if (Array.isArray(pick)) {
+      const notes = pick.flatMap((box) => boxNotes(box, root, scale));
+      // Boxes side by side share notes. Close together, all of them fit on one line.
+      tab = scaleTab(notes.filter(([string, fret], i) => i === notes.findIndex((each) => each[0] === string && each[1] === fret))
+        .sort((a, b) => a[0] - b[0] || a[1] - b[1]), 1);
     } else {
       caption += `, over the ${boxShape(pick, scale)}${scale === 'minor' ? 'm' : ''}-shape chord`;
       tab = scaleTab(boxNotes(pick, root, scale));
@@ -110,6 +121,27 @@ export function voicingModel({ name, frets, fingers }, pick = frets ? shapeOf(fr
   return { cells, marks, windows, pick, title, caption: title + (windows.length ? `, ${fretsText(windows)}` : ''), tab: places.length ? chordTab([[name, places[0].frets]]) : null };
 }
 
+/** The neck with several shapes of a chord on it, each at its lowest place. The tab has them side by side. */
+export function shapesModel({ name, shapes }) {
+  const places = shapes.map((shape) => shapeVoicing(shape, name));
+  const { cells, marks } = voicingModel({ name });
+  const playing = (string, fret) => places.filter((place) => place.frets[string] === fret);
+  const windows = places.map(({ frets }) => fretRange(frets));
+  const title = `${name} chord · ${pickLabel(shapes)}`;
+  return {
+    cells: cells.map((row, string) => row.map((cell, fret) => {
+      const [place] = playing(string, fret);
+      // Shapes can need different fingers for the same note, so only one on its own says which.
+      return cell && { ...cell, faded: !place, ...(place && shapes.length === 1 && { finger: place.fingers[string] }) };
+    })),
+    marks,
+    windows,
+    title,
+    caption: `${title}, ${fretsText(windows)}`,
+    tab: chordTab(places.map(({ frets }, i) => [pickLabel(shapes[i]), frets])),
+  };
+}
+
 /** What the strings can show. */
 export const NOTES_SHOWN = { plain: 'Plain notes', all: 'All notes', key: 'In key' };
 const OCTAVE = 12;
@@ -153,9 +185,11 @@ export function pickString(strings, tapped) {
 const fretsText = (windows) => `frets ${windows.map(([first, last]) => `${first} to ${last}`).join(' and ')}`;
 
 /** Draws a model. `label` is what the dots say: 'note', 'interval' or 'finger'.
-    With `onMark`, the frets where a shape or box starts are buttons, and `pick` is the one that's on. Low E is at the bottom, as in tab. */
+    With `onMark`, the frets where a shape or box starts are buttons, and `pick` is the one that's on, or a list. Low E is at the bottom, as in tab. */
 export function fretboard({ cells, marks, windows, caption }, { label = 'note', pick, onMark } = {}) {
   const inside = (fret) => windows.some(([first, last]) => fret >= first && fret <= last);
+  // Of several, only the ones on show are on, not the same shape again 12 frets up.
+  const isOn = (fret) => (Array.isArray(pick) ? windows.some(([first]) => first === fret) : marks[fret] === pick);
   const board = el('div', { className: 'board', role: onMark ? 'group' : 'img', ariaLabel: caption });
   for (let string = STRINGS.length - 1; string >= 0; string--) {
     board.append(el('div', { className: 'string-name' }, STRINGS[string]));
@@ -167,12 +201,12 @@ export function fretboard({ cells, marks, windows, caption }, { label = 'note', 
       board.append(square);
     });
   }
-  board.append(el('div'), ...FRETS.map((fret) => fretNumber(fret, marks[fret], pick, onMark)));
+  board.append(el('div'), ...FRETS.map((fret) => fretNumber(fret, marks[fret], isOn(fret), onMark)));
   return el('div', { className: 'neck' }, board);
 }
 
 /** The number under a fret. Where a shape or box starts it also says which, as a button if there's an `onMark`. */
-function fretNumber(fret, mark, pick, onMark) {
+function fretNumber(fret, mark, isOn, onMark) {
   const className = `fret-number${INLAYS.includes(fret) ? ' inlay' : ''}`;
   if (mark === undefined) return el('div', { className }, String(fret));
   const text = [el('span', { className: 'number' }, String(fret)), typeof mark === 'number' ? pickLabel(mark) : mark];
@@ -181,7 +215,7 @@ function fretNumber(fret, mark, pick, onMark) {
     type: 'button',
     className: `${className} mark`,
     ariaLabel: `${pickLabel(mark)}, fret ${fret}`,
-    ariaPressed: String(mark === pick),
+    ariaPressed: String(isOn),
     onclick: () => onMark(mark, fret),
   }, ...text);
 }

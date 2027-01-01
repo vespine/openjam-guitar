@@ -1,0 +1,127 @@
+{
+  "id": "neck-c-3",
+  "title": "Two boxes, one scale",
+  "key": "C",
+  "intro": "Each shape has a pentatonic box around it: Box 4 for the C shape, Box 5 for the A shape. Join them and your fills can travel.",
+  "drill": {
+    "startBpm": 60,
+    "steps": [
+      {
+        "text": "C major pentatonic Box 4, up and down, one note per beat. It sits around open C, so you know this area already.",
+        "seconds": 60,
+        "neck": {
+          "show": "major",
+          "boxes": [
+            4
+          ]
+        },
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Now Box 5, frets 2 to 5, up and down. It sits around the A shape of C.",
+        "seconds": 60,
+        "neck": {
+          "show": "major",
+          "boxes": [
+            5
+          ]
+        },
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Play four notes in Box 4, then four in Box 5, then swap back. Finish each four on a C.",
+        "seconds": 60,
+        "neck": {
+          "show": "major",
+          "boxes": [
+            4,
+            5
+          ]
+        },
+        "band": {
+          "sound": "band",
+          "chords": ["C", "F"]
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "text": "Look at both boxes on the neck. They share one note on every string: the top of Box 4 is the bottom of Box 5. Play just those shared notes, low to high.",
+      "seconds": 60,
+      "neck": {
+        "show": "major",
+        "boxes": [
+          4,
+          5
+        ]
+      },
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Play all three notes on each string, low to high, then come back down. Slide from the second note to the third, so your hand moves with you.",
+      "seconds": 90,
+      "neck": {
+        "show": "major",
+        "boxes": [
+          4,
+          5
+        ]
+      },
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "Find the C notes, the squares on the neck: A string fret 3, G string fret 5 and B string fret 1. Those are your landing spots.",
+      "seconds": 60,
+      "neck": {
+        "show": "major",
+        "boxes": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "text": "Strum a chord for a bar, then play a fill that starts in one box and ends in the other. After C and F, end on a C. After G, end on a G.",
+      "seconds": 90,
+      "neck": {
+        "show": "major",
+        "boxes": [
+          4,
+          5
+        ]
+      },
+      "band": {
+        "sound": "band",
+        "chords": ["C", "C", "F", "F", "G", "G"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Question and answer: ask in Box 4, answer in Box 5, then swap. Leave gaps; a short fill sounds better than a busy one.",
+    "neck": {
+      "show": "major",
+      "boxes": [
+        4,
+        5
+      ]
+    },
+    "band": {
+      "sound": "band",
+      "chords": ["C", "C", "F", "F", "G", "G"]
+    }
+  },
+  "done": "You can play both boxes up and down at 60 BPM, one note per beat, with no stop at the join.",
+  "neck": {
+    "show": "major",
+    "box": 4
+  }
+}

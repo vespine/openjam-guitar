@@ -1,0 +1,119 @@
+{
+  "id": "neck-c-2",
+  "title": "The A shape",
+  "key": "C",
+  "intro": "The same chord, one shape further up. The C shape and the A shape share a note, C on the A string at fret 3, and your hand turns around it.",
+  "drill": {
+    "startBpm": 60,
+    "steps": [
+      {
+        "text": "Last session's C shape: C, F, G, C. One strum per beat, four beats each.",
+        "strum": "D-D-D-D-",
+        "seconds": 60,
+        "neck": {
+          "lesson": "neck-c-1"
+        },
+        "band": {
+          "sound": "bass",
+          "chords": ["C", "F", "G", "C"]
+        }
+      },
+      {
+        "text": "New shape: an open A chord moved up three frets, with your index finger across fret 3 and the others at fret 5. It's C again. Pick it string by string.",
+        "seconds": 60,
+        "band": {
+          "sound": "drums"
+        }
+      },
+      {
+        "text": "Strum this C. If the high e string won't ring, leave it out. Four strings are plenty.",
+        "strum": "D-DU-UDU",
+        "seconds": 60,
+        "band": {
+          "sound": "band",
+          "chords": ["C"]
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "text": "Both Cs are on the neck now. Strum the C shape for one bar, then the A shape for the next. The finger on fret 3 of the A string changes, but the note stays.",
+      "strum": "D-------",
+      "seconds": 90,
+      "neck": {
+        "show": "chord",
+        "shapes": ["C", "A"]
+      },
+      "band": {
+        "sound": "bass",
+        "chords": ["C"]
+      }
+    },
+    {
+      "text": "Slide the A shape up: F at fret 8, then G at fret 10. It's the same slide as last session, with a new shape.",
+      "seconds": 60,
+      "band": {
+        "sound": "drums"
+      }
+    },
+    {
+      "text": "C, F, G, C with the A shape, two strums per bar. Look at the next fret before you slide.",
+      "strum": "D---D---",
+      "seconds": 60,
+      "band": {
+        "sound": "bass",
+        "chords": ["C", "F", "G", "C"]
+      }
+    },
+    {
+      "text": "Two bars on each chord, C, then F, then G: first the C shape, then the A shape. For F and G, the middle four strings are enough.",
+      "strum": "D-------",
+      "seconds": 90,
+      "neck": {
+        "show": "chord",
+        "shapes": ["C", "A"]
+      },
+      "band": {
+        "sound": "band",
+        "chords": ["C", "C", "F", "F", "G", "G"]
+      }
+    }
+  ],
+  "apply": {
+    "text": "Play C, F, G, C and choose either shape each time. Look for the shortest way to the next chord.",
+    "neck": {
+      "show": "chord",
+      "shapes": ["C", "A"]
+    },
+    "band": {
+      "sound": "band",
+      "chords": ["C", "F", "G", "C"]
+    }
+  },
+  "done": "You can swap C between its two shapes, landing on beat 1, 8 times in a row at 60 BPM.",
+  "chords": [
+    {
+      "name": "C",
+      "frets": "x35553",
+      "fingers": "x12341",
+      "altFingers": "x13331"
+    },
+    {
+      "name": "F",
+      "frets": "x 8 10 10 10 8",
+      "fingers": "x12341",
+      "altFingers": "x13331"
+    },
+    {
+      "name": "G",
+      "frets": "x 10 12 12 12 10",
+      "fingers": "x12341",
+      "altFingers": "x13331"
+    }
+  ],
+  "neck": {
+    "show": "chord",
+    "shape": "A"
+  }
+}

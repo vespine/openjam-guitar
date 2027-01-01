@@ -10,6 +10,9 @@
         "text": "Warm up with last session's open chords: C, G, Am, F. Use the rhythm you learned.",
         "strum": "D-DU-UD-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-c-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["C", "G", "Am", "F"]
@@ -19,6 +22,9 @@
         "text": "Same chords in a new order: C, Am, F, G. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
         "strum": "L-H-L-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-c-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["C", "Am", "F", "G"]
@@ -28,6 +34,9 @@
         "text": "Eight light strums per bar: C, G, Am, F. Keep your wrist loose; staying relaxed is what makes you fast.",
         "strum": "DUDUDUDU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-c-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["C", "G", "Am", "F"]

@@ -5,12 +5,12 @@ import { STRINGS } from '../theory/notes.js';
 
 const TOP_TO_BOTTOM = [5, 4, 3, 2, 1, 0];
 
-/** Notes played one at a time. Each is [string, fret], where fret can also be text such as '7b9'. */
-export function scaleTab(notes) {
+/** Notes played one at a time. Each is [string, fret], where fret can also be text such as '7b9'. `gap` is the dashes between them. */
+export function scaleTab(notes, gap = 2) {
   return TOP_TO_BOTTOM.map((row) => {
     const cells = notes.map(([string, fret]) => {
       const text = String(fret);
-      return (string === row ? text : '').padEnd(text.length + 2, '-');
+      return (string === row ? text : '').padEnd(text.length + gap, '-');
     });
     return `${STRINGS[row]}|-${cells.join('')}|`;
   }).join('\n');

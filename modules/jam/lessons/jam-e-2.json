@@ -10,6 +10,9 @@
         "text": "Warm up with last session's open chords: E, B, C♯m, A. Use the rhythm you learned.",
         "strum": "D-DU-UDU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-e-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["E", "B", "C♯m", "A"]
@@ -19,6 +22,9 @@
         "text": "Open chords in a new order: E, C♯m, A, B. Strum the thick strings on beats 1 and 3, thin ones on 2 and 4.",
         "strum": "L-H-L-H-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-e-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["E", "C♯m", "A", "B"]
@@ -28,6 +34,9 @@
         "text": "Strum once per bar: E, B, C♯m, A. Move early, so your fingers are down before the next beat 1.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-e-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["E", "B", "C♯m", "A"]

@@ -47,6 +47,7 @@ notes with. Minor units use the minor 5, and add the major 5 in session 4.
 | v0.1 | Core + Jam in a key (E, A, G, D, C) | Installs offline on the tablet; E unit works end to end |
 | v0.2 | Backing tracks from a built-in synth: each lesson step says what the band plays (`band`), and the player picks the most to hear | A full jam session works with no internet |
 | v0.3 | F and B flat (done), Em, Am and Dm (done). Ear and key-finding: see Maybe later | |
+| v0.3.5 | Across the neck: CAGED shapes and boxes, joined up. C and A shapes in C (done). Then G, E and D shapes in C, and the same in G | The first four sessions are worth playing |
 | v0.4 | Listening: tuner and single-note checks (pitchy) | Note checks dependable on the tablet's mic |
 | v0.5 | Classical module: arpeggio studies, notation via alphaTab | A month of real use |
 | v0.6 | Open to everyone: contributor guide, schema docs, CI validator | |

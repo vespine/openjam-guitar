@@ -7,11 +7,15 @@ import { chordNotes, keyChords, parseChord } from '../theory/keys.js';
 import { pitchAt, pitchClass } from '../theory/notes.js';
 import { neckModel } from '../tools/fretboard.js';
 import { drillSteps } from '../app/steps.js';
-import { checkLesson, checkModules } from '../scripts/validate-lessons.js';
+import { partNeck } from '../app/lessons.js';
+import { checkBorrowed, checkLesson, checkModules } from '../scripts/validate-lessons.js';
 
 const root = join(import.meta.dirname, '..');
 
-const lessons = readdirSync(join(root, 'modules/jam/lessons')).map((file) => JSON.parse(readFileSync(join(root, 'modules/jam/lessons', file), 'utf8')));
+const lessons = ['jam', 'neck'].flatMap((id) => {
+  const folder = join(root, 'modules', id, 'lessons');
+  return readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')));
+});
 
 const good = {
   id: 'jam-e-1', title: 'Key of E: the chords', key: 'E', intro: 'Two chords.',
@@ -75,6 +79,18 @@ test('strumming patterns go down on the beat and up in between', () => {
   assert.match(strum('DDDU-UDU'), /strum DDDU-UDU should go down on the beat and up in between/);
   assert.match(strum('D-D'), /does not look right/);
   assert.match(strum('--------'), /strum -------- has no strums/);
+});
+
+test('a step can show its own shapes, boxes or the chords of an earlier lesson', () => {
+  const neck = (own) => problems({ apply: { text: 'Jam.', neck: own } });
+  assert.equal(neck({ show: 'chord', shapes: ['C', 'A'] }), '');
+  assert.equal(neck({ show: 'major', boxes: [4, 5] }), '');
+  assert.equal(neck({ lesson: 'jam-e-1' }), '');
+  assert.match(neck({ show: 'chord', boxes: [4] }), /needs shapes/);
+  assert.match(neck({ show: 'major', shapes: ['C'] }), /needs boxes/);
+  assert.match(neck({ show: 'chord', shapes: ['Am'] }), /should be from C, A, G, E, D/);
+  assert.match(neck({ show: 'major', boxes: [4], lesson: 'jam-e-1' }), /either a lesson or something to show/);
+  assert.match(neck({}), /either a lesson or something to show/);
 });
 
 test('an impossible alternative fingering is caught', () => {
@@ -153,7 +169,10 @@ test('landing spots are the home note, and every one in the box', () => {
     (spots[lesson.id] ??= []).push(`${string} ${fret}`);
   });
   for (const lesson of lessons.filter(({ steps }) => steps.some(({ text }) => text.includes('landing spots')))) {
-    const { windows: [[first, last]] } = neckModel({ pc: home(lesson), mode: lesson.neck.show, pick: lesson.neck.box });
+    // The boxes on the neck at that step, which can be several side by side.
+    const { neck = { show: lesson.neck.show, boxes: [lesson.neck.box] } } = lesson.steps.find(({ text }) => text.includes('landing spots'));
+    const { windows } = neckModel({ pc: home(lesson), mode: neck.show, pick: neck.boxes });
+    const [first, last] = [Math.min(...windows.flat()), Math.max(...windows.flat())];
     const roots = STRINGS.flatMap((string, i) => Array.from({ length: last - first + 1 }, (_, n) => first + n)
       .filter((fret) => pitchAt(i, fret) === home(lesson)).map((fret) => `${string} ${fret}`));
     assert.deepEqual(spots[lesson.id], roots, lesson.id);
@@ -161,7 +180,7 @@ test('landing spots are the home note, and every one in the box', () => {
     const fingers = lesson.steps[0].text.match(/index on (\d+).*little finger on (\d+)/);
     assert.deepEqual([Number(fingers[1]), Number(fingers[2])], [first, last], lesson.id);
   }
-  assert.equal(Object.keys(spots).length, 10);
+  assert.equal(Object.keys(spots).length, 11);
 });
 
 test('the intro lists the chords of the key', () => {
@@ -193,4 +212,22 @@ test('where a drill uses only the thin strings, they have the note that makes ea
     }
   }
   assert.equal(found, 20);
+});
+
+test('a part shows its own shapes or boxes, or an earlier lesson, and otherwise the lesson', () => {
+  const find = (id) => lessons.find((lesson) => lesson.id === id);
+  const view = (id, neck) => {
+    const { from, ...rest } = partNeck(find(id), neck, ['1', '2', '3', '4'].map((n) => find(id.replace(/\d$/, n))));
+    return { from: from.id, ...rest };
+  };
+  assert.deepEqual(view('jam-e-2', undefined), { from: 'jam-e-2', show: 'chord', pick: 'A', own: false });
+  assert.equal(view('jam-e-2', { lesson: 'jam-e-1' }).from, 'jam-e-1');
+  assert.deepEqual(view('neck-c-4', { show: 'major', boxes: [4, 5] }), { from: 'neck-c-4', show: 'major', pick: [4, 5], own: true });
+});
+
+test('chords can only be borrowed from an earlier lesson in the unit', () => {
+  const inUnit = (neck) => checkBorrowed({ ...good, id: 'b', apply: { text: 'Jam.', neck } }, [{ ...good, id: 'a' }, { ...good, id: 'b' }, { ...good, id: 'c' }]);
+  assert.deepEqual(inUnit({ lesson: 'a' }), []);
+  assert.match(inUnit({ lesson: 'c' }).join(), /neck\.lesson c is not an earlier lesson/);
+  assert.match(inUnit({ lesson: 'zz' }).join(), /neck\.lesson zz is not an earlier lesson/);
 });
