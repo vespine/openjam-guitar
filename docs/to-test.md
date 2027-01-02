@@ -27,6 +27,7 @@ Tap the lesson's name on Today and scroll to the bottom of the list.
 - [ ] **C to A jam.** The chorus slides from fret 10 down to C at fret 3. Is that fun, or too much at 70?
 - [ ] After one of these, Today carries on with Across the neck. Pick a Jam in a key lesson to switch back. Is that what you'd expect?
 - [ ] Any key's **one zone**: in the drill, the neck and tab now show the open chords you're playing, then change for Focus. Better?
+- [ ] Any key's **fills** drill now shows the chords you strum, then the box for Focus. In a major key's **Jam** lesson, the verse shows the open or low chords. Clearer?
 
 ## New drills, in every key
 - [ ] ★ Each key has its own rhythm in drill 3. Try two or three: driving in A, country in G, reggae in F, funk in B♭. Do they feel right to play, and which are too hard at 60?

@@ -10,6 +10,9 @@
         "text": "Last session's zone chords: G, C, D, G. One strum per beat, four beats each.",
         "strum": "D-D-D-D-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-g-2"
+        },
         "band": {
           "sound": "bass",
           "chords": ["G", "C", "D", "G"]
@@ -19,6 +22,9 @@
         "text": "Same chords, with this key's rhythm from the first session. Keep your hand moving where there's no arrow.",
         "strum": "L-DUL-DU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-g-2"
+        },
         "band": {
           "sound": "band",
           "chords": ["G", "C", "D", "G"]
@@ -28,6 +34,9 @@
         "text": "Strum beat 1, then count 2, 3, 4 while it rings. Those gaps are where your fills will go.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-g-2"
+        },
         "band": {
           "sound": "band",
           "chords": ["G", "C", "D", "G"]

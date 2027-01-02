@@ -231,3 +231,19 @@ test('chords can only be borrowed from an earlier lesson in the unit', () => {
   assert.match(inUnit({ lesson: 'c' }).join(), /neck\.lesson c is not an earlier lesson/);
   assert.match(inUnit({ lesson: 'zz' }).join(), /neck\.lesson zz is not an earlier lesson/);
 });
+
+test('a part that names its chords as open, low or from another session has those on the neck', () => {
+  let found = 0;
+  for (const lesson of lessons.filter(({ id }) => /^jam-.*-[34]$/.test(id))) {
+    const parts = [...drillSteps(lesson), ...lesson.steps];
+    parts.forEach(({ text, neck }, i) => {
+      const session = /^Last session's/.test(text) ? '2' : /^Session 1's|first session's|with (?:the low|open) chords/.test(text) ? '1' : null;
+      if (!session) return;
+      assert.equal(neck?.lesson, lesson.id.replace(/\d$/, session), `${lesson.id}: ${text}`);
+      // "Same chords" steps after it keep them.
+      if (i === 0) for (const same of parts.slice(1, 3)) assert.deepEqual(same.neck, neck, `${lesson.id}: ${same.text}`);
+      found++;
+    });
+  }
+  assert.equal(found, 17);
+});

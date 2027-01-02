@@ -10,6 +10,9 @@
         "text": "Last session's zone chords: A, D, E, A. One strum per beat, four beats each.",
         "strum": "D-D-D-D-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-a-2"
+        },
         "band": {
           "sound": "bass",
           "chords": ["A", "D", "E", "A"]
@@ -19,6 +22,9 @@
         "text": "Same chords, with this key's rhythm from the first session. Keep your hand moving where there's no arrow.",
         "strum": "D-DUD-DU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-a-2"
+        },
         "band": {
           "sound": "band",
           "chords": ["A", "D", "E", "A"]
@@ -28,6 +34,9 @@
         "text": "Strum beat 1, then pick any single string of the chord on beats 2, 3 and 4. That's already a small fill.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-a-2"
+        },
         "band": {
           "sound": "band",
           "chords": ["A", "D", "E", "A"]

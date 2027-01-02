@@ -10,6 +10,9 @@
         "text": "Session 1's open chords: Em, C, D, Em. One strum per beat, four beats each.",
         "strum": "D-D-D-D-",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-em-1"
+        },
         "band": {
           "sound": "bass",
           "chords": ["Em", "C", "D", "Em"]
@@ -19,6 +22,9 @@
         "text": "Same chords, with this key's rhythm from the first session. Keep your hand moving where there's no arrow.",
         "strum": "D-DUDUDU",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-em-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["Em", "C", "D", "Em"]
@@ -28,6 +34,9 @@
         "text": "Strum beat 1, then count 2, 3, 4 while it rings. Those gaps are where your fills will go.",
         "strum": "D-------",
         "seconds": 60,
+        "neck": {
+          "lesson": "jam-em-1"
+        },
         "band": {
           "sound": "band",
           "chords": ["Em", "C", "D", "Em"]

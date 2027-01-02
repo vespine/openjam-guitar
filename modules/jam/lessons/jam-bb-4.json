@@ -39,6 +39,9 @@
       "text": "Verse: B♭, E♭, F, B♭ with the low chords, until the rhythm feels easy.",
       "strum": "--DU--DU",
       "seconds": 60,
+      "neck": {
+        "lesson": "jam-bb-1"
+      },
       "band": {
         "sound": "band",
         "chords": ["B♭", "E♭", "F", "B♭"]

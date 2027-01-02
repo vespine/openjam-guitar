@@ -39,6 +39,9 @@
       "text": "Verse: D, G, A, D with open chords, until the rhythm feels easy.",
       "strum": "D---DUDU",
       "seconds": 60,
+      "neck": {
+        "lesson": "jam-d-1"
+      },
       "band": {
         "sound": "band",
         "chords": ["D", "G", "A", "D"]
